@@ -1,0 +1,67 @@
+using UnityEngine;
+
+public class ShipMovementController : MonoBehaviour{
+
+    [Header("Referencias")]
+    [SerializeField] private Transform aimTarget3D;
+    [SerializeField] private Transform playerModel;
+    
+    [Space]
+
+    [Header("Parametros")]
+    [SerializeField] private float xySpeed = 18f;
+    [SerializeField] private float xMovLimit = 0.05f;
+    [SerializeField] private float yMovLimit = 0.05f;
+
+    [Space]
+    [SerializeField] private float aimRotationSpeed = 340f;
+    [SerializeField] private float leanLimit = 45f; // En grados
+    [SerializeField] private float leanLerpSpeed = 10f;
+    
+    private Camera mainCamera;
+
+
+    private void Awake(){
+        mainCamera = Camera.main;
+    }
+
+    void Update(){
+        Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
+        LocalMove(moveInput.x, moveInput.y);
+        HorizontalLean(moveInput.x);
+
+        LookAtTarget();
+    }
+
+    // REVISAR -> precision coma flotante
+    private void ClampPosition() {
+        Vector3 viewportPos = mainCamera.WorldToViewportPoint(transform.position); // coordWorld -> coordsViewp
+        
+        // Limites mov segun cam
+        viewportPos.x = Mathf.Clamp(viewportPos.x, xMovLimit, 1 - xMovLimit);
+        viewportPos.y = Mathf.Clamp(viewportPos.y, yMovLimit, 1 - yMovLimit);
+
+        transform.position = mainCamera.ViewportToWorldPoint(viewportPos);
+    }
+
+    private void LocalMove(float x, float y) {
+        transform.localPosition += new Vector3(x, y, 0f) * xySpeed * Time.deltaTime;
+        ClampPosition();
+    }
+
+    private void LookAtTarget() {
+        if (aimTarget3D == null) return;
+
+        Vector3 aimToShip = (aimTarget3D.position - transform.position).normalized;
+        Quaternion targetRotation = Quaternion.LookRotation(aimToShip);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, aimRotationSpeed * Time.deltaTime);
+    }
+
+    private void HorizontalLean(float horizontalInput) {
+        Vector3 currentEuler = playerModel.localEulerAngles; // Rotacion a nivel local
+        float targetZ = -horizontalInput * leanLimit;
+        float smoothZ = Mathf.LerpAngle(currentEuler.z, targetZ, leanLerpSpeed * Time.deltaTime); // Interpolar
+        playerModel.localEulerAngles = new Vector3(currentEuler.x, currentEuler.y, smoothZ);
+    }
+
+}
