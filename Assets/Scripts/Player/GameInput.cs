@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class GameInput : MonoBehaviour{
 
+    public event EventHandler OnRollAction;
+
     public event EventHandler OnShootLaserStarted;
     public event EventHandler OnShootLaserCanceled;
     public event EventHandler OnShootBombAction;
@@ -19,6 +21,8 @@ public class GameInput : MonoBehaviour{
 
         playerInputActions = new PlayerInputActions();
         playerInputActions.Player.Enable();
+
+        playerInputActions.Player.Roll.performed += Roll_performed;
 
         playerInputActions.Player.ShootLaser.started += ShootLaser_started;
         playerInputActions.Player.ShootLaser.canceled += ShootLaser_canceled;
@@ -37,7 +41,9 @@ public class GameInput : MonoBehaviour{
         Vector2 inputVector = playerInputActions.Player.Look.ReadValue<Vector2>();
         return inputVector;
     }
-
+    public void Roll_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        OnRollAction?.Invoke(this, EventArgs.Empty);
+    }
     public void ShootLaser_started(UnityEngine.InputSystem.InputAction.CallbackContext obj){
         OnShootLaserStarted?.Invoke(this, EventArgs.Empty);
     }

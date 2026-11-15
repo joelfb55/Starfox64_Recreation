@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ShipMovementController : MonoBehaviour{
@@ -23,6 +24,10 @@ public class ShipMovementController : MonoBehaviour{
 
     private void Awake(){
         mainCamera = Camera.main;
+    }
+
+    private void Start(){
+        GameInput.Instance.OnRollAction += GameInput_OnRollAction;
     }
 
     void Update(){
@@ -62,6 +67,10 @@ public class ShipMovementController : MonoBehaviour{
         float targetZ = -horizontalInput * leanLimit;
         float smoothZ = Mathf.LerpAngle(currentEuler.z, targetZ, leanLerpSpeed * Time.deltaTime); // Interpolar
         playerModel.localEulerAngles = new Vector3(currentEuler.x, currentEuler.y, smoothZ);
+    }
+
+    private void GameInput_OnRollAction(object sender, EventArgs e) {
+        //playerModel.DOLocalRotate(new Vector3(playerModel.localEulerAngles.x, playerModel.localEulerAngles.y, 360 * -dir), .4f, RotateMode.LocalAxisAdd).SetEase(Ease.OutSine);
     }
 
 }
