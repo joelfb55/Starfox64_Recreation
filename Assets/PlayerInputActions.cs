@@ -130,12 +130,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""Roll"",
-                    ""type"": ""Button"",
-                    ""id"": ""327e257e-663f-40c5-8f30-8b0ac337b352"",
-                    ""expectedControlType"": """",
+                    ""type"": ""Value"",
+                    ""id"": ""003b38c4-73d2-46a8-8b58-b9b717be72f5"",
+                    ""expectedControlType"": ""Axis"",
                     ""processors"": """",
                     ""interactions"": """",
-                    ""initialStateCheck"": false
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -294,15 +294,37 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
-                    ""id"": ""9c5a3af8-dfcb-44c8-86c5-fc53bc385c83"",
-                    ""path"": """",
+                    ""name"": ""1D Axis"",
+                    ""id"": ""9841cd98-8517-4686-b0f2-6c61fa8e11a7"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Roll"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""6acd2041-4028-4e6f-9166-3040469a43cd"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Roll"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": false
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""b17fabbf-1bad-42b0-b4a1-44ea0e29b238"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Roll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         }

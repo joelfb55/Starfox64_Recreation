@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class GameInput : MonoBehaviour{
 
-    public event EventHandler OnRollAction;
+    public event EventHandler<float> OnRollAction;
 
     public event EventHandler OnShootLaserStarted;
     public event EventHandler OnShootLaserCanceled;
@@ -42,7 +42,7 @@ public class GameInput : MonoBehaviour{
         return inputVector;
     }
     public void Roll_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
-        OnRollAction?.Invoke(this, EventArgs.Empty);
+        OnRollAction?.Invoke(this, obj.ReadValue<float>());
     }
     public void ShootLaser_started(UnityEngine.InputSystem.InputAction.CallbackContext obj){
         OnShootLaserStarted?.Invoke(this, EventArgs.Empty);

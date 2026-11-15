@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class ShipMovementController : MonoBehaviour{
@@ -20,12 +21,12 @@ public class ShipMovementController : MonoBehaviour{
     [SerializeField] private float leanLerpSpeed = 10f;
     
     private Camera mainCamera;
+    private bool isRolling = false;
 
 
     private void Awake(){
         mainCamera = Camera.main;
     }
-
     private void Start(){
         GameInput.Instance.OnRollAction += GameInput_OnRollAction;
     }
@@ -33,7 +34,7 @@ public class ShipMovementController : MonoBehaviour{
     void Update(){
         Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
         LocalMove(moveInput.x, moveInput.y);
-        HorizontalLean(moveInput.x);
+        if (!isRolling) HorizontalLean(moveInput.x);
 
         LookAtTarget();
     }
@@ -53,7 +54,6 @@ public class ShipMovementController : MonoBehaviour{
         transform.localPosition += new Vector3(x, y, 0f) * xySpeed * Time.deltaTime;
         ClampPosition();
     }
-
     private void LookAtTarget() {
         if (aimTarget3D == null) return;
 
@@ -61,7 +61,6 @@ public class ShipMovementController : MonoBehaviour{
         Quaternion targetRotation = Quaternion.LookRotation(aimToShip);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, aimRotationSpeed * Time.deltaTime);
     }
-
     private void HorizontalLean(float horizontalInput) {
         Vector3 currentEuler = playerModel.localEulerAngles; // Rotacion a nivel local
         float targetZ = -horizontalInput * leanLimit;
@@ -69,8 +68,30 @@ public class ShipMovementController : MonoBehaviour{
         playerModel.localEulerAngles = new Vector3(currentEuler.x, currentEuler.y, smoothZ);
     }
 
-    private void GameInput_OnRollAction(object sender, EventArgs e) {
-        //playerModel.DOLocalRotate(new Vector3(playerModel.localEulerAngles.x, playerModel.localEulerAngles.y, 360 * -dir), .4f, RotateMode.LocalAxisAdd).SetEase(Ease.OutSine);
+    private void GameInput_OnRollAction(object sender, float dir){
+        if (isRolling || Mathf.Approximately(dir, 0f)) return;
+        StartCoroutine(BarrelRollRoutine(dir));
     }
 
+    private IEnumerator BarrelRollRoutine(float dir) {
+        isRolling = true;
+
+        float elapsed = 0f;
+        float duration = 0.4f;
+        float startZ = playerModel.localEulerAngles.z;
+        float totalRotation = 2 * 360f * -dir; // Dos vueltas completas en sentido -dir
+
+        while (elapsed < duration) {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float easedT = Mathf.Sin(t * Mathf.PI * 0.5f);
+
+            Vector3 currentEuler = playerModel.localEulerAngles;
+            playerModel.localEulerAngles = new Vector3(currentEuler.x, currentEuler.y, startZ + totalRotation * easedT);
+
+            yield return null;
+        }
+
+        isRolling = false;
+    }
 }
