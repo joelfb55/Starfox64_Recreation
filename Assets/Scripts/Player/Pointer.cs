@@ -3,6 +3,7 @@ using UnityEngine;
 public class Pointer : MonoBehaviour{
     [Header("Referencias")]
     [SerializeField] private Transform aimTarget3D;
+    [SerializeField] private Transform secondTarget;
 
     [Header("Ajustes de Proyección")]
     [SerializeField] private float distanceFromCamera = 35f;

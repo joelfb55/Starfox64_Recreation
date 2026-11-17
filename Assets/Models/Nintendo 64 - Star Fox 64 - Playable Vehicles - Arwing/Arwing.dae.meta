@@ -3,7 +3,167 @@ guid: 9143cf094195d204e94333f0f0d4e3e7
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex1
+    second: {fileID: 2100000, guid: d716215c20f3b1b4e972ca024c5e225e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex10
+    second: {fileID: 2100000, guid: ff93b4fd4e9ac40479c2b528ed5d289d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex11
+    second: {fileID: 2100000, guid: 5f4157bbdec1d3048922af66a9e5e5b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex12
+    second: {fileID: 2100000, guid: 03bf1fbcdf6d0d747898e0f64cd81778, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex13
+    second: {fileID: 2100000, guid: 4ae5f1cfdda74e645b9a3951e5a0c0f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex14
+    second: {fileID: 2100000, guid: 653012f097fde8c4a933d9967f46ad54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex2
+    second: {fileID: 2100000, guid: 5698613f4b476a248af0ba478d5d2bbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex3
+    second: {fileID: 2100000, guid: b1e3a11145b46b240a39ac6c9b8d367c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex4
+    second: {fileID: 2100000, guid: b4b0466fa83df814bb9296249852ba93, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex5
+    second: {fileID: 2100000, guid: 3ed0e0f8878645c4cb8bc7b183421100, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex6
+    second: {fileID: 2100000, guid: 64d603c843fe5b74b8598cf3f52dcc6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex7
+    second: {fileID: 2100000, guid: c1a880b2a6f51614e9b3c0b13b871137, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex8
+    second: {fileID: 2100000, guid: 9dc08a32c59e98542b0adbb46fec901a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwArwingTex9
+    second: {fileID: 2100000, guid: 3e27ab68c5a529b4c8aa23d4c7ff0f62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwCockpitGlassClouldReflextionTex
+    second: {fileID: 2100000, guid: a0e4d1bca32a2114a93fec204ce84fdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwCockpitGlassTex
+    second: {fileID: 2100000, guid: 23ee164866b61cc4e98ed3c9a5c8e848, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwCockpitScreenTex
+    second: {fileID: 2100000, guid: d1bc85b9de38a9b4495bfdbf6354d116, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwCockpitTex1
+    second: {fileID: 2100000, guid: e105fa90fb9074547864f0f78cfbaa22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwCockpitTex2
+    second: {fileID: 2100000, guid: f7e8f3963f6374145ae9008a8e7371a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwFalcoHeadTex6
+    second: {fileID: 2100000, guid: 7944c73beafe9704098fa0461821f583, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwFalcoHeadTex7
+    second: {fileID: 2100000, guid: 7942675694080b245b34355688bbce7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwJamesHeadSunglassesTex
+    second: {fileID: 2100000, guid: 1de095153591c2943973a4c3ae65f16e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwSlippyHeadTex1
+    second: {fileID: 2100000, guid: cf34e0938d00f5c41bd8f5b3b55f53fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex1
+    second: {fileID: 2100000, guid: 5c75c39c1a7d9e94eb87e21cd0d15aa6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex2
+    second: {fileID: 2100000, guid: 62bfc358961d9124c889df33fdcbf496, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex3
+    second: {fileID: 2100000, guid: 018283cbe1bc9ea459b9e539db574bbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex4
+    second: {fileID: 2100000, guid: 5e9b988f7428cba418daf524fdfa0819, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex5
+    second: {fileID: 2100000, guid: cfaa76fea21a2e8479d3fc9fd70eb6e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex6
+    second: {fileID: 2100000, guid: 59097af8d413a1541a9ec9837d09cd04, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex7
+    second: {fileID: 2100000, guid: f2bfe4efbb4c31c45a96ae341ccc1564, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwTeamHeadTex8
+    second: {fileID: 2100000, guid: 38e90d20b85b5104a8ac561bd34b3658, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aAwWingBrokenTex
+    second: {fileID: 2100000, guid: a33f68d79fcc720428dc32ba30e42120, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -34,7 +194,7 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 1
+    globalScale: 5
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1
@@ -75,7 +235,7 @@ ModelImporter:
     strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
-    normalImportMode: 0
+    normalImportMode: 1
     tangentImportMode: 3
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
@@ -95,7 +255,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 1
+    globalScale: 5
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0
