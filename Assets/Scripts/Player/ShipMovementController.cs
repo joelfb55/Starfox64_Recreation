@@ -7,6 +7,7 @@ public class ShipMovementController : MonoBehaviour{
     [Header("Referencias")]
     [SerializeField] private Transform aimTarget3D;
     [SerializeField] private Transform playerModel;
+    [SerializeField] private ParticleSystem rollParticles;
     
     [Space]
 
@@ -19,9 +20,15 @@ public class ShipMovementController : MonoBehaviour{
     [SerializeField] private float aimRotationSpeed = 340f;
     [SerializeField] private float leanLimit = 45f; // En grados
     [SerializeField] private float leanLerpSpeed = 10f;
+
+    [Space]
+    [SerializeField] private int numberOfRolls = 1;
+
     
     private Camera mainCamera;
     private bool isRolling = false;
+    private ParticleSystemRenderer rollParticlesRenderer;
+    private bool invertParticleSpin = true;
 
 
     private void Awake(){
@@ -70,7 +77,31 @@ public class ShipMovementController : MonoBehaviour{
 
     private void GameInput_OnRollAction(object sender, float dir){
         if (isRolling || Mathf.Approximately(dir, 0f)) return;
+
+        // Particulas
+        if (rollParticles != null) {
+            rollParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            float spinSign = Mathf.Sign(invertParticleSpin ? dir : -dir);
+
+            if (rollParticlesRenderer != null) {
+                rollParticlesRenderer.flip = (spinSign < 0f) ? new Vector3(1f, 0f, 0f) : Vector3.zero;
+            }
+
+            var rotationModule = rollParticles.rotationOverLifetime;
+            rotationModule.zMultiplier = Mathf.Abs(rotationModule.zMultiplier) * spinSign;
+
+            rollParticles.Play();
+        }
+
+        // Roll
         StartCoroutine(BarrelRollRoutine(dir));
+    }
+
+    private void LateUpdate(){
+        if(mainCamera != null){
+            rollParticles.transform.rotation = mainCamera.transform.rotation;
+        }
     }
 
     private IEnumerator BarrelRollRoutine(float dir) {
@@ -79,7 +110,7 @@ public class ShipMovementController : MonoBehaviour{
         float elapsed = 0f;
         float duration = 0.4f;
         float startZ = playerModel.localEulerAngles.z;
-        float totalRotation = 2 * 360f * -dir; // Dos vueltas completas en sentido -dir
+        float totalRotation = numberOfRolls * 360f * -dir; // Dos vueltas completas en sentido -dir
 
         while (elapsed < duration) {
             elapsed += Time.deltaTime;

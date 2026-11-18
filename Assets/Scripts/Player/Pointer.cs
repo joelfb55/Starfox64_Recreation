@@ -7,6 +7,7 @@ public class Pointer : MonoBehaviour{
 
     [Header("Ajustes de Proyección")]
     [SerializeField] private float distanceFromCamera = 35f;
+    [SerializeField] private float chaseSpeed = 12f;
     
     private RectTransform rectTransform;
     private Camera mainCamera;
@@ -34,6 +35,11 @@ public class Pointer : MonoBehaviour{
         clampedScreenPos.y = Mathf.Clamp(rawMousePos.y, 0f, Screen.height);
 
         rectTransform.position = clampedScreenPos;
+
+        if(secondTarget != null){
+            secondTarget.position = 
+            Vector2.Lerp(secondTarget.position, rectTransform.position, Time.deltaTime * chaseSpeed);
+        }
 
         // 3D
         if (aimTarget3D != null && mainCamera != null) {
