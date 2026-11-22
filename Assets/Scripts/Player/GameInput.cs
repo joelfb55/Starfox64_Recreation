@@ -4,34 +4,63 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class GameInput : MonoBehaviour{
+    public static GameInput Instance {get; private set;}
 
+    // Play
     public event EventHandler<float> OnRollAction;
-
     public event EventHandler OnShootLaserStarted;
     public event EventHandler OnShootLaserCanceled;
     public event EventHandler OnShootBombAction;
 
-    public static GameInput Instance {get; private set;}
-    private PlayerInputActions playerInputActions;
+    // Menu
+    public event EventHandler<Vector2> OnMenuNavigateAction;
+    public event EventHandler OnMenuSubmitAction;
+    public event EventHandler OnMenuCancelAction;
+    public event EventHandler OnMenuClickAction;
 
+
+    private PlayerInputActions playerInputActions;
 
     private void Awake(){
         if(Instance != null) Debug.LogError("Mas de un game input");
         Instance = this;
-
         playerInputActions = new PlayerInputActions();
-        playerInputActions.Player.Enable();
 
+        // Subscripciones PLAY
         playerInputActions.Player.Roll.performed += Roll_performed;
 
         playerInputActions.Player.ShootLaser.started += ShootLaser_started;
         playerInputActions.Player.ShootLaser.canceled += ShootLaser_canceled;
         playerInputActions.Player.ShootBomb.performed += ShootBomb_performed;
+
+        // Subscripciones MENU
+        playerInputActions.Menu.Submit.performed += Submit_performed; 
+        playerInputActions.Menu.Cancel.performed += Cancel_performed;
+        playerInputActions.Menu.Click.performed += Click_performed;
     }
     private void OnDestroy() {
+        if (Instance == this && playerInputActions != null) playerInputActions.Dispose();
+    }
+
+
+    // Modos
+    public void SwitchToMenuControls(){
         playerInputActions.Player.Disable();
+        playerInputActions.Menu.Enable();
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+    public void SwitchToGameplayControls(){
+        playerInputActions.Menu.Disable();
+        playerInputActions.Player.Enable();
+
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Confined;
     }
     
+    
+    // Eventos PLAY
     public Vector2 GetMovementVectorNormalized(){
         Vector2 inputVector = playerInputActions.Player.Move.ReadValue<Vector2>();
         inputVector = inputVector.normalized;
@@ -54,4 +83,21 @@ public class GameInput : MonoBehaviour{
     public void ShootBomb_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
         OnShootBombAction?.Invoke(this, EventArgs.Empty);
     }
+
+
+    // Eventos MENU
+    public Vector2 GetNavigationVector(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        Vector2 inputVector = playerInputActions.Menu.Navigate.ReadValue<Vector2>();
+        return inputVector;
+    }
+    public void Submit_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        OnMenuSubmitAction?.Invoke(this, EventArgs.Empty);
+    }
+    public void Cancel_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        OnMenuCancelAction?.Invoke(this, EventArgs.Empty);
+    }
+    public void Click_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        if (obj.ReadValueAsButton()) OnMenuClickAction?.Invoke(this, EventArgs.Empty);
+    }
+
 }
