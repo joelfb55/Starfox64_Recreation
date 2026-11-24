@@ -1,0 +1,37 @@
+Sun - Normal:
+=============
+1. Disc - Scale: 0.7 - rgba(255, 255, 255, 255)
+2. Disc - Scale: 1.0 - rgba(255, 255, 192,  80)
+3. Disc - Scale: 1.2 - rgba(255, 255, 128,  64)
+4. Disc - Scale: 1.4 - rgba(255, 255,  96,  48)
+5. Disc - Scale: 1.8 - rgba(255, 255,  64,  32)
+
+Lens Flare - Normal:
+====================
+1. Ring - Scale: 2.0 - rgba(255, 255,  64,  12)
+1. Disc - Scale: 0.4 - rgba(255, 255,  64,  32)
+1. Disc - Scale: 0.6 - rgba(255, 255,  64,  44)
+1. Disc - Scale: 0.8 - rgba(255, 255,  64,  32)
+1. Disc - Scale: 1.7 - rgba(255, 255,  64,  42)
+1. Disc - Scale: 0.8 - rgba(255, 255,  64,  36)
+1. Ring - Scale: 4.0 - rgba(255, 255,  64,  12)
+1. Disc - Scale: 2.0 - rgba(255, 255,  64,  38)
+
+Sun - Katina:
+=============
+1. Disc - Scale: 0.525 - rgba(255, 128, 64, 80)
+2. Disc - Scale: 0.75  - rgba(255, 128, 64, 60)
+3. Disc - Scale: 0.9   - rgba(255, 128, 64, 40)
+4. Disc - Scale: 1.05  - rgba(255, 128, 64, 20)
+5. Disc - Scale: 1.35  - rgba(255, 128, 64, 10)
+
+Lens Flare - Katina:
+====================
+1. Disc - Scale: 0.15 - rgba(255, 255,  64, 20)
+1. Disc - Scale: 0.25 - rgba(255, 128,  64, 30)
+1. Disc - Scale: 0.35 - rgba(255, 128,  64, 20)
+1. Disc - Scale: 1.0  - rgba(255, 255,  64, 15)
+1. Disc - Scale: 0.6  - rgba(128, 128, 128, 30)
+1. Disc - Scale: 0.35 - rgba(128, 128, 255, 20)
+1. Ring - Scale: 0.9  - rgba(255, 255,  64, 27)
+1. Disc - Scale: 1.0  - rgba(255, 128,  64, 20)

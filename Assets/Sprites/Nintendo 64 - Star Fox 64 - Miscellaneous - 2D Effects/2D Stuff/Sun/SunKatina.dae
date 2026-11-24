@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-10-10T00:40:20.458Z</created>
+        <modified>2026-10-10T00:40:20.458Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+    </library_images>
+    <library_effects>
+    </library_effects>
+    <library_materials>
+    </library_materials>
+    <library_geometries>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="part1" name="Disc1">
+                <scale sid="scale">0.525 0.525 0.525</scale>
+            </node>
+            <node id="part2" name="Disc2">
+                <scale sid="scale">0.75 0.75 0.75</scale>
+            </node>
+            <node id="part3" name="Disc3">
+                <scale sid="scale">0.90000004 0.90000004 0.90000004</scale>
+            </node>
+            <node id="part4" name="Disc4">
+                <scale sid="scale">1.05 1.05 1.05</scale>
+            </node>
+            <node id="part5" name="Disc5">
+                <scale sid="scale">1.3499999 1.3499999 1.3499999</scale>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>

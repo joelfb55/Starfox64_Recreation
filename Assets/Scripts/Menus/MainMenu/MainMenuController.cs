@@ -62,7 +62,7 @@ public class MainMenuController : MonoBehaviour{
     private void OnDestroy(){
         if (GameInput.Instance != null){
             //GameInput.Instance.OnMenuNavigateAction -= GameInput_OnMenuNavigate;
-            //GameInput.Instance.OnMenuCancelAction -= GameInput_OnMenuCancel;
+            GameInput.Instance.OnMenuCancelAction -= GameInput_OnMenuCancel;
         }
     }
 
@@ -141,8 +141,11 @@ public class MainMenuController : MonoBehaviour{
 
 
     private void GameInput_OnMenuCancel(object sender, EventArgs e){
-        if(activeEntry == null) StartCoroutine(Loader.LoadAsync(Loader.Scene.TitleMenuScene, 0.7f));
-
+        if (isChanging) return;
+        if(activeEntry == null){
+           isChanging = true; 
+           StartCoroutine(Loader.LoadAsync(Loader.Scene.TitleMenuScene, 0.7f));
+        } 
 
         CloseActiveSubMenu();
     }

@@ -10,49 +10,19 @@ public class Loader : MonoBehaviour{
         MainMenuScene,
         GameMenuScene
     }
+    public static Loader Instance {get; private set;}
 
-    private static readonly int ProgressProperty = Shader.PropertyToID("_Progress");
-    private static Loader instance;
-
-    [Header("Transición")]
+    [Header("Referencias")]
     [SerializeField] private Material transitionMaterial;
 
+    private static readonly int ProgressProperty = Shader.PropertyToID("_Progress");
     private Material runtimeTransitionMat;
-    private CanvasGroup blockerGroup;
+    private CanvasGroup blockerGroup; // Usado para bloquear clicks
+
     private bool isTransitioning = false;
 
-    private void Awake(){
-        if (instance != null && instance != this){
-            Destroy(gameObject);
-            return;
-        }
-
-        instance = this;
-        DontDestroyOnLoad(gameObject);
-        SetupTransitionOverlay();
-    }
-
-    public static void Load(Scene targetSceneName){
-        SceneManager.LoadScene(targetSceneName.ToString());
-    }
-
-    public static IEnumerator LoadAsync(Scene targetScene, float minWaitTime = 0f, Action<float> onProgress = null, float transitionDuration = 0.3f){
-        EnsureInstanceExists();
-
-        if (instance.isTransitioning) yield break;
-
-        yield return instance.StartCoroutine(instance.LoadAsyncRoutine(targetScene, minWaitTime, onProgress, transitionDuration));
-    }
-
-    private static void EnsureInstanceExists(){
-        if (instance != null) return;
-
-        GameObject loaderObj = new GameObject("[Loader]");
-        // Awake() se ejecutará automáticamente al añadir el componente
-        loaderObj.AddComponent<Loader>();
-    }
-
     private void SetupTransitionOverlay(){
+        // Creacion canvas bloq.
         GameObject canvasObj = new GameObject("TransitionCanvas");
         canvasObj.transform.SetParent(transform);
 
@@ -66,6 +36,7 @@ public class Loader : MonoBehaviour{
         blockerGroup = canvasObj.AddComponent<CanvasGroup>();
         blockerGroup.blocksRaycasts = false;
 
+        // Creacion img = 100% pantalla
         GameObject imgObj = new GameObject("TransitionImage");
         imgObj.transform.SetParent(canvasObj.transform, false);
 
@@ -76,57 +47,30 @@ public class Loader : MonoBehaviour{
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
 
-        // Si se creó al vuelo en el Editor sin pasar por TitleMenuScene, busca el material por ruta
-        #if UNITY_EDITOR
-        if (transitionMaterial == null){
-            transitionMaterial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Mat_MenuTransition.mat");
-        }
-        #endif
-
         if (transitionMaterial != null){
-            runtimeTransitionMat = new Material(transitionMaterial);
+            runtimeTransitionMat = new Material(transitionMaterial); // Se copia por precaucion
             runtimeTransitionMat.SetFloat(ProgressProperty, 0f);
             img.material = runtimeTransitionMat;
-        }
-        else{
+        }else{
             Debug.LogWarning("No se asignó Transition Material en Loader.");
             img.color = Color.black;
         }
     }
-
-    private IEnumerator LoadAsyncRoutine(Scene targetScene, float minWaitTime, Action<float> onProgress, float transitionDuration){
-        isTransitioning = true;
-        blockerGroup.blocksRaycasts = true;
-
-        yield return AnimateProgress(0f, 1f, transitionDuration);
-
-        AsyncOperation operation = SceneManager.LoadSceneAsync(targetScene.ToString());
-        operation.allowSceneActivation = false;
-
-        float timer = 0f;
-
-        while (operation.progress < 0.9f || timer < minWaitTime){
-            timer += Time.unscaledDeltaTime;
-
-            float normalizedProgress = Mathf.Clamp01(operation.progress / 0.9f);
-            onProgress?.Invoke(normalizedProgress);
-
-            yield return null;
+    private void Awake(){
+        if (Instance != null && Instance != this){
+            Destroy(gameObject);
+            return;
         }
 
-        onProgress?.Invoke(1f);
-        operation.allowSceneActivation = true;
-
-        while (!operation.isDone){
-            yield return null;
-        }
-
-        yield return AnimateProgress(1f, 0f, transitionDuration);
-
-        blockerGroup.blocksRaycasts = false;
-        isTransitioning = false;
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        SetupTransitionOverlay();
     }
 
+
+    public static void Load(Scene targetSceneName){
+        SceneManager.LoadScene(targetSceneName.ToString());
+    }
     private IEnumerator AnimateProgress(float from, float to, float duration){
         if (runtimeTransitionMat == null || duration <= 0f) yield break;
 
@@ -134,12 +78,45 @@ public class Loader : MonoBehaviour{
         while (timer < duration){
             timer += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(timer / duration);
-            float eased = Mathf.SmoothStep(from, to, t);
+            float eased = Mathf.SmoothStep(from, to, t); // Paso "suave" entre % a %
 
             runtimeTransitionMat.SetFloat(ProgressProperty, eased);
             yield return null;
         }
 
         runtimeTransitionMat.SetFloat(ProgressProperty, to);
+    }
+    public static IEnumerator LoadAsync(Scene targetScene, float minWaitTime = 0f, Action<float> onProgress = null, float transitionDuration = 0.3f){
+        if (Instance.isTransitioning) yield break;
+
+        yield return Instance.StartCoroutine(Instance.LoadAsyncRoutine(targetScene, minWaitTime, onProgress, transitionDuration));
+    }
+    // minWaitTime = tiempo min en pantalla negra || transitionTime = tiempo de la transicion para pasar a pantalla negra
+    private IEnumerator LoadAsyncRoutine(Scene targetScene, float minWaitTime, Action<float> onProgress, float transitionDuration){
+        isTransitioning = true;
+        blockerGroup.blocksRaycasts = true; // Bloqueamos clicks
+
+        // Animacion
+        yield return AnimateProgress(0f, 1f, transitionDuration);
+
+        // Carga escena nueva
+        AsyncOperation operation = SceneManager.LoadSceneAsync(targetScene.ToString());
+        operation.allowSceneActivation = false; // Permite escena cargada al 90%
+
+        float timer = 0f;
+        while (operation.progress < 0.9f || timer < minWaitTime){
+            timer += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        // Carga final
+        operation.allowSceneActivation = true; // Permitimos cargar escena
+        while (!operation.isDone){
+            yield return null;
+        }
+
+        yield return AnimateProgress(1f, 0f, transitionDuration);
+        blockerGroup.blocksRaycasts = false;
+        isTransitioning = false;
     }
 }

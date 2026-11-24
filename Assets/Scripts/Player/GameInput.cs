@@ -19,9 +19,13 @@ public class GameInput : MonoBehaviour{
     public event EventHandler OnMenuClickAction;
 
 
-    private PlayerInputActions playerInputActions;
+    private static PlayerInputActions playerInputActions;
 
     private void Awake(){
+        if (Instance != null && Instance != this){
+            Destroy(gameObject);
+            return;
+        }
         if(Instance != null) Debug.LogError("Mas de un game input");
         Instance = this;
         playerInputActions = new PlayerInputActions();
@@ -37,6 +41,8 @@ public class GameInput : MonoBehaviour{
         playerInputActions.Menu.Submit.performed += Submit_performed; 
         playerInputActions.Menu.Cancel.performed += Cancel_performed;
         playerInputActions.Menu.Click.performed += Click_performed;
+
+        DontDestroyOnLoad(gameObject);
     }
     private void OnDestroy() {
         if (Instance == this && playerInputActions != null) playerInputActions.Dispose();

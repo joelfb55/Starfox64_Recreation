@@ -46,7 +46,7 @@ public class ShipMovementController : MonoBehaviour{
         LookAtTarget();
     }
 
-    // REVISAR -> precision coma flotante
+
     private void ClampPosition() {
         Vector3 viewportPos = mainCamera.WorldToViewportPoint(transform.position); // coordWorld -> coordsViewp
         
@@ -56,7 +56,6 @@ public class ShipMovementController : MonoBehaviour{
 
         transform.position = mainCamera.ViewportToWorldPoint(viewportPos);
     }
-
     private void LocalMove(float x, float y) {
         transform.localPosition += new Vector3(x, y, 0f) * xySpeed * Time.deltaTime;
         ClampPosition();

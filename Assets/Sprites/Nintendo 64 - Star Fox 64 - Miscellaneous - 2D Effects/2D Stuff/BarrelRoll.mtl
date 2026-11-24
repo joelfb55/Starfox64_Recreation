@@ -1,0 +1,23 @@
+newmtl Mat3
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_1020E20_color.png
+map_d tex_1020E20_color.png
+
+newmtl Mat2
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_101FE20_color.png
+map_d tex_101FE20_color.png
+
+newmtl Mat1
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_101EE20_color.png
+map_d tex_101EE20_color.png
+
+newmtl Mat0
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_101DE20_color.png
+map_d tex_101DE20_color.png

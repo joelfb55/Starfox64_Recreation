@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-10-02T00:57:37.980Z</created>
+        <modified>2026-10-02T00:57:37.980Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+    </library_images>
+    <library_effects>
+    </library_effects>
+    <library_materials>
+    </library_materials>
+    <library_geometries>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="part1" name="Ring1">
+                <translate sid="translate">10 -10 0</translate>
+                <scale sid="scale">2 2 2</scale>
+            </node>
+            <node id="part2" name="Disc2">
+                <translate sid="translate">13 -13 0</translate>
+                <scale sid="scale">0.4 0.4 0.4</scale>
+            </node>
+            <node id="part3" name="Disc3">
+                <translate sid="translate">20 -20 0</translate>
+                <scale sid="scale">0.6 0.6 0.6</scale>
+            </node>
+            <node id="part4" name="Disc4">
+                <translate sid="translate">35 -35 0</translate>
+                <scale sid="scale">0.8 0.8 0.8</scale>
+            </node>
+            <node id="part5" name="Disc5">
+                <translate sid="translate">40 -40 0</translate>
+                <scale sid="scale">1.7 1.7 1.7</scale>
+            </node>
+            <node id="part6" name="Disc6">
+                <translate sid="translate">50 -50 0</translate>
+                <scale sid="scale">0.8 0.8 0.8</scale>
+            </node>
+            <node id="part7" name="Ring7">
+                <translate sid="translate">50 -50 0</translate>
+                <scale sid="scale">4 4 4</scale>
+            </node>
+            <node id="part8" name="Disc8">
+                <translate sid="translate">70 -70 0</translate>
+                <scale sid="scale">2 2 2</scale>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>
