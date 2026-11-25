@@ -297,7 +297,7 @@ GameObject:
   - component: {fileID: 59830055}
   - component: {fileID: 59830059}
   m_Layer: 5
-  m_Name: MenuUI
+  m_Name: StartMenuController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -404,9 +404,55 @@ MonoBehaviour:
   pressText: {fileID: 1154824439}
   buttonIcon: {fileID: 1608771285}
   startText: {fileID: 533870753}
+  titleMusic: {fileID: 11400000, guid: 894a9615e4216ba44b5993676d709397, type: 2}
+  selectSFX: {fileID: 11400000, guid: a65dbaaade7659144bcf6c9c8ca54181, type: 2}
   colorA: {r: 1, g: 0, b: 0, a: 1}
   colorB: {r: 1, g: 1, b: 1, a: 1}
   blinkSpeed: 15
+--- !u!1 &354183660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 354183662}
+  - component: {fileID: 354183661}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &354183661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354183660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6545cc0552b714884e2a7d636dea10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+--- !u!4 &354183662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354183660}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &395063772
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,7 +491,7 @@ Transform:
   m_GameObject: {fileID: 395063772}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.05895, y: 7.80194, z: -26.75352}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1185,7 +1231,7 @@ Transform:
   m_GameObject: {fileID: 1006285674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28216.19, y: 0, z: -49.55634}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2458,3 +2504,4 @@ SceneRoots:
   - {fileID: 3845068252668238239}
   - {fileID: 1006285676}
   - {fileID: 395063774}
+  - {fileID: 354183662}

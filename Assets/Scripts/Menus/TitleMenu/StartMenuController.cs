@@ -12,6 +12,10 @@ public class StartMenuController : MonoBehaviour{
     [SerializeField] private Image buttonIcon;
     [SerializeField] private TMP_Text startText;
 
+    [Space]
+    [SerializeField] private SoundData titleMusic;
+    [SerializeField] private SoundData selectSFX;
+
     [Header("Parametros")]
     [SerializeField] private Color colorA = Color.white;
     [SerializeField] private Color colorB = new Color(1f, 0.27f, 0.27f);
@@ -23,6 +27,8 @@ public class StartMenuController : MonoBehaviour{
         GameInput.Instance.SwitchToMenuControls();
         GameInput.Instance.OnMenuSubmitAction += GameInput_OnLoadMainMenu;
         GameInput.Instance.OnMenuClickAction += GameInput_OnLoadMainMenu;
+
+        SoundManager.Instance.PlayMusic(titleMusic);
     }
     private void OnDestroy(){
         if (GameInput.Instance != null) GameInput.Instance.OnMenuSubmitAction -= GameInput_OnLoadMainMenu;
@@ -44,6 +50,7 @@ public class StartMenuController : MonoBehaviour{
 
     private void GameInput_OnLoadMainMenu(object sender, EventArgs e){
         if (isChanging) return;
+        SoundManager.Instance.PlaySFX(selectSFX);
         isChanging = true;
 
         Debug.Log("Cambio escena");

@@ -21,6 +21,10 @@ public class MainMenuController : MonoBehaviour{
     [SerializeField] private Transform leftShip;
     [SerializeField] private Transform rightShip;
 
+    [Space]
+    [SerializeField] private SoundData mainMenuMusic;
+    [SerializeField] private SoundData selectSFX;
+
     [Header("Parametros")]
     [SerializeField] private float sideMargin = 0.7f;
     [SerializeField] private float followSpeed = 16f;
@@ -58,6 +62,8 @@ public class MainMenuController : MonoBehaviour{
             capturedEntry.subMenu.Close();
         }
 
+        SoundManager.Instance.PlayMusic(mainMenuMusic);
+
     }
     private void OnDestroy(){
         if (GameInput.Instance != null){
@@ -77,9 +83,12 @@ public class MainMenuController : MonoBehaviour{
         entry.subMenu.Open();
 
         if (entry.subMenu.FirstSelected != null) SelectUIElement(entry.subMenu.FirstSelected.gameObject);
+        SoundManager.Instance.PlaySFX(selectSFX);
     }
     private void CloseActiveSubMenu(){
         if (activeEntry == null) return;
+
+        SoundManager.Instance.PlaySFX(selectSFX);
 
         Button buttonToReturn = activeEntry.triggerButton;
         activeEntry.subMenu.Close();
@@ -146,7 +155,6 @@ public class MainMenuController : MonoBehaviour{
            isChanging = true; 
            StartCoroutine(Loader.LoadAsync(Loader.Scene.TitleMenuScene, 0.7f));
         } 
-
         CloseActiveSubMenu();
     }
 }
