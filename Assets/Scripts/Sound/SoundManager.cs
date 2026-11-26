@@ -24,6 +24,10 @@ public class SoundManager : MonoBehaviour{
         sfxSource = gameObject.AddComponent<AudioSource>();
 
         musicSource.loop = true;
+
+        // Cargar prefs.
+        musicVolume = PlayerPrefs.GetFloat("SF64_VolMusic", 10f) / 10f;
+        sfxVolume = PlayerPrefs.GetFloat("SF64_VolSE", 10f) / 10f;
     }
 
 

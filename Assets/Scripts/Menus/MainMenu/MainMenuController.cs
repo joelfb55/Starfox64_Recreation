@@ -24,6 +24,7 @@ public class MainMenuController : MonoBehaviour{
     [Space]
     [SerializeField] private SoundData mainMenuMusic;
     [SerializeField] private SoundData selectSFX;
+    [SerializeField] private SoundData moveSFX;
 
     [Header("Parametros")]
     [SerializeField] private float sideMargin = 0.7f;
@@ -36,12 +37,12 @@ public class MainMenuController : MonoBehaviour{
     private bool isChanging = false;
     private GameObject lastSelectedButton;
     private SubMenuEntry activeEntry;
+    private bool wasNavigatingVertical = false;
 
     private void Start(){
         if (mainCamera == null) mainCamera = Camera.main;
 
         GameInput.Instance.SwitchToMenuControls();
-        //GameInput.Instance.OnMenuNavigateAction += GameInput_OnMenuNavigate;
         GameInput.Instance.OnMenuCancelAction += GameInput_OnMenuCancel;
 
         lastSelectedButton = playButton.gameObject;
@@ -67,7 +68,6 @@ public class MainMenuController : MonoBehaviour{
     }
     private void OnDestroy(){
         if (GameInput.Instance != null){
-            //GameInput.Instance.OnMenuNavigateAction -= GameInput_OnMenuNavigate;
             GameInput.Instance.OnMenuCancelAction -= GameInput_OnMenuCancel;
         }
     }
@@ -146,6 +146,11 @@ public class MainMenuController : MonoBehaviour{
             rightShip.position = Vector3.Lerp(rightShip.position, targetPos, Time.unscaledDeltaTime * followSpeed);
             rightShip.Rotate(Vector3.up, -spinSpeed * Time.unscaledDeltaTime, Space.Self);
         }
+
+        Vector2 v = GameInput.Instance.GetNavigationVector();
+        bool isNavigatingVertical = Mathf.Abs(v.y) > 0.5f && Mathf.Abs(v.x) < 0.5f;
+        if (isNavigatingVertical && !wasNavigatingVertical) SoundManager.Instance.PlaySFX(moveSFX);
+        wasNavigatingVertical = isNavigatingVertical;
     }
 
 

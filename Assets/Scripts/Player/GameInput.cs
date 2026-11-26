@@ -17,6 +17,7 @@ public class GameInput : MonoBehaviour{
     public event EventHandler OnMenuSubmitAction;
     public event EventHandler OnMenuCancelAction;
     public event EventHandler OnMenuClickAction;
+    public event EventHandler OnMenuSoundTestAction;
 
 
     private static PlayerInputActions playerInputActions;
@@ -41,6 +42,7 @@ public class GameInput : MonoBehaviour{
         playerInputActions.Menu.Submit.performed += Submit_performed; 
         playerInputActions.Menu.Cancel.performed += Cancel_performed;
         playerInputActions.Menu.Click.performed += Click_performed;
+        playerInputActions.Menu.SoundTest.performed += SoundTest_performed;
 
         DontDestroyOnLoad(gameObject);
     }
@@ -92,7 +94,7 @@ public class GameInput : MonoBehaviour{
 
 
     // Eventos MENU
-    public Vector2 GetNavigationVector(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+    public Vector2 GetNavigationVector(){
         Vector2 inputVector = playerInputActions.Menu.Navigate.ReadValue<Vector2>();
         return inputVector;
     }
@@ -105,5 +107,7 @@ public class GameInput : MonoBehaviour{
     public void Click_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
         if (obj.ReadValueAsButton()) OnMenuClickAction?.Invoke(this, EventArgs.Empty);
     }
-
+    public void SoundTest_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        OnMenuSoundTestAction?.Invoke(this, EventArgs.Empty);
+    }
 }
