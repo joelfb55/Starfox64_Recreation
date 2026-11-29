@@ -3,15 +3,16 @@ using System.Collections;
 using UnityEngine;
 
 public class ShipMovementController : MonoBehaviour{
+    public static ShipMovementController Instance {get; private set;}
 
     [Header("Referencias")]
+    [SerializeField] private Transform playerContainer;
     [SerializeField] private Transform aimTarget3D;
     [SerializeField] private Transform playerModel;
     [SerializeField] private ParticleSystem rollParticles;
     
-    [Space]
-
     [Header("Parametros")]
+    [SerializeField] private float zSpeed = 18f;
     [SerializeField] private float xySpeed = 18f;
     [SerializeField] private float xMovLimit = 0.05f;
     [SerializeField] private float yMovLimit = 0.05f;
@@ -32,6 +33,12 @@ public class ShipMovementController : MonoBehaviour{
 
 
     private void Awake(){
+        if (Instance != null && Instance != this){
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
         mainCamera = Camera.main;
     }
     private void Start(){
@@ -41,6 +48,7 @@ public class ShipMovementController : MonoBehaviour{
     void Update(){
         Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
         LocalMove(moveInput.x, moveInput.y);
+        if(playerContainer != null) playerContainer.Translate(Vector3.forward * zSpeed * Time.deltaTime, Space.World);
         if (!isRolling) HorizontalLean(moveInput.x);
 
         LookAtTarget();

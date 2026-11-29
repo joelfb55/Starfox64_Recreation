@@ -16,15 +16,15 @@ public class LaserProjectile : MonoBehaviour{
         float stepDistance = speed * Time.deltaTime;
 
         // Comprueba tramo que va a recorrer este frame
-        if (Physics.SphereCast(transform.position, hitRadius, transform.up, out RaycastHit hit, stepDistance, hitMask)) {
+        if (Physics.SphereCast(transform.position, hitRadius, transform.forward, out RaycastHit hit, stepDistance, hitMask)) {
             transform.position = hit.point;
 
-            // if (hit.collider.TryGetComponent(out EnemyHealth enemy)) enemy.TakeDamage(damage);
+            if (hit.collider.TryGetComponent(out IDamageable target)) target.TakeDamage(damage);
 
             Destroy(gameObject);
             return;
         }
 
-        transform.position += transform.up * stepDistance;
+        transform.position += transform.forward * stepDistance;
     }
 }

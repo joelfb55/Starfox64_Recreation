@@ -11,6 +11,8 @@ public class GameInput : MonoBehaviour{
     public event EventHandler OnShootLaserStarted;
     public event EventHandler OnShootLaserCanceled;
     public event EventHandler OnShootBombAction;
+    public event EventHandler OnPauseAction;
+    public event EventHandler<int> OnSelectCheckpoint;
 
     // Menu
     public event EventHandler<Vector2> OnMenuNavigateAction;
@@ -37,6 +39,10 @@ public class GameInput : MonoBehaviour{
         playerInputActions.Player.ShootLaser.started += ShootLaser_started;
         playerInputActions.Player.ShootLaser.canceled += ShootLaser_canceled;
         playerInputActions.Player.ShootBomb.performed += ShootBomb_performed;
+
+        playerInputActions.Player.Pause.performed += Pause_performed;
+
+        playerInputActions.Player.SelectCheckpoint.performed += SelectCheckpoint_performed;
 
         // Subscripciones MENU
         playerInputActions.Menu.Submit.performed += Submit_performed; 
@@ -92,6 +98,16 @@ public class GameInput : MonoBehaviour{
         OnShootBombAction?.Invoke(this, EventArgs.Empty);
     }
 
+    public void Pause_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        OnPauseAction?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void SelectCheckpoint_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
+        if (!obj.performed) return;
+
+        int index = Mathf.RoundToInt(obj.ReadValue<float>()) - 1;
+        if (index >= 0) OnSelectCheckpoint?.Invoke(this, index);
+    }
 
     // Eventos MENU
     public Vector2 GetNavigationVector(){
