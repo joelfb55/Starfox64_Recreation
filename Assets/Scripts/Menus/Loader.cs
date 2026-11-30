@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using System;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 public class Loader : MonoBehaviour{
     public enum Scene{
@@ -18,8 +19,8 @@ public class Loader : MonoBehaviour{
     private static readonly int ProgressProperty = Shader.PropertyToID("_Progress");
     private Material runtimeTransitionMat;
     private CanvasGroup blockerGroup; // Usado para bloquear clicks
-
     private bool isTransitioning = false;
+
 
     private void SetupTransitionOverlay(){
         // Creacion canvas bloq.
@@ -116,6 +117,35 @@ public class Loader : MonoBehaviour{
         }
 
         yield return AnimateProgress(1f, 0f, transitionDuration);
+        blockerGroup.blocksRaycasts = false;
+        isTransitioning = false;
+    }
+
+
+    public static void LoadPlayerAt(Transform player, Transform targetPosition, float transitionDuration = 0.35f){
+        if (Instance == null || player == null) return;
+        if (Instance.isTransitioning) return;
+        
+        Instance.StartCoroutine(Instance.LoadPlayerAtRoutine(player, targetPosition, transitionDuration));
+    }
+    private IEnumerator LoadPlayerAtRoutine(Transform player, Transform targetPosition, float transitionDuration){
+        Vector3 finalPosition = targetPosition == null? new Vector3(0,0,0) : targetPosition.position;
+        isTransitioning = true;
+        blockerGroup.blocksRaycasts = true;
+
+        yield return AnimateProgress(0f, 1f, transitionDuration);
+
+        Transform container = player.parent;
+        if (container != null){
+            container.position = new Vector3(container.position.x, container.position.y, finalPosition.z);
+        }
+
+        player.position = finalPosition;
+        player.localPosition = new Vector3(player.localPosition.x, player.localPosition.y, 0f);
+        player.localRotation = Quaternion.identity;
+
+        yield return AnimateProgress(1f, 0f, transitionDuration);
+
         blockerGroup.blocksRaycasts = false;
         isTransitioning = false;
     }

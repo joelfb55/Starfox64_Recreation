@@ -5,10 +5,13 @@ public class GameManager : MonoBehaviour{
     public static GameManager Instance { get; private set; }
 
     [Header("Referencias")]
+    [SerializeField] private GameObject playerShip;
     [SerializeField] private PauseMenuUI pauseMenuUI;
-
+    [SerializeField] private Checkpoint[] checkPoints = new Checkpoint[3];
 
     private bool isPaused = false;
+    private Transform actualPickedCheckPoint;
+
 
     private void Awake() {
         if (Instance != null && Instance != this){
@@ -23,9 +26,11 @@ public class GameManager : MonoBehaviour{
             GameInput.Instance.OnMenuCancelAction += GameInput_OnMenuCancelAction;
             GameInput.Instance.OnSelectCheckpoint += GameInput_OnSelectCheckpointAction;
         }
+        for (int i = 0; i < checkPoints.Length; i++){
+            if (checkPoints[i] != null) checkPoints[i].OnCheckPointEnter += Checkpoint_OnCheckPointEnter;
+        }
         
         if (pauseMenuUI != null) pauseMenuUI.Close();
-        
         GameInput.Instance.SwitchToGameplayControls();
     }
     private void OnDestroy(){
@@ -34,6 +39,9 @@ public class GameManager : MonoBehaviour{
             GameInput.Instance.OnPauseAction -= GameInput_OnPauseAction;
             GameInput.Instance.OnMenuCancelAction -= GameInput_OnMenuCancelAction;
             GameInput.Instance.OnSelectCheckpoint -= GameInput_OnSelectCheckpointAction;
+        }
+        for (int i = 0; i < checkPoints.Length; i++){
+            if (checkPoints[i] != null) checkPoints[i].OnCheckPointEnter -= Checkpoint_OnCheckPointEnter;
         }
     }
 
@@ -56,8 +64,25 @@ public class GameManager : MonoBehaviour{
         if (pauseMenuUI != null) pauseMenuUI.Close();
         if (GameInput.Instance != null) GameInput.Instance.SwitchToGameplayControls();
     }
+    
+    
+    private void Checkpoint_OnCheckPointEnter(object sender, Transform checkpoint){ actualPickedCheckPoint = checkpoint;}
     private void GameInput_OnSelectCheckpointAction(object sender, int index){
-        Debug.Log("checkPoint " + index);
-    }
+        if (checkPoints == null || index < 0 || index >= checkPoints.Length) return;
+        if (checkPoints[index] == null || playerShip == null) return;
 
+        Loader.LoadPlayerAt(playerShip.transform, checkPoints[index].transform);
+        for (int i = 0; i < checkPoints.Length; i++){
+            if (checkPoints[i] != null) checkPoints[i].ResetCheckpoint();
+        }
+    }
+    public void Restart(){
+        if (isPaused) ResumeGame();
+        if (playerShip == null) return;
+
+        Loader.LoadPlayerAt(playerShip.transform, actualPickedCheckPoint);
+        for (int i = 0; i < checkPoints.Length; i++){
+            if (checkPoints[i] != null) checkPoints[i].ResetCheckpoint();
+        }
+    }
 }

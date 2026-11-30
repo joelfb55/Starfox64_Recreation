@@ -60,7 +60,7 @@ public class PauseMenuUI : MonoBehaviour{
                 isChanging = true;
                 SoundManager.Instance.PlaySFX(selectSFX);
                 Time.timeScale = 1f;
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                GameManager.Instance.Restart();
             });
         }
 
