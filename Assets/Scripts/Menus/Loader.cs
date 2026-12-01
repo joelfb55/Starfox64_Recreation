@@ -144,6 +144,10 @@ public class Loader : MonoBehaviour{
         player.localPosition = new Vector3(player.localPosition.x, player.localPosition.y, 0f);
         player.localRotation = Quaternion.identity;
 
+        if (ShipMovementController.Instance != null){
+            ShipMovementController.Instance.SnapCameraToShip();
+        }
+
         yield return AnimateProgress(1f, 0f, transitionDuration);
 
         blockerGroup.blocksRaycasts = false;
