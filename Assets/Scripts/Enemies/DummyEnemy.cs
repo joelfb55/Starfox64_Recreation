@@ -14,6 +14,7 @@ public class DummyEnemy : EnemyBase{
         base.Start();
         startLocalPos = transform.localPosition;
     }
+
     private void Update(){
         float hoverOffset = Mathf.Sin(Time.time * hoverFrequency) * hoverAmplitude;
         transform.localPosition = startLocalPos + Vector3.up * hoverOffset;
@@ -21,10 +22,10 @@ public class DummyEnemy : EnemyBase{
         transform.Rotate(Vector3.up * rotationSpeed * Time.deltaTime);
     }
 
-
     protected override void OnDamaged(){
         Debug.Log($"{gameObject.name} golpeado. Vida restante: {currentHealth}");
     }
+
     protected override void Die(){
         Debug.Log($"{gameObject.name} destruido");
         base.Die();
