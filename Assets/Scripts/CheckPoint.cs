@@ -135,23 +135,19 @@ public class Checkpoint : MonoBehaviour{
     private void OnDrawGizmos(){ DrawBoundsGizmo(false);}
     private void OnDrawGizmosSelected(){ DrawBoundsGizmo(true);}
     private void DrawBoundsGizmo(bool isSelected){
-        Camera cam = Camera.main;
-        if (cam == null || cam.transform.parent == null) return;
+        ShipMovementController shipController = ShipMovementController.Instance != null
+            ? ShipMovementController.Instance
+            : FindAnyObjectByType<ShipMovementController>();
 
-        Transform playerContainer = cam.transform.parent;
-        float distZ = Mathf.Abs(cam.transform.localPosition.z);
+        if (shipController == null || shipController.transform.parent == null) return;
 
-        // Esquinas visibles de la camara a la distancia del (0,0,0) del contenedor
-        Vector3 worldBL = cam.ViewportToWorldPoint(new Vector3(viewportMargin.x, viewportMargin.y, distZ));
-        Vector3 worldTR = cam.ViewportToWorldPoint(new Vector3(1f - viewportMargin.x, 1f - viewportMargin.y, distZ));
+        Transform playerContainer = shipController.transform.parent;
+        Vector2 bounds = shipController.GetMovementBounds();
 
-        Vector3 localBL = playerContainer.InverseTransformPoint(worldBL);
-        Vector3 localTR = playerContainer.InverseTransformPoint(worldTR);
-
-        float minX = playerContainer.position.x + localBL.x;
-        float maxX = playerContainer.position.x + localTR.x;
-        float minY = playerContainer.position.y + localBL.y;
-        float maxY = playerContainer.position.y + localTR.y;
+        float minX = playerContainer.position.x - (bounds.x - viewportMargin.x);
+        float maxX = playerContainer.position.x + (bounds.x - viewportMargin.x);
+        float minY = playerContainer.position.y - (bounds.y - viewportMargin.y);
+        float maxY = playerContainer.position.y + (bounds.y - viewportMargin.y);
 
         // Caja proyectada en la Z del checkpoint
         Vector3 boxCenter = new Vector3((minX + maxX) * 0.5f, (minY + maxY) * 0.5f, transform.position.z);
