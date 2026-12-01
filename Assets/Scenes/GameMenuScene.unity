@@ -293,6 +293,7 @@ Transform:
   - {fileID: 184776220}
   - {fileID: 1285491947}
   - {fileID: 684791044}
+  - {fileID: 1030995957}
   m_Father: {fileID: 2034667677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5898879
@@ -307,7 +308,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b034cf3388412e4db029215258edf40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipController
-  playerContainer: {fileID: 2034667677}
   aimTarget3D: {fileID: 300197736}
   playerModel: {fileID: 1285491947}
   rollParticles: {fileID: 184776222}
@@ -336,11 +336,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipShooterController
   aimTarget3D: {fileID: 300197736}
+  centerShooterPoint: {fileID: 1030995957}
   shooterPoints:
   - {fileID: 630742541}
   - {fileID: 1536236101}
+  chargeVisual: {fileID: 1372774822}
   laserPrefab: {fileID: 9120683438321690261, guid: 0683fa403fad62b44ad46007beb46cb0, type: 3}
+  hyperLaserPrefab: {fileID: 9120683438321690261, guid: 762edda2e3e41574da7135d71b6b0954, type: 3}
+  chargedLaserPrefab: {fileID: 1591639066542921049, guid: c8a1370399077c140944cf4288101de2, type: 3}
+  bombPrefab: {fileID: 2103148018693541480, guid: b0a90b93a4e4d3b4f990948da3a44567, type: 3}
   shootingLaserRate: 0.15
+  laserLevel: 1
+  holdToChargeDelay: 1
+  chargeDuration: 0.5
+  maxChargeVisualScale: 0.72
 --- !u!114 &5898881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6620,7 +6629,15 @@ MonoBehaviour:
   aimTarget3D: {fileID: 300197736}
   secondTarget: {fileID: 1292313205}
   distanceFromCamera: 70
+  maxAimDistance: 200
+  aimAssistRadius: 1.2
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
   chaseSpeed: 12
+  normalReticleColor: {r: 1, g: 1, b: 1, a: 1}
+  lockedReticleColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedScaleMultiplier: 0.5
 --- !u!114 &382399960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9071,6 +9088,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030383657}
   m_CullTransparentMesh: 1
+--- !u!1 &1030995956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1030995957}
+  m_Layer: 7
+  m_Name: ShooterLevel1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1030995957
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030995956}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -0.512, z: 2.16}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1372774822}
+  m_Father: {fileID: 5898875}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1064543085
 GameObject:
   m_ObjectHideFlags: 0
@@ -15181,6 +15230,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2865120865312662456, guid: ce5434e356dfb7344a411219a56877fc, type: 3}
   m_PrefabInstance: {fileID: 523619486}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1372774821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1372774822}
+  - component: {fileID: 1372774824}
+  - component: {fileID: 1372774823}
+  m_Layer: 7
+  m_Name: ChargeVisual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1372774822
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372774821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.72, y: 0.72, z: 0.72}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1030995957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1372774823
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372774821}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: d80d1233ed57565439883093b6efae6a, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1372774824
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372774821}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1490258489
 GameObject:
   m_ObjectHideFlags: 0
@@ -21305,7 +21444,7 @@ Transform:
   m_GameObject: {fileID: 2034667676}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 41.2, z: 0}
+  m_LocalPosition: {x: 0, y: 41.2, z: 75.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
