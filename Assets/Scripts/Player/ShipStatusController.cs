@@ -29,6 +29,7 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         Instance = this;
     }
     private void Start(){
+        Debug.Log("START");
         currentLives = maxLives;
         currentShield = maxShield;
         currentBombs = maxBombs;
@@ -67,6 +68,18 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("COLLISION ENTER");
+    }
+
+    /*
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("TRIGGER ENTER");
+        TakeDamage(10);
+    }
+    */
 
     public bool TryUseBomb(){
         if (currentBombs <= 0) return false;

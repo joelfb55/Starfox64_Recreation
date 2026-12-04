@@ -30,6 +30,8 @@ public class ShipMovementController : MonoBehaviour{
     [Space]
     [SerializeField] private int numberOfRolls = 1;
 
+    private Rigidbody rb;
+
     private Camera mainCamera;
     private Transform playerContainer;
     private Vector3 initialCameraLocalPos;
@@ -54,6 +56,7 @@ public class ShipMovementController : MonoBehaviour{
     }
     private void Start(){
         GameInput.Instance.OnRollAction += GameInput_OnRollAction;
+        rb = GetComponent<Rigidbody>();
     }
     private void OnDestroy(){
         if (GameInput.Instance != null){
@@ -92,9 +95,11 @@ public class ShipMovementController : MonoBehaviour{
         clampedPos.x = Mathf.Clamp(clampedPos.x, -xMovLimit, xMovLimit);
         clampedPos.y = Mathf.Clamp(clampedPos.y, -yMovLimit, yMovLimit);
         transform.localPosition = clampedPos;
+        //rb.MovePosition(clampedPos);
     }
     private void LocalMove(float x, float y){
         transform.localPosition += new Vector3(x, y, 0f) * xySpeed * Time.deltaTime;
+        //rb.MovePosition(rb.position + new Vector3(x, y, 0f) * xySpeed * Time.deltaTime);
         ClampPosition();
     }
     private void LookAtTarget(){
@@ -113,9 +118,15 @@ public class ShipMovementController : MonoBehaviour{
     void Update(){
         Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
         LocalMove(moveInput.x, moveInput.y);
-        if(move) if(playerContainer != null) playerContainer.Translate(Vector3.forward * zSpeed * Time.deltaTime, Space.World);
+        if(move && playerContainer != null){
+            playerContainer.Translate(Vector3.forward * zSpeed * Time.deltaTime, Space.World);
+            //rb.MovePosition(rb.position += Vector3.forward * zSpeed * Time.deltaTime);
+        }
         if (!isRolling) HorizontalLean(moveInput.x);
 
+
+        //Debug.Log("Transform: " + transform.position);
+        //Debug.Log("Rigidbody: " + rb.position);
         LookAtTarget();
     }
      private void LateUpdate(){
