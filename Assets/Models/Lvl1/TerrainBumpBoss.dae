@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-09-30T04:47:08.007Z</created>
+        <modified>2026-09-30T04:47:08.007Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+        <image id="tex_0">
+            <init_from>tex_601C1A8.png</init_from>
+        </image>
+    </library_images>
+    <library_effects>
+        <effect id="effect0">
+            <profile_COMMON>
+                <newparam sid="surface0">
+                    <surface type="2D">
+                        <init_from>tex_0</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="sampler0">
+                    <sampler2D>
+                        <source>surface0</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <blinn>
+                        <diffuse>
+                            <texture texture="sampler0" texcoord="UVSET0"></texture>
+                        </diffuse>
+                    </blinn>
+                </technique>
+            </profile_COMMON>
+        </effect>
+    </library_effects>
+    <library_materials>
+        <material id="mat0" name="Mat0">
+            <instance_effect url="#effect0"/>
+        </material>
+    </library_materials>
+    <library_geometries>
+        <geometry id="meshMesh0">
+            <mesh>
+                <source id="pointsMesh0">
+                    <float_array id="pointarrayMesh0" count="153">202 361 -202 291 558 0 1075 0 0 291 558 0 202 594 202 772 0 622 1075 0 0 772 0 622 202 594 202 0 473 291 144 0 1075 -291 453 0 -202 461 202 202 594 202 -372 390 -281 0 473 291 202 361 -202 746 0 -746 0 0 -1075 0 354 -291 -515 0 746 144 0 1075 0 473 291 -202 461 202 -291 453 0 -951 0 0 -372 390 -281 -746 0 -746 -951 0 0 -291 453 0 0 354 -291 0 0 -1075 -746 0 -746 0 354 -291 -372 390 -281 202 594 202 291 558 0 -746 0 -746 -372 390 -281 0 354 -291 1075 0 0 746 0 -746 202 361 -202 -951 0 0 -515 0 746 -202 461 202 202 361 -202 0 354 -291 0 473 291 -202 461 202 -515 0 746</float_array>
+                    <technique_common>
+                        <accessor count="51" source="#pointarrayMesh0" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="uvsMesh0">
+                    <float_array id="uvarrayMesh0" count="102">0.8388671875 0.92578125 0.5947265625 0.9873046875 0.3896484375 0.0048828125 0.7607421875 0.9541015625 0.529296875 0.966796875 0.4091796875 0.0087890625 1.1328125 0.0185546875 0.794921875 0.091796875 0.4501953125 0.9775390625 0.224609375 0.8828125 0 0.0009765625 -0.177734375 -0.013671875 -0.3369140625 -0.03125 -0.458984375 -0.3857421875 0 0 -0.4755859375 -0.1640625 -0.3251953125 0.986328125 -0.6826171875 0.138671875 0.197265625 0.0810546875 -0.0869140625 0.9677734375 0.255859375 0.025390625 1.1259765625 0.12890625 0.4482421875 1 0.5537109375 0.92578125 0.2900390625 0.912109375 0 0 0.4169921875 0.79296875 0.091796875 0.0947265625 0.9287109375 0.1591796875 0.6748046875 0.9892578125 1.7578125 -0.978515625 1.48828125 -1.8115234375 2.3369140625 -1.7509765625 -0.1728515625 -0.244140625 -0.0927734375 -0.478515625 0.1416015625 -0.01953125 0 0 0.9716796875 0.0693359375 0.7265625 0.8818359375 0.3076171875 0.955078125 0.287109375 0.0439453125 1.14453125 0.16015625 0.736328125 0.96484375 0.2900390625 0.0615234375 1.310546875 0.1865234375 0.84375 0.986328125 -0.0595703125 -0.3046875 0.1005859375 -0.4716796875 0.1923828125 0.9755859375 -0.064453125 0.92578125 0 0</float_array>
+                    <technique_common>
+                        <accessor count="51" source="#uvarrayMesh0" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="verticesMesh0">
+                    <input semantic="POSITION" source="#pointsMesh0"/>
+                </vertices>
+                <polylist count="22" material="Material1">
+                    <input offset="0" semantic="VERTEX" source="#verticesMesh0"/>
+                    <input offset="1" semantic="TEXCOORD" source="#uvsMesh0" set="0"/>
+                    <vcount>3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3</vcount>
+                    <p>0 0 1 1 2 2 3 3 4 4 5 5 5 5 6 6 3 3 7 7 8 8 9 9 9 9 10 10 7 7 11 11 12 12 13 13 13 13 14 14 11 11 12 12 15 15 13 13 16 16 17 17 18 18 18 18 19 19 16 16 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 28 28 28 28 29 29 26 26 30 30 31 31 32 32 33 33 34 34 35 35 35 35 36 36 33 33 37 37 38 38 39 39 40 40 41 41 42 42 43 43 44 44 45 45 36 36 46 46 47 47 48 48 49 49 50 50</p>
+                </polylist>
+            </mesh>
+        </geometry>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="node_Mesh0" name="Mesh0">
+                <instance_geometry url="#meshMesh0">
+                    <bind_material>
+                        <technique_common>
+                            <instance_material symbol="Material1" target="#mat0">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                        </technique_common>
+                    </bind_material>
+                </instance_geometry>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>

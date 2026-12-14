@@ -1,0 +1,24 @@
+newmtl Mat4
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6007838.png
+
+newmtl Mat3
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_60078B8.png
+
+newmtl Mat2
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6006F38.png
+
+newmtl Mat1
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6005F38.png
+
+newmtl Mat0
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6004F38.png

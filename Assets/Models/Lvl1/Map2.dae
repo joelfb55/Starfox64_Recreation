@@ -1,0 +1,439 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-10-22T02:03:49.441Z</created>
+        <modified>2026-10-22T02:03:49.441Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+    </library_images>
+    <library_effects>
+    </library_effects>
+    <library_materials>
+    </library_materials>
+    <library_geometries>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="Scenery_group" name="Scenery">
+                <node id="obj_Scenery_0" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-7 0 8000</translate>
+                </node>
+                <node id="obj_Scenery_1" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">1792 0 7721.7998046875</translate>
+                </node>
+                <node id="obj_Scenery_2" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-1780 0 7605.89990234375</translate>
+                </node>
+                <node id="obj_Scenery_3" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">633 0 7386.7001953125</translate>
+                </node>
+                <node id="obj_Scenery_4" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-3720 0 7306.5</translate>
+                </node>
+                <node id="obj_Scenery_5" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-873 0 7218.2998046875</translate>
+                </node>
+                <node id="obj_Scenery_6" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">3482 0 7189.2001953125</translate>
+                </node>
+                <node id="obj_Scenery_7" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">2288 0 6976.7998046875</translate>
+                </node>
+                <node id="obj_Scenery_8" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-2878 0 6788.60009765625</translate>
+                </node>
+                <node id="obj_Scenery_9" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-5651 0 6524.7001953125</translate>
+                </node>
+                <node id="obj_Scenery_10" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">4169 0 6463.2001953125</translate>
+                </node>
+                <node id="obj_Scenery_11" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">5374 0 6378.39990234375</translate>
+                </node>
+                <node id="obj_Scenery_12" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-4495 0 6328.2998046875</translate>
+                </node>
+                <node id="obj_Scenery_13" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-5759 0 5492</translate>
+                </node>
+                <node id="obj_Scenery_14" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">5284 0 5450.2998046875</translate>
+                </node>
+                <node id="obj_Scenery_15" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-6723 0 4964.7998046875</translate>
+                </node>
+                <node id="obj_Scenery_16" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">6579 0 4913.7001953125</translate>
+                </node>
+                <node id="obj_Scenery_17" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">6213 0 4108.60009765625</translate>
+                </node>
+                <node id="obj_Scenery_18" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-6330 0 4022.10009765625</translate>
+                </node>
+                <node id="obj_Scenery_19" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-7275 0 3410.800048828125</translate>
+                </node>
+                <node id="obj_Scenery_20" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">7444 0 3409</translate>
+                </node>
+                <node id="obj_Scenery_21" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-6850 0 2584.199951171875</translate>
+                </node>
+                <node id="obj_Scenery_22" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">6805 0 2468</translate>
+                </node>
+                <node id="obj_Scenery_23" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">7822 0 1762.5</translate>
+                </node>
+                <node id="obj_Scenery_24" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-7746 0 1683.300048828125</translate>
+                </node>
+                <node id="obj_Scenery_25" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-6957 0 933.7999877929688</translate>
+                </node>
+                <node id="obj_Scenery_26" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">6986 0 757.5</translate>
+                </node>
+                <node id="obj_Scenery_27" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">8000 0 -44.400001525878906</translate>
+                </node>
+                <node id="obj_Scenery_28" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-8000 0 -45.400001525878906</translate>
+                </node>
+                <node id="obj_Scenery_29" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">6990 0 -868.2000122070312</translate>
+                </node>
+                <node id="obj_Scenery_30" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-7010 0 -903.5999755859375</translate>
+                </node>
+                <node id="obj_Scenery_31" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">7891 0 -1801.0999755859375</translate>
+                </node>
+                <node id="obj_Scenery_32" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-7805 0 -1877.9000244140625</translate>
+                </node>
+                <node id="obj_Scenery_33" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-6733 0 -2255.5</translate>
+                </node>
+                <node id="obj_Scenery_34" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">6877 0 -2403.800048828125</translate>
+                </node>
+                <node id="obj_Scenery_35" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-7451 0 -3468.89990234375</translate>
+                </node>
+                <node id="obj_Scenery_36" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">7691 0 -3478.89990234375</translate>
+                </node>
+                <node id="obj_Scenery_37" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">6584 0 -3977.800048828125</translate>
+                </node>
+                <node id="obj_Scenery_38" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-6363 0 -4086.5</translate>
+                </node>
+                <node id="obj_Scenery_39" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">7200 0 -5158.60009765625</translate>
+                </node>
+                <node id="obj_Scenery_40" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-6907 0 -5257.10009765625</translate>
+                </node>
+                <node id="obj_Scenery_41" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">5947 0 -5415.89990234375</translate>
+                </node>
+                <node id="obj_Scenery_42" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-5748 0 -5631.89990234375</translate>
+                </node>
+                <node id="obj_Scenery_43" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">4829 0 -6450.10009765625</translate>
+                </node>
+                <node id="obj_Scenery_44" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-4629 0 -6527.7001953125</translate>
+                </node>
+                <node id="obj_Scenery_45" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">5899 0 -6707.7001953125</translate>
+                </node>
+                <node id="obj_Scenery_46" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">2923 0 -6866.60009765625</translate>
+                </node>
+                <node id="obj_Scenery_47" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-5821 0 -6920.60009765625</translate>
+                </node>
+                <node id="obj_Scenery_48" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-2881 0 -6997</translate>
+                </node>
+                <node id="obj_Scenery_49" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">-476 0 -7384.2001953125</translate>
+                </node>
+                <node id="obj_Scenery_50" name="0x3_Corneria_Terrain_Bump_3">
+                    <translate sid="translate">515 0 -7489.39990234375</translate>
+                </node>
+                <node id="obj_Scenery_51" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">3922 0 -7618.39990234375</translate>
+                </node>
+                <node id="obj_Scenery_52" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-4042 0 -7761.10009765625</translate>
+                </node>
+                <node id="obj_Scenery_53" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">1972 0 -8000</translate>
+                </node>
+                <node id="obj_Scenery_54" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2018 0 -8000</translate>
+                </node>
+                <node id="obj_Scenery_55" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">2000 0 -9927.400390625</translate>
+                </node>
+                <node id="obj_Scenery_56" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2014 0 -9969.099609375</translate>
+                </node>
+                <node id="obj_Scenery_57" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2135 0 -11791.2001953125</translate>
+                </node>
+                <node id="obj_Scenery_58" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">2106 0 -11843.099609375</translate>
+                </node>
+                <node id="obj_Scenery_59" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2239 0 -13697</translate>
+                </node>
+                <node id="obj_Scenery_60" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">2290 0 -13724.400390625</translate>
+                </node>
+                <node id="obj_Scenery_61" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2396 0 -15578.2998046875</translate>
+                </node>
+                <node id="obj_Scenery_62" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">2497 0 -15610.5</translate>
+                </node>
+                <node id="obj_Scenery_63" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2558 0 -17468.80078125</translate>
+                </node>
+                <node id="obj_Scenery_64" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">2716 0 -17472.099609375</translate>
+                </node>
+                <node id="obj_Scenery_65" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">-2649 0 -19347.099609375</translate>
+                </node>
+                <node id="obj_Scenery_66" name="0x1_Corneria_Terrain_Bump_Boss">
+                    <translate sid="translate">2842 0 -19374.80078125</translate>
+                </node>
+            </node>
+            <node id="Sprites_group" name="Sprites">
+                <node id="obj_Sprites_0" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">2668 0 5198</translate>
+                </node>
+                <node id="obj_Sprites_1" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-521 0 4503.10009765625</translate>
+                </node>
+                <node id="obj_Sprites_2" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">1531 0 4250.39990234375</translate>
+                </node>
+                <node id="obj_Sprites_3" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-3458 0 4187.2001953125</translate>
+                </node>
+                <node id="obj_Sprites_4" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-1993 0 3746.5</translate>
+                </node>
+                <node id="obj_Sprites_5" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-777 0 3385.300048828125</translate>
+                </node>
+                <node id="obj_Sprites_6" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-5164 0 3239.60009765625</translate>
+                </node>
+                <node id="obj_Sprites_7" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">4112 0 3209.699951171875</translate>
+                </node>
+                <node id="obj_Sprites_8" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">413 0 3143.89990234375</translate>
+                </node>
+                <node id="obj_Sprites_9" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">2327 0 2973.800048828125</translate>
+                </node>
+                <node id="obj_Sprites_10" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-1405 0 2955.39990234375</translate>
+                </node>
+                <node id="obj_Sprites_11" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">3679 0 2734.300048828125</translate>
+                </node>
+                <node id="obj_Sprites_12" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-3427 0 2418.39990234375</translate>
+                </node>
+                <node id="obj_Sprites_13" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">4750 0 1635.199951171875</translate>
+                </node>
+                <node id="obj_Sprites_14" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">594 0 1572.699951171875</translate>
+                </node>
+                <node id="obj_Sprites_15" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-1937 0 1467.4000244140625</translate>
+                </node>
+                <node id="obj_Sprites_16" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-4278 0 1413.300048828125</translate>
+                </node>
+                <node id="obj_Sprites_17" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-834 0 1331.699951171875</translate>
+                </node>
+                <node id="obj_Sprites_18" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">1910 0 1249.699951171875</translate>
+                </node>
+                <node id="obj_Sprites_19" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">5006 0 712.7999877929688</translate>
+                </node>
+                <node id="obj_Sprites_20" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-5827 0 365.29998779296875</translate>
+                </node>
+                <node id="obj_Sprites_21" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-3111 0 365.29998779296875</translate>
+                </node>
+                <node id="obj_Sprites_22" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-4447 0 243.89999389648438</translate>
+                </node>
+                <node id="obj_Sprites_23" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-2306 0 -19.600000381469727</translate>
+                </node>
+                <node id="obj_Sprites_24" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">5345 0 -582.2000122070312</translate>
+                </node>
+                <node id="obj_Sprites_25" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">1247 0 -898.0999755859375</translate>
+                </node>
+                <node id="obj_Sprites_26" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">3711 0 -1150.800048828125</translate>
+                </node>
+                <node id="obj_Sprites_27" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-5071 0 -1324</translate>
+                </node>
+                <node id="obj_Sprites_28" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-3731 0 -1763.699951171875</translate>
+                </node>
+                <node id="obj_Sprites_29" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-1058 0 -2193.10009765625</translate>
+                </node>
+                <node id="obj_Sprites_30" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">3205 0 -2319.39990234375</translate>
+                </node>
+                <node id="obj_Sprites_31" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">1689 0 -2529.199951171875</translate>
+                </node>
+                <node id="obj_Sprites_32" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-2384 0 -2824.800048828125</translate>
+                </node>
+                <node id="obj_Sprites_33" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-4469 0 -2919.60009765625</translate>
+                </node>
+                <node id="obj_Sprites_34" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-3704 0 -3299.300048828125</translate>
+                </node>
+                <node id="obj_Sprites_35" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">3633 0 -3313.10009765625</translate>
+                </node>
+                <node id="obj_Sprites_36" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">300 0 -3961.89990234375</translate>
+                </node>
+                <node id="obj_Sprites_37" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-2796 0 -4646.2001953125</translate>
+                </node>
+                <node id="obj_Sprites_38" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-584 0 -4703.7001953125</translate>
+                </node>
+                <node id="obj_Sprites_39" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">868 0 -4861.60009765625</translate>
+                </node>
+                <node id="obj_Sprites_40" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">2921 0 -5256.89990234375</translate>
+                </node>
+                <node id="obj_Sprites_41" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-1816 0 -5288.5</translate>
+                </node>
+                <node id="obj_Sprites_42" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-73 0 -6433.89990234375</translate>
+                </node>
+                <node id="obj_Sprites_43" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-810 0 -6455.39990234375</translate>
+                </node>
+                <node id="obj_Sprites_44" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">549 0 -6669.7001953125</translate>
+                </node>
+                <node id="obj_Sprites_45" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">496 0 -8276.7998046875</translate>
+                </node>
+                <node id="obj_Sprites_46" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-532 0 -8558</translate>
+                </node>
+                <node id="obj_Sprites_47" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-25 0 -9191.5</translate>
+                </node>
+                <node id="obj_Sprites_48" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-597 0 -9658.2998046875</translate>
+                </node>
+                <node id="obj_Sprites_49" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">575 0 -9681</translate>
+                </node>
+                <node id="obj_Sprites_50" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-4 0 -9943.2998046875</translate>
+                </node>
+                <node id="obj_Sprites_51" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-532 0 -10540.5</translate>
+                </node>
+                <node id="obj_Sprites_52" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">520 0 -10724.7998046875</translate>
+                </node>
+                <node id="obj_Sprites_53" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-113 0 -10769.2001953125</translate>
+                </node>
+                <node id="obj_Sprites_54" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-796 0 -11008.5</translate>
+                </node>
+                <node id="obj_Sprites_55" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">702 0 -11200</translate>
+                </node>
+                <node id="obj_Sprites_56" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-94 0 -11646.5</translate>
+                </node>
+                <node id="obj_Sprites_57" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-781 0 -11786.5</translate>
+                </node>
+                <node id="obj_Sprites_58" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">683 0 -12112.099609375</translate>
+                </node>
+                <node id="obj_Sprites_59" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">2 0 -12988.2998046875</translate>
+                </node>
+                <node id="obj_Sprites_60" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-735 0 -13195.400390625</translate>
+                </node>
+                <node id="obj_Sprites_61" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">856 0 -13726.7998046875</translate>
+                </node>
+                <node id="obj_Sprites_62" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-8 0 -14083.599609375</translate>
+                </node>
+                <node id="obj_Sprites_63" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-724 0 -14156.599609375</translate>
+                </node>
+                <node id="obj_Sprites_64" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-471 0 -14679.7001953125</translate>
+                </node>
+                <node id="obj_Sprites_65" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">1018 0 -14753.7998046875</translate>
+                </node>
+                <node id="obj_Sprites_66" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">301 0 -14777.7998046875</translate>
+                </node>
+                <node id="obj_Sprites_67" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">440 0 -15433.7998046875</translate>
+                </node>
+                <node id="obj_Sprites_68" name="0xA2_Corneria_Tree">
+                    <translate sid="translate">-828 0 -15572.599609375</translate>
+                </node>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>

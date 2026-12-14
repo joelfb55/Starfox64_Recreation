@@ -1,0 +1,11 @@
+newmtl Mat1
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_601DAA0.png
+map_d tex_601DAA0.png
+
+newmtl Mat0
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_601CAA0.png
+map_d tex_601CAA0.png

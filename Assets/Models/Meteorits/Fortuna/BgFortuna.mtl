@@ -1,0 +1,47 @@
+newmtl Mat7
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6015238.png
+map_d tex_6015238.png
+
+newmtl Mat6
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6014238.png
+map_d tex_6014238.png
+
+newmtl Mat5
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6013238.png
+map_d tex_6013238.png
+
+newmtl Mat4
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6012238.png
+map_d tex_6012238.png
+
+newmtl Mat3
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6011238.png
+map_d tex_6011238.png
+
+newmtl Mat2
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_6010238.png
+map_d tex_6010238.png
+
+newmtl Mat1
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_600F238.png
+map_d tex_600F238.png
+
+newmtl Mat0
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd tex_600E238.png
+map_d tex_600E238.png

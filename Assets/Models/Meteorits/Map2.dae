@@ -1,0 +1,1469 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-10-05T22:41:10.062Z</created>
+        <modified>2026-10-05T22:41:10.062Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+    </library_images>
+    <library_effects>
+    </library_effects>
+    <library_materials>
+    </library_materials>
+    <library_geometries>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="Items_group" name="Items">
+                <node id="obj_Items_0" name="0x148_Path_Split_Horizontal">
+                    <translate sid="translate">110 0 -101213.6015625</translate>
+                </node>
+            </node>
+            <node id="EventActors_group" name="EventActors">
+                <node id="obj_EventActors_0" name="0x423_Warp_Zone_Meteor_2">
+                    <translate sid="translate">386 -147 -7329</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_1" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-407 -31 -7264.699996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_2" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">171 -24 -7265.899993896484</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_3" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-189 -28 -7265.899993896484</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_4" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">162 73 -7266.600006103516</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_5" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">41 297 -7267.699996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_6" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-748 -138 -7268.5</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_7" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-412 -135 -7268.800003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_8" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-744 -33 -7269.199996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_9" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-71 297 -7269.600006103516</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_10" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-196 297 -7269.600006103516</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_11" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-646 -138 -7269.600006103516</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_12" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-73 -143 -7269.899993896484</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_13" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-528 76 -7270.300003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_14" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-410 80 -7270.699996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_15" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-748 77 -7270.699996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_16" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">166 -143 -7271.399993896484</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_17" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-528 -141 -7271.800003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_18" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-759 297 -7271.800003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_19" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-188 -147 -7271.800003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_20" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-648 297 -7271.800003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_21" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">43 -135 -7272.199996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_22" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">157 297 -7272.199996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_23" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-741 187 -7272.199996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_24" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">398 305 -7272.5</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_25" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-418 297 -7273.300003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_26" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-193 187 -7273.300003051758</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_27" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-186 81 -7273.699996948242</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_28" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-533 297 -7274</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_29" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">166 187 -7278.100006103516</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_30" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">399 183 -7280.600006103516</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_31" name="0x422_Warp_Zone_Meteor_2">
+                    <translate sid="translate">393 77 -7283.399993896484</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_32" name="0x453_Web_Ship">
+                    <translate sid="translate">-641 1416 -12278.200012207031</translate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_33" name="0x453_Web_Ship">
+                    <translate sid="translate">-1381 740 -12278.200012207031</translate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_34" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">1 0 -22370.599609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 270</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_35" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">-10 0 -20711.599609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_36" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">-10 0 -22140.599609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 225</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_37" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">1 0 -22613.7001953125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 315</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_38" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">1 0 -21812.7998046875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 180</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_39" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">1 0 -21521.7998046875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 135</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_40" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">-10 0 -20989.7998046875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 45</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_41" name="0x3F5_Venom_Space_Fighter">
+                    <translate sid="translate">1 0 -21243.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 90</rotate>
+                    <scale sid="scale">2 2 2</scale>
+                </node>
+                <node id="obj_EventActors_42" name="0x443_Web_Ship">
+                    <translate sid="translate">106 -119 -26798.599609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 45</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_43" name="0x444_Web_Ship">
+                    <translate sid="translate">-60 -124 -26798.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 135</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_44" name="0x445_Web_Ship">
+                    <translate sid="translate">-67 33 -26799.400390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 225</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_45" name="0x446_Web_Ship">
+                    <translate sid="translate">98 36 -26799.400390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 315</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_46" name="0x444_Web_Ship">
+                    <translate sid="translate">24 -124 -26799.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_47" name="0x445_Web_Ship">
+                    <translate sid="translate">-78 -42 -26802.099609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 181</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_48" name="0x443_Web_Ship">
+                    <translate sid="translate">105 -37 -26803.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_49" name="0x446_Web_Ship">
+                    <translate sid="translate">10 41 -26805.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <rotate sid="rotateX">1 0 0 270</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_50" name="0x428_Meteor_5">
+                    <translate sid="translate">718 131 -31382.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_51" name="0x428_Meteor_5">
+                    <translate sid="translate">-548 -315 -31385.400390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_52" name="0x428_Meteor_5">
+                    <translate sid="translate">-374 -6 -31385.5</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_53" name="0x428_Meteor_5">
+                    <translate sid="translate">354 136 -31387.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_54" name="0x428_Meteor_5">
+                    <translate sid="translate">532 -149 -31388.5</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_55" name="0x428_Meteor_5">
+                    <translate sid="translate">357 -161 -31388.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_56" name="0x428_Meteor_5">
+                    <translate sid="translate">-372 455 -31389.5</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_57" name="0x428_Meteor_5">
+                    <translate sid="translate">721 278 -31389.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_58" name="0x428_Meteor_5">
+                    <translate sid="translate">-376 -311 -31390.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_59" name="0x428_Meteor_5">
+                    <translate sid="translate">725 -149 -31391.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_60" name="0x428_Meteor_5">
+                    <translate sid="translate">-552 455 -31391.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_61" name="0x428_Meteor_5">
+                    <translate sid="translate">-555 -18 -31393.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_62" name="0x428_Meteor_5">
+                    <translate sid="translate">713 -323 -31394.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_63" name="0x428_Meteor_5">
+                    <translate sid="translate">-163 455 -31394.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_64" name="0x428_Meteor_5">
+                    <translate sid="translate">530 286 -31394.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_65" name="0x428_Meteor_5">
+                    <translate sid="translate">711 455 -31396.5</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_66" name="0x428_Meteor_5">
+                    <translate sid="translate">-723 -144 -31398</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_67" name="0x428_Meteor_5">
+                    <translate sid="translate">32 -14 -31398.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_68" name="0x428_Meteor_5">
+                    <translate sid="translate">-166 -315 -31398.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_69" name="0x428_Meteor_5">
+                    <translate sid="translate">-164 -14 -31398.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_70" name="0x428_Meteor_5">
+                    <translate sid="translate">919 -157 -31398.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_71" name="0x428_Meteor_5">
+                    <translate sid="translate">189 -141 -31400</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_72" name="0x428_Meteor_5">
+                    <translate sid="translate">720 -18 -31401.099609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_73" name="0x428_Meteor_5">
+                    <translate sid="translate">30 278 -31401.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_74" name="0x428_Meteor_5">
+                    <translate sid="translate">21 -141 -31402.099609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_75" name="0x428_Meteor_5">
+                    <translate sid="translate">28 455 -31402.400390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_76" name="0x428_Meteor_5">
+                    <translate sid="translate">-718 -311 -31403.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_77" name="0x428_Meteor_5">
+                    <translate sid="translate">25 -315 -31403.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_78" name="0x428_Meteor_5">
+                    <translate sid="translate">-726 133 -31404.099609375</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_79" name="0x428_Meteor_5">
+                    <translate sid="translate">-729 -14 -31404.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_80" name="0x428_Meteor_5">
+                    <translate sid="translate">-726 455 -31404.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_81" name="0x428_Meteor_5">
+                    <translate sid="translate">-723 280 -31405.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_82" name="0x428_Meteor_5">
+                    <translate sid="translate">721 21 -31406.900390625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_83" name="0x428_Meteor_5">
+                    <translate sid="translate">186 -14 -31409</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_84" name="0x3F8_Butterfly_Fighter">
+                    <translate sid="translate">17 65 -31719.30078125</translate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_85" name="0x448_Warp_Zone_Meteor_2">
+                    <translate sid="translate">283 -289 -31874.69921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_86" name="0x435_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-240 -297 -31875.30078125</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_87" name="0x448_Warp_Zone_Meteor_2">
+                    <translate sid="translate">276 528 -31972.19921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_88" name="0x435_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-247 520 -31972.80078125</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_89" name="0x448_Warp_Zone_Meteor_2">
+                    <translate sid="translate">275 -140 -32070.19921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_90" name="0x435_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-248 -148 -32070.80078125</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_91" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">33 288 -32087.099609375</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_92" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-467 -115 -32096</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_93" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">25 -105 -32101.19921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_94" name="0x448_Warp_Zone_Meteor_2">
+                    <translate sid="translate">283 302 -32108.400390625</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_95" name="0x435_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-240 295 -32109</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_96" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">568 -102 -32109.19921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_97" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-467 277 -32109.19921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_98" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">568 290 -32109.19921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_99" name="0x46E_Warp_Zone_Meteor_2">
+                    <translate sid="translate">25 -99 -32113.400390625</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_100" name="0x435_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-243 83 -32161.69921875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_101" name="0x448_Warp_Zone_Meteor_2">
+                    <translate sid="translate">276 90 -32169.30078125</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_102" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">722 689 -34919.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_103" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">306 -421 -34966</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_104" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-318 365 -34966</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_105" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-780 -143 -35382.400390625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_106" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">930 689 -35613.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_107" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">283 -467 -35660</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_108" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1035 296 -35683.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_109" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-156 -143 -35868.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_110" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-873 -328 -36215.30078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_111" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">722 -27 -36284.69921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_112" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">283 -282 -36608.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_113" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-133 319 -36631.69921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_114" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-433 203 -36955.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_115" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-966 -189 -37001.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_116" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1023 -259 -37233.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_117" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1147 582 -37320.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_118" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">260 272 -37325.69921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_119" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">352 -189 -37557</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_120" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-665 319 -37580.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_121" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">699 -305 -37788.400390625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_122" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">5 365 -37834.599609375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_123" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-433 41 -37927.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_124" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">909 -586 -38127.400390625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_125" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-966 -189 -38158.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_126" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">375 249 -38317.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_127" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-295 -97 -38413</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_128" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1050 482 -38530.69921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_129" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1006 -143 -38571.099609375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_130" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">425 260 -38712.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_131" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-118 -304 -38752.599609375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_132" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-441 461 -39014.69921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_133" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">748 -82 -39055</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_134" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">647 -465 -39317.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_135" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-139 603 -39337.30078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_136" name="0x434_Meteor_6">
+                    <translate sid="translate">-1589 126 -40950.1015625</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_137" name="0x401_Web_Ship">
+                    <translate sid="translate">-1413 126 -40391.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 195</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_138" name="0x401_Web_Ship">
+                    <translate sid="translate">-1935 126 -40424.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 148</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_139" name="0x401_Web_Ship">
+                    <translate sid="translate">-1614 571 -40479</translate>
+                    <rotate sid="rotateX">1 0 0 135</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_140" name="0x401_Web_Ship">
+                    <translate sid="translate">-1605 -327 -40494.3984375</translate>
+                    <rotate sid="rotateX">1 0 0 226</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_141" name="0x401_Web_Ship">
+                    <translate sid="translate">-923 126 -40924.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 270</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_142" name="0x401_Web_Ship">
+                    <translate sid="translate">-1605 774 -40929.8984375</translate>
+                    <rotate sid="rotateX">1 0 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_143" name="0x401_Web_Ship">
+                    <translate sid="translate">-1605 -485 -40947.8984375</translate>
+                    <rotate sid="rotateX">1 0 0 269</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_144" name="0x401_Web_Ship">
+                    <translate sid="translate">-2195 126 -40956.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 89</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_145" name="0x401_Web_Ship">
+                    <translate sid="translate">-1596 597 -41373.80078125</translate>
+                    <rotate sid="rotateX">1 0 0 46</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_146" name="0x401_Web_Ship">
+                    <translate sid="translate">-1605 -288 -41393.19921875</translate>
+                    <rotate sid="rotateX">1 0 0 315</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_147" name="0x401_Web_Ship">
+                    <translate sid="translate">-1173 126 -41414.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 318</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_148" name="0x401_Web_Ship">
+                    <translate sid="translate">-1876 126 -41499.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 25</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_149" name="0x434_Meteor_6">
+                    <translate sid="translate">1641 -1915 -43699.1015625</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_150" name="0x401_Web_Ship">
+                    <translate sid="translate">1818 -1915 -43140.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 195</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_151" name="0x401_Web_Ship">
+                    <translate sid="translate">1295 -1915 -43173.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 148</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_152" name="0x401_Web_Ship">
+                    <translate sid="translate">1617 -1470 -43228</translate>
+                    <rotate sid="rotateX">1 0 0 135</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_153" name="0x401_Web_Ship">
+                    <translate sid="translate">1626 -2369 -43243.5</translate>
+                    <rotate sid="rotateX">1 0 0 226</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_154" name="0x401_Web_Ship">
+                    <translate sid="translate">2307 -1915 -43673.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 270</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_155" name="0x401_Web_Ship">
+                    <translate sid="translate">1626 -1267 -43679</translate>
+                    <rotate sid="rotateX">1 0 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_156" name="0x401_Web_Ship">
+                    <translate sid="translate">1626 -2526 -43697</translate>
+                    <rotate sid="rotateX">1 0 0 269</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_157" name="0x401_Web_Ship">
+                    <translate sid="translate">1036 -1915 -43705.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 89</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_158" name="0x401_Web_Ship">
+                    <translate sid="translate">1635 -1444 -44122.8984375</translate>
+                    <rotate sid="rotateX">1 0 0 46</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_159" name="0x401_Web_Ship">
+                    <translate sid="translate">1626 -2330 -44142.19921875</translate>
+                    <rotate sid="rotateX">1 0 0 315</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_160" name="0x401_Web_Ship">
+                    <translate sid="translate">2057 -1915 -44163.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 318</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_161" name="0x401_Web_Ship">
+                    <translate sid="translate">1354 -1915 -44248.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 25</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_162" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1806 238 -44951.30078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_163" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1603 -1171 -45415.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_164" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1563 1665 -46501.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_165" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1869 -115 -46966.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_166" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">324 269 -39361.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_167" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1518 -1417 -47435.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_168" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-2072 305 -47475.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_169" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 259 -39767.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_170" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 259 -40129</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_171" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1891 -314 -48206.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_172" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1895 1357 -48323.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_173" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 259 -40472.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_174" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 259 -40797.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_175" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1514 -1279 -48838.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_176" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 259 -41122.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_177" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 259 -41483.6015625</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_178" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1651 283 -49911.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_179" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">340 269 -39362.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_180" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1802 -1088 -50547.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_181" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1629 -26 -51439.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_182" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">2002 305 -51860.30078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_183" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1961 -226 -52391.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_184" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">2068 1023 -52830.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_185" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1581 -226 -53189</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_186" name="0x45B_Butterfly_Fighter">
+                    <translate sid="translate">-363 708 -45397.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_187" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1802 283 -53676.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_188" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1651 -1316 -53837.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_189" name="0x45B_Butterfly_Fighter">
+                    <translate sid="translate">-348 698 -45803.1015625</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_190" name="0x45B_Butterfly_Fighter">
+                    <translate sid="translate">-348 698 -46164.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_191" name="0x45B_Butterfly_Fighter">
+                    <translate sid="translate">-348 698 -46507.5</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_192" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">2090 393 -54561.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_193" name="0x45B_Butterfly_Fighter">
+                    <translate sid="translate">-348 698 -46832.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_194" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1851 -447 -55669.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_195" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1758 1154 -56226.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_196" name="0x45B_Butterfly_Fighter">
+                    <translate sid="translate">-348 708 -45397.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_197" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1917 -1430 -57020</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_198" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1452 327 -58415.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_199" name="0x45C_Butterfly_Fighter">
+                    <translate sid="translate">379 289 -50426.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_200" name="0x45C_Butterfly_Fighter">
+                    <translate sid="translate">394 279 -50832.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_201" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1762 -226 -59190.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_202" name="0x45C_Butterfly_Fighter">
+                    <translate sid="translate">394 279 -51194</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_203" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1625 39 -59566.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_204" name="0x45C_Butterfly_Fighter">
+                    <translate sid="translate">394 279 -51537.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_205" name="0x45C_Butterfly_Fighter">
+                    <translate sid="translate">394 279 -51862.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_206" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1784 -425 -60784.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_207" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">2046 238 -60850.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_208" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1784 -226 -61050.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_209" name="0x45C_Butterfly_Fighter">
+                    <translate sid="translate">394 289 -50427.30078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_210" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1696 216 -62246</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_211" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">-99 -378 -54217.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_212" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1891 -270 -62467.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_213" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">-84 -388 -54623.19921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_214" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">-84 -388 -54984.5</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_215" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1537 283 -63043.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_216" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">-84 -388 -55327.6015625</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_217" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">-84 -388 -55652.69921875</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_218" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1629 -381 -63995.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_219" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-2072 283 -65124.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_220" name="0x45D_Butterfly_Fighter">
+                    <translate sid="translate">-84 -378 -54217.80078125</translate>
+                    <rotate sid="rotateY">0 1 0 180</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_221" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1824 -159 -66475.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_222" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1474 -248 -67051.30078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_223" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">2134 -425 -67848.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_224" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1961 438 -68047.80078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_225" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1514 -292 -68734.30078125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_226" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1581 438 -69708.69921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_227" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1408 -447 -69752.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_228" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">2024 261 -70749.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_229" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1718 -403 -70771.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_230" name="0x472_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1939 -181 -71635.19921875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_231" name="0x443_Web_Ship">
+                    <translate sid="translate">978 -679 -72807.8984375</translate>
+                    <rotate sid="rotateY">0 1 0 155</rotate>
+                    <rotate sid="rotateX">1 0 0 247</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_232" name="0x444_Web_Ship">
+                    <translate sid="translate">807 -679 -72936.296875</translate>
+                    <rotate sid="rotateY">0 1 0 150</rotate>
+                    <rotate sid="rotateX">1 0 0 247</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_233" name="0x445_Web_Ship">
+                    <translate sid="translate">633 -679 -73063</translate>
+                    <rotate sid="rotateY">0 1 0 145</rotate>
+                    <rotate sid="rotateX">1 0 0 247</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_234" name="0x446_Web_Ship">
+                    <translate sid="translate">465 -679 -73179.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 140</rotate>
+                    <rotate sid="rotateX">1 0 0 247</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_235" name="0x447_Web_Ship">
+                    <translate sid="translate">303 -679 -73296.296875</translate>
+                    <rotate sid="rotateY">0 1 0 135</rotate>
+                    <rotate sid="rotateX">1 0 0 247</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_236" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-1387 -224 -79093.8984375</translate>
+                    <rotate sid="rotateY">0 1 0 1</rotate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_237" name="0x441_Web_Ship">
+                    <translate sid="translate">-1408 -199 -79203.1015625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_238" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">1418 271 -79642</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_239" name="0x441_Web_Ship">
+                    <translate sid="translate">1431 304 -79729.6015625</translate>
+                    <rotate sid="rotateY">0 1 0 272</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_240" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-1305 364 -80571.296875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_241" name="0x441_Web_Ship">
+                    <translate sid="translate">-1306 390 -80667.6015625</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_242" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">1370 -53 -81016</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_243" name="0x441_Web_Ship">
+                    <translate sid="translate">1383 -21 -81103.5</translate>
+                    <rotate sid="rotateY">0 1 0 272</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_244" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-1226 -28 -81871.703125</translate>
+                    <rotate sid="rotateY">0 1 0 1</rotate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_245" name="0x441_Web_Ship">
+                    <translate sid="translate">-1251 -3 -81955.796875</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_246" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">1433 162 -82474.296875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_247" name="0x441_Web_Ship">
+                    <translate sid="translate">1446 194 -82574</translate>
+                    <rotate sid="rotateY">0 1 0 272</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_248" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">-1169 -216 -83549</translate>
+                    <rotate sid="rotateY">0 1 0 1</rotate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_249" name="0x441_Web_Ship">
+                    <translate sid="translate">-1176 -190 -83645.203125</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_250" name="0x473_Warp_Zone_Meteor_2">
+                    <translate sid="translate">1306 163 -84485</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_251" name="0x441_Web_Ship">
+                    <translate sid="translate">1319 195 -84566.5</translate>
+                    <rotate sid="rotateY">0 1 0 272</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_252" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">168 241 -86517</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_253" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-989 -257 -86758.296875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_254" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-281 209 -87112.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_255" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">490 450 -87208.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_256" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1053 -385 -87289</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_257" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">200 -160 -87626.703125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_258" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-555 -353 -87803.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_259" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">345 337 -88093.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_260" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-410 -273 -88398.703125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_261" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1101 466 -88607.796875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_262" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">377 -385 -88800.703125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_263" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-796 112 -89170.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_264" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">200 -241 -89218.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_265" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1343 128 -89428</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_266" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-201 -176 -89588.796875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_267" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">425 369 -89862.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_268" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-555 -369 -89910.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_269" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-989 -820 -90055.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_270" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-88 192 -90489.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_271" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-941 -385 -90666.296875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_272" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">490 369 -90859.296875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_273" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-442 -546 -90988</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_274" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">924 160 -91036.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_275" name="0x434_Meteor_6">
+                    <translate sid="translate">2123 367 -92026.296875</translate>
+                    <scale sid="scale">-1 -1 -1</scale>
+                </node>
+                <node id="obj_EventActors_276" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">393 241 -91357.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_277" name="0x401_Web_Ship">
+                    <translate sid="translate">2299 367 -91467.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 195</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_278" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-892 -321 -91470.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_279" name="0x401_Web_Ship">
+                    <translate sid="translate">1777 367 -91500.8984375</translate>
+                    <rotate sid="rotateY">0 1 0 148</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_280" name="0x401_Web_Ship">
+                    <translate sid="translate">2098 811 -91555.203125</translate>
+                    <rotate sid="rotateX">1 0 0 135</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_281" name="0x401_Web_Ship">
+                    <translate sid="translate">2107 -87 -91570.6015625</translate>
+                    <rotate sid="rotateX">1 0 0 226</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_282" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-265 257 -91679.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_283" name="0x401_Web_Ship">
+                    <translate sid="translate">2789 367 -92001</translate>
+                    <rotate sid="rotateY">0 1 0 270</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_284" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-153 -96 -92001.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_285" name="0x401_Web_Ship">
+                    <translate sid="translate">2107 1014 -92006.1015625</translate>
+                    <rotate sid="rotateX">1 0 0 90</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_286" name="0x401_Web_Ship">
+                    <translate sid="translate">2107 -244 -92024.1015625</translate>
+                    <rotate sid="rotateX">1 0 0 269</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_287" name="0x401_Web_Ship">
+                    <translate sid="translate">1517 367 -92032.5</translate>
+                    <rotate sid="rotateY">0 1 0 89</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_288" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">168 -289 -92387.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_289" name="0x401_Web_Ship">
+                    <translate sid="translate">2116 837 -92450</translate>
+                    <rotate sid="rotateX">1 0 0 46</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_290" name="0x401_Web_Ship">
+                    <translate sid="translate">2107 -48 -92469.296875</translate>
+                    <rotate sid="rotateX">1 0 0 315</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_291" name="0x401_Web_Ship">
+                    <translate sid="translate">2539 367 -92490.3984375</translate>
+                    <rotate sid="rotateY">0 1 0 318</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_292" name="0x401_Web_Ship">
+                    <translate sid="translate">1836 367 -92575.5</translate>
+                    <rotate sid="rotateY">0 1 0 25</rotate>
+                    <scale sid="scale">1.5 1.5 1.5</scale>
+                </node>
+                <node id="obj_EventActors_293" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-345 482 -92580.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_294" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-973 -353 -92853.5</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_295" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">409 337 -93014.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_296" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-410 -64 -93223.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_297" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">281 176 -93384.296875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_298" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">860 771 -93512.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_299" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1005 -482 -93834.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_300" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-378 402 -94284.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_301" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">860 -530 -94590.3984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_302" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">249 -241 -94815.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_303" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-555 402 -94896</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_304" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">458 659 -95265.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_305" name="0x41B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-34 -187 -95485.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_306" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-394 -450 -95539.296875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_307" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-892 369 -95635.796875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_308" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">554 -225 -95812.703125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_309" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-538 482 -95989.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_310" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">184 -418 -96102.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_311" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">940 257 -96407.796875</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_312" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1037 -305 -96665.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_313" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">200 -482 -96954.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_314" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-458 418 -97228</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_315" name="0x44B_Warp_Zone_Meteor_1">
+                    <translate sid="translate">651 241 -97453.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_316" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">200 530 -97469.203125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_317" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-603 -369 -97597.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_318" name="0x44A_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-40 -128 -97742.6015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_319" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">409 80 -98032.1015625</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_320" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">-1053 -160 -98144.703125</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+                <node id="obj_EventActors_321" name="0x449_Warp_Zone_Meteor_1">
+                    <translate sid="translate">1165 353 -98385.8984375</translate>
+                    <scale sid="scale">2.5 2.5 2.5</scale>
+                </node>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>

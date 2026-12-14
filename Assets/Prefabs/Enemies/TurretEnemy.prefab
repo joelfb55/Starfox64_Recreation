@@ -1,0 +1,276 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5293267597846874034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5652038342200973197}
+  - component: {fileID: 5289424978873111415}
+  - component: {fileID: 3271516142522401287}
+  - component: {fileID: 5147090759020942519}
+  - component: {fileID: 4993058088255997044}
+  m_Layer: 6
+  m_Name: TurretEnemy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5652038342200973197
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 39.8, y: 1.71, z: -115}
+  m_LocalScale: {x: 3.3791752, y: 3.4313836, z: 5.511013}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4598352990735801803}
+  - {fileID: 3824503638910850639}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5289424978873111415
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &3271516142522401287
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &5147090759020942519
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4993058088255997044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71a1822ae90047489b66e291906b7da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TurretEnemy
+  dropTable:
+  - pickupPrefab: {fileID: 2195606341579071916, guid: b9c0a3cc8335690458fc39e14d9c212f, type: 3}
+    weight: 0.33333334
+  - pickupPrefab: {fileID: 5599845315692701024, guid: 90bca3184f5eb724f88825f3e2e42384, type: 3}
+    weight: 0.33333334
+  - pickupPrefab: {fileID: 5310713927063991024, guid: 4881dc2895e8abb448c6925a5995364d, type: 3}
+    weight: 0.33333334
+  explosionPrefab: {fileID: 2150638665108298430, guid: 5f95c30caa7955e47a5b17b2ffb6cbd9, type: 3}
+  maxHealth: 10
+  dropChance: 0.3
+  deathSound: {fileID: 11400000, guid: ebab1abf3d5199d4798b81d97cd97516, type: 2}
+  turretRotationSpeed: 30
+  projectilePrefab: {fileID: 8009209417852812757, guid: 8985a5f9aeb3acc4d8ba52f964f440cb, type: 3}
+  muzzle: {fileID: 3824503638910850639}
+  fireRate: 0.5
+  shootRange: 80
+  aimTolerance: 10
+  spreadAngle: 0
+--- !u!1 &7672551273951318549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3824503638910850639}
+  m_Layer: 0
+  m_Name: Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3824503638910850639
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7672551273951318549}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0.008, y: 0.707, z: -0.802}
+  m_LocalScale: {x: 0.2959302, y: 0.2914276, z: 0.18145484}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5652038342200973197}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!1001 &4060585312472332832
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5652038342200973197}
+    m_Modifications:
+    - target: {fileID: -8808878123899235148, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2959302
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2914276
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.18145484
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.49834147
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6345285779419725671, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1031432010919690497, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 378286126945020640, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Name
+      value: MeteoTurret
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643330860819165402, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+--- !u!4 &4598352990735801803 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f0c8e0ac0574f27469de13b2021ebd3c, type: 3}
+  m_PrefabInstance: {fileID: 4060585312472332832}
+  m_PrefabAsset: {fileID: 0}

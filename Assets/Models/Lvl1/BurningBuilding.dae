@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-09-29T21:49:24.369Z</created>
+        <modified>2026-09-29T21:49:24.369Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+        <image id="tex_0">
+            <init_from>tex_6019E60.png</init_from>
+        </image>
+        <image id="tex_1">
+            <init_from>tex_6019C60.png</init_from>
+        </image>
+    </library_images>
+    <library_effects>
+        <effect id="effect0">
+            <profile_COMMON>
+                <newparam sid="surface0">
+                    <surface type="2D">
+                        <init_from>tex_0</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="sampler0">
+                    <sampler2D>
+                        <source>surface0</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <blinn>
+                        <diffuse>
+                            <texture texture="sampler0" texcoord="UVSET0"></texture>
+                        </diffuse>
+                    </blinn>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="effect1">
+            <profile_COMMON>
+                <newparam sid="surface1">
+                    <surface type="2D">
+                        <init_from>tex_1</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="sampler1">
+                    <sampler2D>
+                        <source>surface1</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <blinn>
+                        <diffuse>
+                            <texture texture="sampler1" texcoord="UVSET0"></texture>
+                        </diffuse>
+                    </blinn>
+                </technique>
+            </profile_COMMON>
+        </effect>
+    </library_effects>
+    <library_materials>
+        <material id="mat0" name="Mat0">
+            <instance_effect url="#effect0"/>
+        </material>
+        <material id="mat1" name="Mat1">
+            <instance_effect url="#effect1"/>
+        </material>
+    </library_materials>
+    <library_geometries>
+        <geometry id="meshMesh0">
+            <mesh>
+                <source id="pointsMesh0">
+                    <float_array id="pointarrayMesh0" count="39">176 0 176 176 391 176 60 281 176 -176 0 176 -176 306 176 176 0 -176 176 584 -176 176 391 176 176 0 176 -176 0 176 -176 306 176 -176 499 -176 -176 0 -176</float_array>
+                    <technique_common>
+                        <accessor count="13" source="#pointarrayMesh0" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="uvsMesh0">
+                    <float_array id="uvarrayMesh0" count="26">3.9931640625 0 3.9931640625 4.4423828125 2.673828125 3.197265625 0 0 0 3.4794921875 4.0048828125 0.0009765625 4.0048828125 6.65625 0 4.4560546875 0 0 3.9970703125 0.0009765625 3.9970703125 3.4833984375 0 5.6796875 0 0</float_array>
+                    <technique_common>
+                        <accessor count="13" source="#uvarrayMesh0" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="verticesMesh0">
+                    <input semantic="POSITION" source="#pointsMesh0"/>
+                </vertices>
+                <polylist count="7" material="Material1">
+                    <input offset="0" semantic="VERTEX" source="#verticesMesh0"/>
+                    <input offset="1" semantic="TEXCOORD" source="#uvsMesh0" set="0"/>
+                    <vcount>3 3 3 3 3 3 3</vcount>
+                    <p>0 0 1 1 2 2 0 0 2 2 3 3 2 2 4 4 3 3 5 5 6 6 7 7 5 5 7 7 8 8 9 9 10 10 11 11 9 9 11 11 12 12</p>
+                </polylist>
+            </mesh>
+        </geometry>
+        <geometry id="meshMesh1">
+            <mesh>
+                <source id="pointsMesh1">
+                    <float_array id="pointarrayMesh1" count="48">60 353 0 0 584 -176 -176 499 -176 60 353 0 -176 499 -176 -176 306 176 60 353 0 60 281 176 176 584 -176 176 584 -176 60 353 0 -176 306 176 60 281 176 60 353 0 176 391 176 176 584 -176</float_array>
+                    <technique_common>
+                        <accessor count="16" source="#pointarrayMesh1" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="uvsMesh1">
+                    <float_array id="uvarrayMesh1" count="32">0.759765625 -1.5 1 0 0 0 0.44140625 -0.591796875 1 0 0.005859375 0.001953125 1 0 0 0 2.31640625 -0.990234375 0 0 0.66015625 1.65234375 0 0 1 0 0.96875 0.802734375 1 0 2.1015625 2.5</float_array>
+                    <technique_common>
+                        <accessor count="16" source="#uvarrayMesh1" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="verticesMesh1">
+                    <input semantic="POSITION" source="#pointsMesh1"/>
+                </vertices>
+                <polylist count="6" material="Material1">
+                    <input offset="0" semantic="VERTEX" source="#verticesMesh1"/>
+                    <input offset="1" semantic="TEXCOORD" source="#uvsMesh1" set="0"/>
+                    <vcount>3 3 3 3 3 3</vcount>
+                    <p>0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 1 1 10 10 11 11 12 12 13 13 7 7 14 14 15 15</p>
+                </polylist>
+            </mesh>
+        </geometry>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="node_Mesh0" name="Mesh0">
+                <instance_geometry url="#meshMesh0">
+                    <bind_material>
+                        <technique_common>
+                            <instance_material symbol="Material1" target="#mat0">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                        </technique_common>
+                    </bind_material>
+                </instance_geometry>
+            </node>
+            <node id="node_Mesh1" name="Mesh1">
+                <instance_geometry url="#meshMesh1">
+                    <bind_material>
+                        <technique_common>
+                            <instance_material symbol="Material1" target="#mat1">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                        </technique_common>
+                    </bind_material>
+                </instance_geometry>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>

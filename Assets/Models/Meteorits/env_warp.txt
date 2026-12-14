@@ -1,0 +1,6 @@
+Background Color rgb(0, 0, 0)
+Fog Color rgb(178, 190, 90)
+Ambient Light rgb(0, 50, 100)
+
+Light Color rgb(200, 200, 120)
+Light Angle xyz(-59, 58, 13)

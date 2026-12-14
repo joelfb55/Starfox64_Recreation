@@ -1,0 +1,334 @@
+<?xml version="1.0"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>Star Pear SixDaeFour</authoring_tool>
+        </contributor>
+        <created>2026-11-09T00:47:25.671Z</created>
+        <modified>2026-11-09T00:47:25.671Z</modified>
+		<unit meter="0.01" name="centimeter" />
+        <up_axis>Y_UP</up_axis>
+    </asset>
+    <library_images>
+        <image id="tex_0">
+            <init_from>tex_6009E80.png</init_from>
+        </image>
+        <image id="tex_1">
+            <init_from>tex_600B708.png</init_from>
+        </image>
+    </library_images>
+    <library_effects>
+        <effect id="effect0">
+            <profile_COMMON>
+                <newparam sid="surface0">
+                    <surface type="2D">
+                        <init_from>tex_0</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="sampler0">
+                    <sampler2D>
+                        <source>surface0</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <blinn>
+                        <diffuse>
+                            <texture texture="sampler0" texcoord="UVSET0"></texture>
+                        </diffuse>
+                    </blinn>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="effect1">
+            <profile_COMMON>
+                <newparam sid="surface1">
+                    <surface type="2D">
+                        <init_from>tex_1</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="sampler1">
+                    <sampler2D>
+                        <source>surface1</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <blinn>
+                        <diffuse>
+                            <texture texture="sampler1" texcoord="UVSET0"></texture>
+                        </diffuse>
+                    </blinn>
+                </technique>
+            </profile_COMMON>
+        </effect>
+    </library_effects>
+    <library_materials>
+        <material id="mat0" name="Mat0">
+            <instance_effect url="#effect0"/>
+        </material>
+        <material id="mat1" name="Mat1">
+            <instance_effect url="#effect1"/>
+        </material>
+    </library_materials>
+    <library_geometries>
+        <geometry id="meshMesh0">
+            <mesh>
+                <source id="pointsMesh0">
+                    <float_array id="pointarrayMesh0" count="87">5 0 -15 4 -11 -7 3 0 0 10 0 -26 5 12 -7 11 20 -13 18 23 -15 5 12 7 11 20 13 18 23 15 9 -20 -13 18 0 -30 26 19 -13 26 19 13 17 -23 -15 25 0 -26 31 0 -15 24 -20 -13 9 -20 13 17 -23 15 24 -20 13 30 -12 -7 30 -12 7 18 0 30 25 0 26 31 0 15 4 -11 7 5 0 15 10 0 26</float_array>
+                    <technique_common>
+                        <accessor count="29" source="#pointarrayMesh0" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="uvsMesh0">
+                    <float_array id="uvarrayMesh0" count="58">1.9931640625 0.46484375 1.2470703125 1.603515625 0.5 0.4580078125 3.0869140625 0.482421875 1.2470703125 -0.67578125 1.79296875 -1.4921875 1.9931640625 -1.7734375 -0.24609375 -0.67578125 -0.7919921875 -1.4921875 -0.9921875 -1.7734375 1.79296875 2.45703125 3.4873046875 0.5078125 1.79296875 -1.443359375 -0.7919921875 -1.443359375 1.9931640625 2.787109375 3.0869140625 0.5322265625 1.9931640625 0.55078125 1.79296875 2.505859375 -0.7919921875 2.45703125 -0.9921875 2.787109375 -0.7919921875 2.505859375 1.2470703125 1.689453125 -0.24609375 1.689453125 -2.486328125 0.5078125 -2.0859375 0.5322265625 -0.9921875 0.55078125 -0.24609375 1.603515625 -0.9921875 0.46484375 -2.0859375 0.482421875</float_array>
+                    <technique_common>
+                        <accessor count="29" source="#uvarrayMesh0" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="verticesMesh0">
+                    <input semantic="POSITION" source="#pointsMesh0"/>
+                </vertices>
+                <polylist count="50" material="Material1">
+                    <input offset="0" semantic="VERTEX" source="#verticesMesh0"/>
+                    <input offset="1" semantic="TEXCOORD" source="#uvsMesh0" set="0"/>
+                    <vcount>3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3</vcount>
+                    <p>0 0 1 1 2 2 1 1 0 0 3 3 4 4 0 0 2 2 0 0 5 5 3 3 0 0 4 4 5 5 3 3 5 5 6 6 7 7 8 8 5 5 7 7 5 5 4 4 8 8 9 9 6 6 8 8 6 6 5 5 10 10 3 3 11 11 3 3 6 6 11 11 11 11 6 6 12 12 9 9 13 13 12 12 9 9 12 12 6 6 10 10 11 11 14 14 11 11 12 12 15 15 14 14 11 11 15 15 15 15 12 12 16 16 17 17 15 15 16 16 14 14 15 15 17 17 1 1 3 3 10 10 7 7 4 4 2 2 18 18 14 14 19 19 14 14 17 17 20 20 14 14 20 20 19 19 18 18 10 10 14 14 17 17 21 21 22 22 17 17 22 22 20 20 17 17 16 16 21 21 8 8 23 23 9 9 9 9 23 23 24 24 9 9 24 24 13 13 24 24 22 22 25 25 23 23 20 20 24 24 24 24 20 20 22 22 13 13 24 24 25 25 26 26 27 27 2 2 1 1 26 26 2 2 27 27 7 7 2 2 7 7 28 28 8 8 7 7 27 27 28 28 27 27 18 18 28 28 28 28 18 18 19 19 28 28 19 19 23 23 8 8 28 28 23 23 27 27 26 26 18 18 23 23 19 19 20 20 26 26 1 1 10 10 26 26 10 10 18 18</p>
+                </polylist>
+            </mesh>
+        </geometry>
+        <geometry id="meshMesh1">
+            <mesh>
+                <source id="pointsMesh1">
+                    <float_array id="pointarrayMesh1" count="363">25 -21 -3 9 -28 0 10 -29 -3 -5 -31 0 -5 -33 -4 11 -27 -13 23 -19 0 -12 -30 0 -13 -30 -8 -3 -31 -18 -3 -31 18 10 -29 3 11 -27 13 26 -17 12 14 -22 22 1 -23 29 25 -21 3 9 -10 38 20 -12 28 3 -6 41 -6 -20 32 -11 -28 19 -5 -33 4 -3 4 38 -10 -15 29 -18 -27 -8 -11 -28 -19 -20 -22 0 -20 -16 -9 -17 -24 -18 -9 6 -22 -10 -15 -29 -9 6 22 -20 -16 9 -17 -24 18 -10 26 32 -14 24 11 -9 6 -22 -20 -16 -9 -14 24 -11 -5 18 41 -18 -27 8 -20 -22 0 -13 -30 8 4 33 38 3 14 45 13 30 41 13 7 41 23 22 38 12 46 29 22 44 32 1 44 22 21 54 17 30 50 19 31 35 29 25 0 31 32 11 28 37 41 18 38 21 22 33 -5 17 40 6 12 42 28 13 -9 33 5 8 50 3 41 41 2 44 27 3 43 9 3 34 51 3 39 40 0 34 50 0 42 27 0 36 -7 3 42 11 0 -18 -27 -8 -12 -30 0 -5 -31 0 9 -28 0 41 41 -2 44 27 -3 34 51 -3 26 55 -3 25 54 0 26 55 3 8 50 -3 9 48 0 8 50 -3 42 28 -13 38 21 -22 31 35 -29 37 41 -18 40 6 -12 43 9 -3 13 30 -41 22 44 -32 23 22 -38 30 50 -19 12 46 -29 21 54 -17 1 44 -22 4 33 -38 -14 24 -11 -9 33 -5 -10 26 -32 32 11 -28 34 -6 0 26 -17 -12 33 -5 -17 36 -7 -3 20 -12 -28 25 0 -31 -2 38 0 -9 33 -5 14 -22 -22 1 -23 -29 -5 18 -41 -3 4 -38 3 14 -45 3 -6 -41 -6 -20 -32 13 7 -41 9 -10 -38</float_array>
+                    <technique_common>
+                        <accessor count="121" source="#pointarrayMesh1" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="uvsMesh1">
+                    <float_array id="uvarrayMesh1" count="242">3.7548828125 -6.109375 7 -6.8466796875 5.984375 -6.8095703125 7 -6.1396484375 6.755859375 -6.1865234375 5.3076171875 -6.2607421875 3.5 -6.212890625 7 -5.80859375 6.66796875 -5.763671875 6.0283203125 -5.8662109375 0.9716796875 -5.8662109375 1.015625 -6.8095703125 1.6923828125 -6.2607421875 2.7119140625 -5.6669921875 1.86328125 -5.68359375 1.376953125 -5.3515625 3.2451171875 -6.109375 1.68359375 -4.626953125 2.0751953125 -4.9921875 1.5087890625 -4.3251953125 1.18359375 -5.0498046875 0.7822265625 -5.533203125 0.244140625 -6.1865234375 1.3486328125 -3.8779296875 1.0283203125 -4.84765625 6.7177734375 -5.4736328125 6.2177734375 -5.533203125 7 -5.2578125 6.7080078125 -5.017578125 6.3720703125 -5.3076171875 6.087890625 -3.865234375 5.9716796875 -4.84765625 0.912109375 -3.865234375 0.2919921875 -5.017578125 0.6279296875 -5.3076171875 1.08984375 -2.658203125 0.443359375 -2.51171875 -0.9111328125 -3.865234375 -0.291015625 -5.017578125 -0.4423828125 -2.51171875 1.322265625 -3.12109375 0.2822265625 -5.4736328125 0 -5.2578125 0.33203125 -5.763671875 1.53515625 -2.3232421875 1.533203125 -3.365234375 1.783203125 -2.5390625 1.7939453125 -3.6982421875 2.060546875 -2.880859375 1.767578125 -1.5380859375 2.083984375 -1.759765625 1.271484375 -1.4267578125 2.3056640625 -0.9423828125 2.60546875 -1.2890625 2.38671875 -2.150390625 2.201171875 -4.1962890625 2.4462890625 -3.498046875 2.8251953125 -1.77734375 2.72265625 -2.8701171875 2.7451171875 -4.6708984375 3.05078125 -3.8115234375 3.0537109375 -2.4462890625 0.2421875 -1.689453125 0.7568359375 -0.25 3.40625 -1.72265625 3.4072265625 -2.4736328125 3.3935546875 -3.599609375 3.3701171875 -1.1552734375 3.5 -1.6689453125 3.5 -1.146484375 3.5 -2.3818359375 3.3583984375 -4.896484375 3.5 -3.486328125 -0.28125 -5.4736328125 0 -5.80859375 0 -6.1396484375 0 -6.8466796875 3.59375 -1.72265625 3.5927734375 -2.4736328125 3.6298828125 -1.1552734375 3.7177734375 -0.7099609375 3.5 -0.669921875 3.2822265625 -0.7099609375 -0.755859375 -0.25 0 -0.169921875 6.2431640625 -0.25 3.9462890625 -2.4462890625 4.27734375 -2.8701171875 4.61328125 -2.150390625 4.1748046875 -1.77734375 3.94921875 -3.8115234375 3.6064453125 -3.599609375 5.216796875 -2.5390625 4.916015625 -1.759765625 4.939453125 -2.880859375 4.39453125 -1.2890625 5.232421875 -1.5380859375 4.6943359375 -0.9423828125 5.728515625 -1.4267578125 5.46484375 -2.3232421875 6.556640625 -2.51171875 6.7578125 -1.689453125 5.91015625 -2.658203125 4.5537109375 -3.498046875 3.5 -4.9169921875 4.2880859375 -5.6669921875 4.2548828125 -4.6708984375 3.6416015625 -4.896484375 4.9248046875 -4.9921875 4.798828125 -4.1962890625 0 -1.06640625 -0.2412109375 -1.689453125 5.13671875 -5.68359375 5.623046875 -5.3515625 5.677734375 -3.12109375 5.6513671875 -3.8779296875 5.466796875 -3.365234375 5.4912109375 -4.3251953125 5.81640625 -5.0498046875 5.2060546875 -3.6982421875 5.31640625 -4.626953125</float_array>
+                    <technique_common>
+                        <accessor count="121" source="#uvarrayMesh1" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="verticesMesh1">
+                    <input semantic="POSITION" source="#pointsMesh1"/>
+                </vertices>
+                <polylist count="218" material="Material1">
+                    <input offset="0" semantic="VERTEX" source="#verticesMesh1"/>
+                    <input offset="1" semantic="TEXCOORD" source="#uvsMesh1" set="0"/>
+                    <vcount>3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3</vcount>
+                    <p>0 0 1 1 2 2 2 2 1 1 3 3 2 2 3 3 4 4 0 0 2 2 5 5 5 5 2 2 4 4 0 0 6 6 1 1 4 4 3 3 7 7 4 4 7 7 8 8 9 9 4 4 8 8 5 5 4 4 9 9 10 10 11 11 12 12 13 13 14 14 12 12 12 12 14 14 15 15 12 12 15 15 10 10 12 12 11 11 16 16 16 16 13 13 12 12 17 17 14 14 18 18 18 18 14 14 13 13 17 17 15 15 14 14 19 19 20 20 15 15 19 19 15 15 17 17 10 10 15 15 20 20 21 21 22 22 10 10 10 10 22 22 11 11 10 10 20 20 21 21 23 23 24 24 20 20 23 23 20 20 19 19 21 21 20 20 24 24 25 25 8 8 7 7 26 26 8 8 25 25 9 9 8 8 26 26 25 25 27 27 28 28 29 29 25 25 28 28 26 26 25 25 29 29 11 11 6 6 16 16 28 28 30 30 31 31 31 31 29 29 28 28 32 32 24 24 23 23 24 24 32 32 33 33 21 21 24 24 34 34 33 33 34 34 24 24 35 35 36 36 32 32 37 37 38 38 33 33 37 37 33 33 32 32 36 36 39 39 37 37 36 36 37 37 32 32 32 32 23 23 40 40 32 32 40 40 35 35 33 33 41 41 34 34 41 41 33 33 42 42 33 33 38 38 42 42 34 34 43 43 21 21 21 21 43 43 22 22 34 34 41 41 43 43 44 44 45 45 46 46 46 46 45 45 47 47 46 46 47 47 48 48 46 46 49 49 44 44 46 46 50 50 49 49 48 48 50 50 46 46 51 51 49 49 52 52 52 52 49 49 50 50 44 44 49 49 51 51 35 35 40 40 44 44 44 44 40 40 45 45 44 44 51 51 35 35 52 52 50 50 53 53 53 53 50 50 54 54 48 48 54 54 50 50 36 36 35 35 51 51 45 45 40 40 23 23 48 48 47 47 55 55 48 48 55 55 56 56 56 56 54 54 48 48 53 53 54 54 57 57 57 57 54 54 58 58 56 56 58 58 54 54 56 56 55 55 59 59 59 59 60 60 56 56 60 60 58 58 56 56 57 57 58 58 61 61 61 61 58 58 60 60 36 36 51 51 62 62 62 62 51 51 63 63 52 52 63 63 51 51 61 61 64 64 57 57 61 61 65 65 64 64 60 60 66 66 61 61 66 66 65 65 61 61 57 57 64 64 67 67 65 65 68 68 64 64 64 64 68 68 69 69 64 64 69 69 67 67 57 57 67 67 53 53 65 65 70 70 68 68 66 66 70 70 65 65 60 60 59 59 71 71 71 71 66 66 60 60 71 71 72 72 66 66 66 66 72 72 70 70 73 73 41 41 42 42 74 74 41 41 73 73 74 74 43 43 41 41 74 74 75 75 22 22 22 22 75 75 76 76 22 22 76 76 11 11 22 22 43 43 74 74 77 77 68 68 70 70 77 77 70 70 78 78 78 78 70 70 72 72 79 79 68 68 77 77 79 79 69 69 68 68 80 80 81 81 69 69 80 80 69 69 79 79 67 67 69 69 81 81 53 53 67 67 82 82 67 67 81 81 82 82 83 83 84 84 81 81 85 85 81 81 80 80 82 82 81 81 84 84 86 86 87 87 88 88 86 86 88 88 89 89 90 90 87 87 86 86 86 86 78 78 91 91 89 89 78 78 86 86 91 91 90 90 86 86 92 92 93 93 88 88 92 92 88 88 94 94 94 94 88 88 87 87 89 89 88 88 93 93 89 89 77 77 78 78 78 78 72 72 91 91 89 89 93 93 95 95 95 95 96 96 97 97 97 97 96 96 98 98 97 97 80 80 79 79 85 85 80 80 97 97 98 98 85 85 97 97 97 97 79 79 95 95 98 98 96 96 99 99 99 99 96 96 93 93 95 95 93 93 96 96 100 100 101 101 98 98 98 98 102 102 100 100 85 85 98 98 101 101 102 102 98 98 99 99 95 95 79 79 77 77 95 95 77 77 89 89 99 99 93 93 92 92 94 94 87 87 103 103 103 103 87 87 90 90 53 53 82 82 52 52 82 82 84 84 63 63 52 52 82 82 63 63 16 16 104 104 71 71 71 71 104 104 72 72 13 13 16 16 71 71 71 71 59 59 13 13 13 13 59 59 18 18 59 59 55 55 18 18 105 105 106 106 107 107 107 107 104 104 6 6 91 91 104 104 107 107 107 107 0 0 105 105 107 107 6 6 0 0 90 90 91 91 107 107 107 107 106 106 90 90 108 108 109 109 106 106 106 106 109 109 103 103 90 90 106 106 103 103 106 106 105 105 108 108 63 63 110 110 62 62 63 63 84 84 110 110 105 105 0 0 5 5 11 11 76 76 6 6 16 16 6 6 104 104 110 110 84 84 83 83 62 62 110 110 111 111 111 111 39 39 36 36 111 111 36 36 62 62 91 91 72 72 104 104 9 9 112 112 5 5 5 5 112 112 105 105 105 105 112 112 108 108 83 83 111 111 110 110 26 26 113 113 9 9 9 9 113 113 112 112 114 114 115 115 30 30 115 115 114 114 116 116 115 115 116 116 117 117 117 117 31 31 115 115 115 115 31 31 30 30 29 29 31 31 118 118 117 117 118 118 31 31 30 30 100 100 102 102 102 102 114 114 30 30 29 29 118 118 26 26 26 26 118 118 113 113 23 23 19 19 45 45 47 47 45 45 19 19 19 19 17 17 47 47 18 18 47 47 17 17 18 18 55 55 47 47 99 99 114 114 102 102 92 92 116 116 114 114 92 92 114 114 99 99 117 117 119 119 120 120 117 117 116 116 119 119 120 120 118 118 117 117 94 94 116 116 92 92 94 94 119 119 116 116 120 120 109 109 108 108 108 108 112 112 113 113 108 108 113 113 120 120 120 120 113 113 118 118 120 120 119 119 109 109 103 103 119 119 94 94 103 103 109 109 119 119</p>
+                </polylist>
+            </mesh>
+        </geometry>
+    </library_geometries>
+    <library_visual_scenes>
+        <visual_scene id="VisualSceneNode">
+            <node id="node_Node0" name="Root">
+                <scale sid="scale">10 10 10</scale>
+                <node id="node_Node1" name="Node0">
+                    <translate sid="translate">0 -25.562999725341797 -22.658000946044922</translate>
+                    <rotate sid="rotateY">0 1 0 90</rotate>
+                    <node id="node_Node2" name="Node2">
+                        <rotate sid="rotateZ">0 0 1 100</rotate>
+                        <node id="node_Mesh0" name="Mesh0">
+                            <instance_geometry url="#meshMesh0">
+                                <bind_material>
+                                    <technique_common>
+                                        <instance_material symbol="Material1" target="#mat0">
+                                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                                        </instance_material>
+                                    </technique_common>
+                                </bind_material>
+                            </instance_geometry>
+                        </node>
+                        <node id="node_Node3" name="Node1">
+                            <translate sid="translate">35.24800109863281 0 0</translate>
+                            <rotate sid="rotateZ">0 0 1 20</rotate>
+                            <node id="node_Mesh1" name="Mesh1">
+                                <instance_geometry url="#meshMesh1">
+                                    <bind_material>
+                                        <technique_common>
+                                            <instance_material symbol="Material1" target="#mat1">
+                                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                                            </instance_material>
+                                        </technique_common>
+                                    </bind_material>
+                                </instance_geometry>
+                            </node>
+                        </node>
+                    </node>
+                </node>
+                <node id="tentroot" name="Tentacles_Pos">
+                    <translate sid="translate">0 -16 0</translate>
+                    <node id="tent0" name="Tentacle_0">
+                        <rotate sid="rotateY">0 1 0 0</rotate>
+                        <translate sid="translate">0 10 0</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent1" name="Tentacle_1">
+                        <rotate sid="rotateY">0 1 0 50</rotate>
+                        <translate sid="translate">0 10 0.8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent2" name="Tentacle_2">
+                        <rotate sid="rotateY">0 1 0 100</rotate>
+                        <translate sid="translate">0 10 1.6</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent3" name="Tentacle_3">
+                        <rotate sid="rotateY">0 1 0 150</rotate>
+                        <translate sid="translate">0 10 2.4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent4" name="Tentacle_4">
+                        <rotate sid="rotateY">0 1 0 200</rotate>
+                        <translate sid="translate">0 10 3.2</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent5" name="Tentacle_5">
+                        <rotate sid="rotateY">0 1 0 250</rotate>
+                        <translate sid="translate">0 10 4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent6" name="Tentacle_6">
+                        <rotate sid="rotateY">0 1 0 300</rotate>
+                        <translate sid="translate">0 10 4.8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent7" name="Tentacle_7">
+                        <rotate sid="rotateY">0 1 0 350</rotate>
+                        <translate sid="translate">0 10 5.6</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent8" name="Tentacle_8">
+                        <rotate sid="rotateY">0 1 0 400</rotate>
+                        <translate sid="translate">0 10 6.4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent9" name="Tentacle_9">
+                        <rotate sid="rotateY">0 1 0 450</rotate>
+                        <translate sid="translate">0 10 7.2</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent10" name="Tentacle_10">
+                        <rotate sid="rotateY">0 1 0 500</rotate>
+                        <translate sid="translate">0 10 8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent11" name="Tentacle_11">
+                        <rotate sid="rotateY">0 1 0 550</rotate>
+                        <translate sid="translate">0 10 8.8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent12" name="Tentacle_12">
+                        <rotate sid="rotateY">0 1 0 600</rotate>
+                        <translate sid="translate">0 10 9.6</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent13" name="Tentacle_13">
+                        <rotate sid="rotateY">0 1 0 650</rotate>
+                        <translate sid="translate">0 10 10.4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent14" name="Tentacle_14">
+                        <rotate sid="rotateY">0 1 0 700</rotate>
+                        <translate sid="translate">0 10 11.2</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent15" name="Tentacle_15">
+                        <rotate sid="rotateY">0 1 0 750</rotate>
+                        <translate sid="translate">0 10 12</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent16" name="Tentacle_16">
+                        <rotate sid="rotateY">0 1 0 800</rotate>
+                        <translate sid="translate">0 10 12.8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent17" name="Tentacle_17">
+                        <rotate sid="rotateY">0 1 0 850</rotate>
+                        <translate sid="translate">0 10 13.6</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent18" name="Tentacle_18">
+                        <rotate sid="rotateY">0 1 0 900</rotate>
+                        <translate sid="translate">0 10 14.4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent19" name="Tentacle_19">
+                        <rotate sid="rotateY">0 1 0 950</rotate>
+                        <translate sid="translate">0 10 15.2</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent20" name="Tentacle_20">
+                        <rotate sid="rotateY">0 1 0 1000</rotate>
+                        <translate sid="translate">0 10 16</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent21" name="Tentacle_21">
+                        <rotate sid="rotateY">0 1 0 1050</rotate>
+                        <translate sid="translate">0 10 16.8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent22" name="Tentacle_22">
+                        <rotate sid="rotateY">0 1 0 1100</rotate>
+                        <translate sid="translate">0 10 17.6</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent23" name="Tentacle_23">
+                        <rotate sid="rotateY">0 1 0 1150</rotate>
+                        <translate sid="translate">0 10 18.4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent24" name="Tentacle_24">
+                        <rotate sid="rotateY">0 1 0 1200</rotate>
+                        <translate sid="translate">0 10 19.2</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent25" name="Tentacle_25">
+                        <rotate sid="rotateY">0 1 0 1250</rotate>
+                        <translate sid="translate">0 10 20</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent26" name="Tentacle_26">
+                        <rotate sid="rotateY">0 1 0 1300</rotate>
+                        <translate sid="translate">0 10 20.8</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent27" name="Tentacle_27">
+                        <rotate sid="rotateY">0 1 0 1350</rotate>
+                        <translate sid="translate">0 10 21.6</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent28" name="Tentacle_28">
+                        <rotate sid="rotateY">0 1 0 1400</rotate>
+                        <translate sid="translate">0 10 22.4</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                    <node id="tent29" name="Tentacle_29">
+                        <rotate sid="rotateY">0 1 0 1450</rotate>
+                        <translate sid="translate">0 10 23.2</translate>
+                        <scale sid="scale">0.3 0.6 0.3</scale>
+                    </node>
+                </node>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <scene>
+        <instance_visual_scene url="#VisualSceneNode"/>
+    </scene>
+</COLLADA>
