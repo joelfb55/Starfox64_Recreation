@@ -15,7 +15,7 @@ public class GameInput : MonoBehaviour{
     public event EventHandler<int> OnSelectCheckpoint;
 
     // Menu
-    public event EventHandler<Vector2> OnMenuNavigateAction;
+    //public event EventHandler<Vector2> OnMenuNavigateAction;
     public event EventHandler OnMenuSubmitAction;
     public event EventHandler OnMenuCancelAction;
     public event EventHandler OnMenuClickAction;
@@ -71,6 +71,10 @@ public class GameInput : MonoBehaviour{
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Confined;
+    }
+    public void DisableControls(){
+        playerInputActions.Player.Disable();
+        playerInputActions.Menu.Disable();
     }
     
     

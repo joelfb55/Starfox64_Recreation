@@ -1,0 +1,13 @@
+{
+    "length": 320.0,
+    "gorgeHalfWidth": 62.0,
+    "curve": 30.0,
+    "mountainSize": 1.0,
+    "ranges": 3,
+    "fallenMeteors": 14,
+    "floatingMeteors": 16,
+    "rimMeteorSize": 34.0,
+    "rimLayers": 3,
+    "seed": 90782,
+    "newSeedEachTime": true
+}

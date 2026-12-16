@@ -4,7 +4,6 @@ public class CollisionController : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("TRIGGER ENTER");
-        other.GetComponent<ShipStatusController>().TakeDamage(10);
+        if (other.TryGetComponent(out ShipStatusController ship)) ship.TakeDamage(50);
     }
 }

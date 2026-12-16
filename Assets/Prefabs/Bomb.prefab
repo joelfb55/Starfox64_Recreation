@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2c301add63ea9e4ea51d5d764e40e8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SmartBomb
-  speed: 70
+  speed: 200
   hitRadius: 0.8
   lifeTime: 1.2
   damage: 20
@@ -56,9 +56,11 @@ MonoBehaviour:
   bombVisual: {fileID: 6677374458466106722}
   explosionVisual: {fileID: 3775055267747055713}
   turnSpeed: 320
-  explosionRadius: 14
+  explosionRadius: 25
   startExplosionScale: 2
-  explosionDuration: 0.4
+  explosionDuration: 1
+  bombShoot: {fileID: 11400000, guid: 5839229eec24842439a78e4a94260b53, type: 2}
+  bombExplode: {fileID: 11400000, guid: f44100c97c97c094eb90819673be669e, type: 2}
 --- !u!1001 &657025740431351718
 PrefabInstance:
   m_ObjectHideFlags: 0

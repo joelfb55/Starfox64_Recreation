@@ -18,19 +18,18 @@ public class ShipShooterController : MonoBehaviour{
 
     [Header("Parametros")]
     [SerializeField] private float shootingLaserRate = 0.15f; // ms
-    [Range(1, 3)] [SerializeField] private int laserLevel = 1;
-
-    [Space]
     [SerializeField] private float holdToChargeDelay = 0.22f;
-    [SerializeField] private float chargeDuration = 0.55f;
-    [SerializeField] private float maxChargeVisualScale = 1.2f;
+
+    [Header("Sound")]
+    [SerializeField] private SoundData laserSound;
+    [SerializeField] private SoundData chargedSound;
 
     private bool isShootingLaser;
     private bool pendingChargedShot;
     private bool pendingBombAction;
     private float holdTimer;
     private float nextShootLaserTime;
-    private bool isCharged;
+    private int laserLevel = 1;
     private Transform lockedTarget;
 
 
@@ -66,11 +65,10 @@ public class ShipShooterController : MonoBehaviour{
         isShootingLaser = true;
         pendingChargedShot = false;
         holdTimer = 0f;
-        isCharged = false;
         ClearLockOn();
     }
     private void GameInput_OnShootLaserCanceled(object sender, EventArgs e){
-        if (isCharged){
+        if (IsLaserCharged()){
             pendingChargedShot = true;
             isShootingLaser = false;
         }else{
@@ -89,12 +87,12 @@ public class ShipShooterController : MonoBehaviour{
 
             if (bombPrefab != null && centerShooterPoint != null && aimTarget3D != null){
                 if (ShipStatusController.Instance != null && ShipStatusController.Instance.TryUseBomb()){
-                    Vector3 targetPos = (isCharged && lockedTarget != null) ? lockedTarget.position : aimTarget3D.position;
+                    Vector3 targetPos = (IsLaserCharged() && lockedTarget != null) ? lockedTarget.position : aimTarget3D.position;
                     Vector3 aimToShooter = (targetPos - centerShooterPoint.position).normalized;
                     Quaternion bombRotation = Quaternion.LookRotation(aimToShooter);
 
                     GameObject bombObj = Instantiate(bombPrefab, centerShooterPoint.position, bombRotation);
-                    if (isCharged && lockedTarget != null && bombObj.TryGetComponent(out Projectile projectile)){
+                    if (IsLaserCharged() && lockedTarget != null && bombObj.TryGetComponent(out Projectile projectile)){
                         projectile.SetTarget(lockedTarget);
                     }
                 }
@@ -108,6 +106,7 @@ public class ShipShooterController : MonoBehaviour{
                 Vector3 aimToShooter = (targetPos - centerShooterPoint.position).normalized;
                 Quaternion laserRotation = Quaternion.LookRotation(aimToShooter);
 
+                SoundManager.Instance.PlaySFX(chargedSound);
                 GameObject projectileObj = Instantiate(chargedLaserPrefab, centerShooterPoint.position, laserRotation);
                 if (projectileObj.TryGetComponent(out Projectile projectile)){
                     projectile.SetTarget(lockedTarget);
@@ -145,13 +144,9 @@ public class ShipShooterController : MonoBehaviour{
         }
 
         // Cargando disparo
-        float chargeElapsed = holdTimer - holdToChargeDelay;
-        float chargeProgress = Mathf.Clamp01(chargeElapsed / chargeDuration);
-        UpdateChargeVisual(chargeProgress);
+        UpdateChargeVisual(Mathf.Clamp01((holdTimer - holdToChargeDelay) / 0.5f));
 
-        if (chargeProgress >= 1f){
-            isCharged = true;
-
+        if (IsLaserCharged()){
             // Lock-On
             if (lockedTarget != null && !lockedTarget.gameObject.activeInHierarchy){
                 ClearLockOn();
@@ -172,10 +167,15 @@ public class ShipShooterController : MonoBehaviour{
         return lockedTarget;
     }
     public bool IsLaserCharged(){
-        return isCharged;
+        return holdTimer >= holdToChargeDelay + 0.5f;
     }
     public void UpgradeLaser(){
         laserLevel = Mathf.Clamp(laserLevel + 1, 1, 3);
+    }
+    public void CancelShooting(){
+        pendingChargedShot = false;
+        pendingBombAction = false;
+        ResetChargeState();
     }
     public void ResetLaserLevel(){
         laserLevel = 1;
@@ -188,6 +188,7 @@ public class ShipShooterController : MonoBehaviour{
 
         Vector3 aimToShooter = (aimTarget3D.position - shooterPoint.position).normalized;
         Quaternion laserRotation = Quaternion.LookRotation(aimToShooter);
+        SoundManager.Instance.PlaySFX(laserSound);
         Instantiate(prefab, shooterPoint.position, laserRotation);
     }
     private void ClearLockOn(){
@@ -197,7 +198,6 @@ public class ShipShooterController : MonoBehaviour{
     private void ResetChargeState(){
         isShootingLaser = false;
         holdTimer = 0f;
-        isCharged = false;
         ClearLockOn();
         UpdateChargeVisual(0f);
     }
@@ -210,7 +210,7 @@ public class ShipShooterController : MonoBehaviour{
         }else{
             if (!chargeVisual.gameObject.activeSelf) chargeVisual.gameObject.SetActive(true);
             float pulse = progress >= 1f ? 1f + Mathf.Sin(Time.time * 25f) * 0.1f : 1f;
-            chargeVisual.localScale = Vector3.one * (maxChargeVisualScale * progress * pulse);
+            chargeVisual.localScale = Vector3.one * (0.72f * progress * pulse);
         }
     }
 }

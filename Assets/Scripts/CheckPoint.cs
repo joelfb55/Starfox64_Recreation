@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Checkpoint : MonoBehaviour{
@@ -12,11 +13,11 @@ public class Checkpoint : MonoBehaviour{
 
     [Header("Parametros")]
     [SerializeField] private int pyramidCount = 8;
-    [SerializeField] private float ringRadius = 2.5f;
+    [SerializeField] private float ringRadius = 3f;
     [SerializeField] private float ringOrbitSpeed = 45f;
     [SerializeField] private float pyramidSpinSpeed = 240f;
-    [SerializeField] private float blinkInterval = 0.15f;
-    [SerializeField] private float collectDuration = 0.3f;
+    [SerializeField] private float blinkInterval = 0.4f;
+    [SerializeField] private float collectDuration = 1f;
     [SerializeField] private Vector2 viewportMargin = new Vector2(0.08f, 0.1f);
 
     private Transform[] pyramids;
@@ -142,12 +143,12 @@ public class Checkpoint : MonoBehaviour{
         if (shipController == null || shipController.transform.parent == null) return;
 
         Transform playerContainer = shipController.transform.parent;
-        Vector2 bounds = shipController.GetMovementBounds();
+        List<float> bounds = shipController.GetMovementBounds();
 
-        float minX = playerContainer.position.x - (bounds.x - viewportMargin.x);
-        float maxX = playerContainer.position.x + (bounds.x - viewportMargin.x);
-        float minY = playerContainer.position.y - (bounds.y - viewportMargin.y);
-        float maxY = playerContainer.position.y + (bounds.y - viewportMargin.y);
+        float minX = playerContainer.position.x + bounds[0] + viewportMargin.x;
+        float maxX = playerContainer.position.x + bounds[1] - viewportMargin.x;
+        float minY = playerContainer.position.y + bounds[2] + viewportMargin.y;
+        float maxY = playerContainer.position.y + bounds[3] - viewportMargin.y;
 
         // Caja proyectada en la Z del checkpoint
         Vector3 boxCenter = new Vector3((minX + maxX) * 0.5f, (minY + maxY) * 0.5f, transform.position.z);

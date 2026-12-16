@@ -128,7 +128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LaserProjectile
   speed: 130
   hitRadius: 0.4
-  lifeTime: 2.5
+  lifeTime: 5
   damage: 1
   hitMask:
     serializedVersion: 2

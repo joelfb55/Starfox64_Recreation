@@ -9,6 +9,6 @@ public class LimitsReductor2 : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        other.GetComponent<ShipMovementController>().ChangeLimits(xMovLimitLow, xMovLimitHigh, yMovLimitLow, yMovLimitHigh);
+        if (other.TryGetComponent(out ShipMovementController ship)) ship.ChangeLimits(xMovLimitLow, xMovLimitHigh, yMovLimitLow, yMovLimitHigh);
     }
 }

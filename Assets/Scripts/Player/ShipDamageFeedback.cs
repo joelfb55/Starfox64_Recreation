@@ -4,26 +4,12 @@ using UnityEngine.UI;
 
 public class ShipDamageFeedback : MonoBehaviour
 {
-    [Header("Blink")]
+    [Header("Referencias")]
     [SerializeField] private Renderer[] renderers;
-    [SerializeField] private float blinkDuration = 1.2f;
-    [SerializeField] private float blinkInterval = 0.08f;
-
-    [Header("Screen flash")]
-    [SerializeField] private Image flashOverlay;      
-    [SerializeField] private float flashAlpha = 0.4f;
-    [SerializeField] private float flashFadeTime = 0.3f;
-
-    [Header("Camera shake")]
+    [SerializeField] private Image flashOverlay;
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private float shakeDuration = 0.25f;
-    [SerializeField] private float shakeMagnitude = 0.3f;
-
-    public bool IsInvulnerable { get; private set; }
 
     private Vector3 currentShakeOffset;
-
-    private Vector3 cameraStartLocalPos;
 
     private void Reset()
     {
@@ -34,6 +20,12 @@ public class ShipDamageFeedback : MonoBehaviour
     {
         if (flashOverlay != null)
             SetOverlayAlpha(0f);
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        RestoreVisuals();
     }
 
     public void PlayDamageFeedback()
@@ -49,28 +41,26 @@ public class ShipDamageFeedback : MonoBehaviour
 
     private IEnumerator BlinkRoutine()
     {
-        IsInvulnerable = true;
         float t = 0f;
         bool visible = true;
 
-        while (t < blinkDuration)
+        while (t < 1.2f)
         {
             visible = !visible;
             SetRenderersEnabled(visible);
-            yield return new WaitForSeconds(blinkInterval);
-            t += blinkInterval;
+            yield return new WaitForSeconds(0.08f);
+            t += 0.08f;
         }
 
         SetRenderersEnabled(true);
-        IsInvulnerable = false;
     }
 
     private IEnumerator FlashRoutine()
     {
         float t = 0f;
-        while (t < flashFadeTime)
+        while (t < 0.3f)
         {
-            float a = Mathf.Lerp(flashAlpha, 0f, t / flashFadeTime);
+            float a = Mathf.Lerp(0.4f, 0f, t / 0.3f);
             SetOverlayAlpha(a);
             t += Time.deltaTime;
             yield return null;
@@ -81,9 +71,9 @@ public class ShipDamageFeedback : MonoBehaviour
     private IEnumerator ShakeRoutine()
     {
         float t = 0f;
-        while (t < shakeDuration)
+        while (t < 0.25f)
         {
-            float strength = shakeMagnitude * (1f - t / shakeDuration);
+            float strength = 0.3f * (1f - t / 0.25f);
             Vector3 newOffset = Random.insideUnitSphere * strength;
 
             cameraTransform.localPosition += newOffset - currentShakeOffset;

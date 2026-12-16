@@ -8,6 +8,7 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     public event EventHandler<float> OnShieldChanged; // %
     public event EventHandler<int> OnLivesChanged;
     public event EventHandler<int> OnBombsChanged;
+    public event EventHandler OnLifeLost;
     public event EventHandler OnPlayerDied;
     
     [Header("Parametros")]
@@ -15,6 +16,10 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     [SerializeField] private float maxShield = 100f;
     [SerializeField] private int maxBombs = 3;
     [SerializeField] private float invulnerableDuration = 1.5f;
+
+    [Header("Sonido")]
+    [SerializeField] private SoundData damageSound;
+    [SerializeField] private SoundData explosionSound;
 
     private int currentLives;
     private float currentShield;
@@ -29,7 +34,6 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         Instance = this;
     }
     private void Start(){
-        Debug.Log("START");
         currentLives = maxLives;
         currentShield = maxShield;
         currentBombs = maxBombs;
@@ -42,30 +46,53 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         if (invulnerableTimer > 0f) invulnerableTimer -= Time.deltaTime;
     }
 
+    public void Update_UI_Info(){
+        OnLivesChanged?.Invoke(this, currentLives);
+        OnShieldChanged?.Invoke(this, currentShield / maxShield);
+        OnBombsChanged?.Invoke(this, currentBombs);
+    }
+
     public void HealShield(float amount){
         currentShield = Mathf.Min(maxShield, currentShield + amount);
         OnShieldChanged?.Invoke(this, currentShield / maxShield);
     }
     public void TakeDamage(int damage){
-        if (invulnerableTimer > 0f || currentLives <= 0) return;
+        if (invulnerableTimer > 0f || currentLives <= 0 || currentShield <= 0f) return;
+        if (ShipMovementController.Instance != null && ShipMovementController.Instance.IsFrozen) return;
 
         currentShield = Mathf.Max(0f, currentShield - damage);
         invulnerableTimer = invulnerableDuration;
         OnShieldChanged?.Invoke(this, currentShield / maxShield);
 
-        if (currentShield <= 0f) LoseLife();
+        if (currentShield <= 0f){
+            LoseLife();
+            return;
+        }
+        SoundManager.Instance.PlaySFX(damageSound);
+        if (TryGetComponent(out ShipDamageFeedback feedback)) feedback.PlayDamageFeedback();
     }
     private void LoseLife(){
         currentLives--;
         OnLivesChanged?.Invoke(this, currentLives);
 
-        if(currentLives <= 0){
-            OnPlayerDied?.Invoke(this, EventArgs.Empty);
-            // Aqui puedes avisar a GameManager o asi bro para el Game Over o reiniciar
-        }else{ // Esto puedes pasarlo a una funcion restart o asi
-            currentShield = maxShield;
-            OnShieldChanged?.Invoke(this, 1f);
-        }
+        Explode();
+
+        if (currentLives <= 0) OnPlayerDied?.Invoke(this, EventArgs.Empty);
+        else OnLifeLost?.Invoke(this, EventArgs.Empty);
+    }
+    private void Explode(){
+        if (TryGetComponent(out SimpleExplosion explosion)) explosion.SpawnAt(transform.position);
+        SoundManager.Instance.PlaySFX(explosionSound);
+
+        if (GameInput.Instance != null) GameInput.Instance.DisableControls();
+        if (ShipShooterController.Instance != null) ShipShooterController.Instance.CancelShooting();
+        gameObject.SetActive(false);
+    }
+    public void Respawn(){
+        currentShield = maxShield;
+        invulnerableTimer = invulnerableDuration;
+        gameObject.SetActive(true);
+        OnShieldChanged?.Invoke(this, 1f);
     }
 
     private void OnCollisionEnter(Collision collision)

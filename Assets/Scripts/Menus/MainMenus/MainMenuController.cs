@@ -27,9 +27,9 @@ public class MainMenuController : MonoBehaviour{
     [SerializeField] private SoundData moveSFX;
 
     [Header("Parametros")]
-    [SerializeField] private float sideMargin = 0.7f;
+    [SerializeField] private float sideMargin = 1f;
     [SerializeField] private float followSpeed = 16f;
-    [SerializeField] private float spinSpeed = 90f;
+    [SerializeField] private float spinSpeed = 300f;
     [SerializeField] private float hoverAmplitude = 0.06f;
     [SerializeField] private float hoverFrequency = 3f;
     

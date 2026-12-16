@@ -6,13 +6,13 @@ public class SmartBomb : Projectile{
     [SerializeField] private Transform explosionVisual;
 
     [Header("Parametros Bomba")]
-    [SerializeField] private float turnSpeed = 320f;
     [SerializeField] private float explosionRadius = 12f;
-    [SerializeField] private float startExplosionScale = 0.5f;
-    [SerializeField] private float explosionDuration = 0.35f;
 
-    private float lifeTimer;
-    private float explosionTimer;
+    [Header("Sonido")]
+    [SerializeField] private SoundData bombShoot;
+    [SerializeField] private SoundData bombExplode;
+
+    private float timer;
     private bool hasDetonated;
 
 
@@ -24,27 +24,25 @@ public class SmartBomb : Projectile{
     }
     protected override void Start(){
         // No llamamos a base.Start() para controlar la destruccion tras expandir la esfera 3D
+        SoundManager.Instance.PlaySFX(bombShoot);
     }
 
 
     protected override void Update(){
-        if (hasDetonated){
-            explosionTimer += Time.deltaTime;
-            float t = Mathf.Clamp01(explosionTimer / explosionDuration);
-            float currentScale = Mathf.Lerp(startExplosionScale, explosionRadius * 2f, t);
+        timer += Time.deltaTime;
 
+        if (hasDetonated){
             if (explosionVisual != null){
-                explosionVisual.localScale = Vector3.one * currentScale;
+                explosionVisual.localScale = Vector3.one * Mathf.Lerp(2f, explosionRadius * 2f, timer);
             }
 
-            if (t >= 1f){
+            if (timer >= 1f){
                 Destroy(gameObject);
             }
             return;
         }
 
-        lifeTimer += Time.deltaTime;
-        if (lifeTimer >= lifeTime){
+        if (timer >= lifeTime){
             Detonate();
             return;
         }
@@ -57,7 +55,7 @@ public class SmartBomb : Projectile{
         if (target != null && target.gameObject.activeInHierarchy){
             Vector3 dirToTarget = (target.position - transform.position).normalized;
             Quaternion targetRot = Quaternion.LookRotation(dirToTarget);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRot, turnSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRot, 320f * Time.deltaTime);
         }
     }
     protected override void OnHit(RaycastHit hit){
@@ -68,11 +66,12 @@ public class SmartBomb : Projectile{
     private void Detonate(){
         if (hasDetonated) return;
         hasDetonated = true;
-
+        timer = 0f;
+        SoundManager.Instance.PlaySFX(bombExplode);
         if (bombVisual != null) bombVisual.SetActive(false);
 
         if (explosionVisual != null){
-            explosionVisual.localScale = Vector3.one * startExplosionScale;
+            explosionVisual.localScale = Vector3.one * 2f;
             explosionVisual.gameObject.SetActive(true);
         }
 

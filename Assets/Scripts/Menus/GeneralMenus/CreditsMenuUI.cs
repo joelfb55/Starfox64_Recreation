@@ -26,21 +26,14 @@ public class CreditsMenuUI : SubMenuBase {
     [SerializeField] private GameObject groupHeaderPrefab;
     [SerializeField] private GameObject creditRowPrefab;
 
-    [Header("Parametros")]
-    [SerializeField] private float scrollPixelsPerSecond = 45f;
-    [SerializeField] private float startDelay = 1.2f;
-
     private RectTransform contentContainer;
     private float delayTimer;
-    private bool isBuilt = false;
     private bool autoScrollFinished = false;
 
     private void BuildCreditsList() {
-        if (isBuilt || creditsScrollRect == null) return;
+        if (creditsScrollRect == null) return;
         contentContainer = creditsScrollRect.content;
         if (contentContainer == null) return;
-
-        isBuilt = true;
 
         // Limpiar
         foreach (Transform child in contentContainer) 
@@ -90,7 +83,7 @@ public class CreditsMenuUI : SubMenuBase {
     private void Update() {
         if(autoScrollFinished || creditsScrollRect == null || contentContainer == null) return;
 
-        if(delayTimer < startDelay){
+        if(delayTimer < 1.2f){
             delayTimer += Time.unscaledDeltaTime;
             return;
         }
@@ -105,7 +98,7 @@ public class CreditsMenuUI : SubMenuBase {
             return;
         }
 
-        float normalizedStep = (scrollPixelsPerSecond / scrollableDistance) * Time.unscaledDeltaTime;
+        float normalizedStep = (45f / scrollableDistance) * Time.unscaledDeltaTime;
         float nextPosition = creditsScrollRect.verticalNormalizedPosition - normalizedStep;
 
         if(nextPosition <= 0f){

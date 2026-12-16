@@ -1,0 +1,14 @@
+{
+    "fillCity": true,
+    "cityRandoms": 200.0,
+    "cityTanks": 120.0,
+    "cityTurrets": 260.0,
+    "fillWater": true,
+    "waterRandoms": 110.0,
+    "waterTurrets": 130.0,
+    "fillTunnel": true,
+    "tunnelTanks": 150.0,
+    "tunnelTurrets": 40.0,
+    "seed": 273262,
+    "newSeedEachTime": true
+}

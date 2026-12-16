@@ -8,10 +8,7 @@ public class BossArena : MonoBehaviour{
     [SerializeField] private float height = 200f;
     [SerializeField] private Vector2 softMargin = new Vector2(40f, 20f);
 
-    public Vector3 SoftMargin => new Vector3(softMargin.x, softMargin.y, softMargin.x);
     public Vector3 Center => transform.position;
-    public float Radius => radius;
-    public float Height => height;
 
     private void Awake(){
         if (Instance != null && Instance != this){
@@ -29,68 +26,60 @@ public class BossArena : MonoBehaviour{
         return new Vector2(d.x, d.z).sqrMagnitude <= radius * radius && Mathf.Abs(d.y) <= height * 0.5f;
     }
 
-    public Vector3 Clamp(Vector3 p, float padding = 0f){
-        return Clamp(p, Vector3.one * padding);
-    }
-    public Vector3 Clamp(Vector3 p, Vector3 padding){
+    public Vector3 Clamp(Vector3 p){
         Vector3 d = p - Center;
 
-        float r = Mathf.Max(0f, radius - padding.x);
         Vector2 xz = new Vector2(d.x, d.z);
-        if (xz.sqrMagnitude > r * r) xz = xz.normalized * r;
+        if (xz.sqrMagnitude > radius * radius) xz = xz.normalized * radius;
 
-        float hy = Mathf.Max(0f, height * 0.5f - padding.y);
-        float y = Mathf.Clamp(d.y, -hy, hy);
+        float y = Mathf.Clamp(d.y, -height * 0.5f, height * 0.5f);
 
         return Center + new Vector3(xz.x, y, xz.y);
     }
 
   
-    public Vector3 InwardPush(Vector3 p, float marginScale = 1f){
+    public Vector3 InwardPush(Vector3 p){
         Vector3 d = p - Center;
-        float scale = Mathf.Max(0f, marginScale);
 
 
         Vector2 xz = new Vector2(d.x, d.z);
         float r = xz.magnitude;
         Vector2 radial = Vector2.zero;
         if (r > 0.0001f){
-            float t = EdgeDepth(radius - r, softMargin.x * scale);
+            float t = EdgeDepth(radius - r, softMargin.x);
             radial = -(xz / r) * (t * t);
         }
 
   
-        float ty = EdgeDepth(height * 0.5f - Mathf.Abs(d.y), softMargin.y * scale);
+        float ty = EdgeDepth(height * 0.5f - Mathf.Abs(d.y), softMargin.y);
         float pushY = -Mathf.Sign(d.y) * ty * ty;
 
         return new Vector3(radial.x, pushY, radial.y);
     }
 
-    public float EdgeProximity(Vector3 p, float marginScale = 1f){
+    public float EdgeProximity(Vector3 p){
         Vector3 d = p - Center;
-        float scale = Mathf.Max(0f, marginScale);
-        float radial = EdgeDepth(radius - new Vector2(d.x, d.z).magnitude, softMargin.x * scale);
-        float vertical = EdgeDepth(height * 0.5f - Mathf.Abs(d.y), softMargin.y * scale);
+        float radial = EdgeDepth(radius - new Vector2(d.x, d.z).magnitude, softMargin.x);
+        float vertical = EdgeDepth(height * 0.5f - Mathf.Abs(d.y), softMargin.y);
         return Mathf.Max(radial, vertical);
     }
 
 
-    public Vector3 InwardDirection(Vector3 p, float marginScale = 1f){
+    public Vector3 InwardDirection(Vector3 p){
         Vector3 d = p - Center;
-        float scale = Mathf.Max(0f, marginScale);
 
         Vector2 xz = new Vector2(d.x, d.z);
         float r = xz.magnitude;
         Vector2 radial = r > 0.0001f ? -(xz / r) : Vector2.zero;
 
-        float ty = EdgeDepth(height * 0.5f - Mathf.Abs(d.y), softMargin.y * scale);
+        float ty = EdgeDepth(height * 0.5f - Mathf.Abs(d.y), softMargin.y);
         float vy = -Mathf.Sign(d.y) * ty;
 
         Vector3 dir = new Vector3(radial.x, vy, radial.y);
         return dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.zero;
     }
 
-    // 0 fuera de la zona de aviso, 1 en el borde (o mas alla)
+    // 0 = lejos del borde, 1 = en el borde
     private float EdgeDepth(float distToEdge, float margin){
         if (margin <= 0.001f) return distToEdge <= 0f ? 1f : 0f;
         return Mathf.Clamp01(1f - distToEdge / margin);
@@ -99,7 +88,6 @@ public class BossArena : MonoBehaviour{
     private void OnDrawGizmos(){
         float halfH = height * 0.5f;
 
-        // Limite
         Gizmos.color = new Color(1f, 0.25f, 0.2f);
         DrawCircle(Center + Vector3.up * halfH, radius);
         DrawCircle(Center - Vector3.up * halfH, radius);
@@ -109,7 +97,7 @@ public class BossArena : MonoBehaviour{
             Gizmos.DrawLine(Center + off + Vector3.up * halfH, Center + off - Vector3.up * halfH);
         }
 
-        // Inicio de la zona de aviso (amarillo)
+        // zona de aviso
         float innerR = Mathf.Max(0f, radius - softMargin.x);
         float innerH = Mathf.Max(0f, halfH - softMargin.y);
         Gizmos.color = new Color(1f, 0.9f, 0.2f);

@@ -2,11 +2,6 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 public class DummyEnemy : EnemyBase{
-[Header("Parametros")]
-    [SerializeField] private float rotationSpeed = 45f;
-    [SerializeField] private float hoverAmplitude = 0.8f;
-    [SerializeField] private float hoverFrequency = 3f;
-
     private Vector3 startLocalPos;
 
 
@@ -16,10 +11,10 @@ public class DummyEnemy : EnemyBase{
     }
 
     private void Update(){
-        float hoverOffset = Mathf.Sin(Time.time * hoverFrequency) * hoverAmplitude;
+        float hoverOffset = Mathf.Sin(Time.time * 3f) * 0.8f;
         transform.localPosition = startLocalPos + Vector3.up * hoverOffset;
     
-        transform.Rotate(Vector3.up * rotationSpeed * Time.deltaTime);
+        transform.Rotate(Vector3.up * 45f * Time.deltaTime);
     }
 
     protected override void OnDamaged(){

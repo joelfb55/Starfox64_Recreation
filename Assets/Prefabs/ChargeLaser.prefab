@@ -257,7 +257,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChargedLaser
   speed: 130
   hitRadius: 3
-  lifeTime: 2.5
+  lifeTime: 5
   damage: 10
   hitMask:
     serializedVersion: 2
@@ -265,3 +265,4 @@ MonoBehaviour:
   explosionEffectPrefab: {fileID: 0}
   turnSpeed: 360
   splashRadius: 4.5
+  chargedSound: {fileID: 11400000, guid: 6bb1f940d556c2146b7dd79bcc6e010c, type: 2}

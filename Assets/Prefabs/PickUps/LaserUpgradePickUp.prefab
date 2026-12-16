@@ -88,6 +88,8 @@ MonoBehaviour:
   pickupVFX: {fileID: 0}
   rotateSpeed: 90
   lifeTime: 15
+  eterno: 0
+  pickUpSound: {fileID: 11400000, guid: 0f8c9d24612f56b43a2f37ae0915c7f3, type: 2}
 --- !u!1001 &1009499018815994636
 PrefabInstance:
   m_ObjectHideFlags: 0

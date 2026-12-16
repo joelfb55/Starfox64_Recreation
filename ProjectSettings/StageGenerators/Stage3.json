@@ -1,0 +1,17 @@
+{
+    "tunnelRadius": [{"x":60.0,"y":32.0},{"x":44.0,"y":26.0},{"x":30.0,"y":19.0}],
+    "meteorRadius": [40.0,28.0,19.0],
+    "meteorsPerGroup": [3,2,2],
+    "looseMeteors": [34,28,24],
+    "reactionDistance": [85.0,72.0,60.0],
+    "corridorLength": [100.0,90.0,80.0],
+    "gapRadius": 8.0,
+    "difficulty": 0.6600000262260437,
+    "wallMeteors": 3,
+    "centerHeight": 33.0,
+    "tunnelBend": 20.0,
+    "startMargin": 60.0,
+    "bossMargin": 90.0,
+    "seed": 857370,
+    "newSeedEachTime": true
+}

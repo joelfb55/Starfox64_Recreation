@@ -1,28 +1,8 @@
 using UnityEngine;
 
 public class BossHitFeedback : MonoBehaviour{
-    [Header("Referencias")]
-    [SerializeField] private BossBrain boss;
-    [SerializeField] private Renderer[] renderers;
     [SerializeField] private Transform punchTarget;
-
-    [Header("Flash")]
-    [SerializeField] private Color flashColor = Color.white;
-    [SerializeField] private float flashDuration = 0.15f;
-    [SerializeField] private float emissionIntensity = 2f;
-
-    [Header("Golpe de escala")]
-    [SerializeField] private float punchScale = 0.08f;
-    [SerializeField] private float punchDuration = 0.2f;
-
-    [Header("Intensidad segun el dano")]
-    [SerializeField] private float damageForFullIntensity = 10f;
-    [SerializeField, Range(0f, 1f)] private float minIntensity = 0.4f;
-    [SerializeField] private float minTimeBetweenHits = 0.05f;
-
-    [Header("Sonido")]
-    // [SerializeField] private 
-    
+    [SerializeField] private Color flashColor;
 
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");   
     private static readonly int ColorId = Shader.PropertyToID("_Color");          
@@ -30,7 +10,7 @@ public class BossHitFeedback : MonoBehaviour{
 
     private struct RendererState{
         public Renderer renderer;
-        public int colorId;       // -1 si el material no tiene color base
+        public int colorId;
         public Color baseColor;
         public bool hasEmission;
         public Color baseEmission;
@@ -40,15 +20,14 @@ public class BossHitFeedback : MonoBehaviour{
     private MaterialPropertyBlock block;
     private Vector3 baseScale;
 
-    private float flashTimer;
-    private float flashIntensity;
-    private bool flashing;
-    private float punchTimer;
-    private float punchIntensity;
+    private BossBrain boss;
+    private float intensity;
     private float lastHitTime = -10f;
+    private bool playing;
 
     private void Awake(){
-        if (renderers == null || renderers.Length == 0) renderers = GetComponentsInChildren<Renderer>();
+        boss = GetComponentInParent<BossBrain>();
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
         if (punchTarget == null) punchTarget = transform;
         baseScale = punchTarget.localScale;
         block = new MaterialPropertyBlock();
@@ -71,7 +50,6 @@ public class BossHitFeedback : MonoBehaviour{
     }
 
     private void OnEnable(){
-        if (boss == null) boss = GetComponentInParent<BossBrain>();
         if (boss != null) boss.OnHit += HandleDamaged;
     }
     private void OnDisable(){
@@ -80,42 +58,25 @@ public class BossHitFeedback : MonoBehaviour{
     }
 
     private void HandleDamaged(int damage){
-        float t = damageForFullIntensity > 0.001f ? Mathf.Clamp01(damage / damageForFullIntensity) : 1f;
-        PlayHit(Mathf.Lerp(minIntensity, 1f, t));
+        PlayHit(Mathf.Lerp(0.4f, 1f, damage / 10f));
     }
 
-    public void PlayHit(float intensity = 1f){
-        if (Time.time - lastHitTime < minTimeBetweenHits) return;
+    public void PlayHit(float hitIntensity = 1f){
+        if (Time.time - lastHitTime < 0.05f) return;
         lastHitTime = Time.time;
-
-        flashTimer = flashDuration;
-        flashIntensity = intensity;
-        flashing = true;
-        punchTimer = punchDuration;
-        punchIntensity = intensity;
+        intensity = hitIntensity;
+        playing = true;
     }
 
     private void Update(){
-        float dt = Time.deltaTime;
+        if (!playing) return;
 
-        if (flashing){
-            flashTimer -= dt;
-            if (flashTimer <= 0f){
-                flashing = false;
-                ApplyFlash(0f);
-            }
-            else{
-                float k = flashTimer / Mathf.Max(0.0001f, flashDuration);
-                ApplyFlash(k * flashIntensity);
-            }
-        }
+        float elapsed = Time.time - lastHitTime;
+        ApplyFlash((1f - elapsed / 0.15f) * intensity);
 
-        if (punchTimer > 0f){
-            punchTimer -= dt;
-            float k = Mathf.Clamp01(punchTimer / Mathf.Max(0.0001f, punchDuration));
-            punchTarget.localScale = baseScale * (1f + punchScale * punchIntensity * k * k);
-            if (punchTimer <= 0f) punchTarget.localScale = baseScale;
-        }
+        float k = Mathf.Clamp01(1f - elapsed / 0.2f);
+        punchTarget.localScale = baseScale * (1f + 0.08f * intensity * k * k);
+        if (k <= 0f) playing = false;
     }
 
     private void ApplyFlash(float amount){
@@ -125,21 +86,19 @@ public class BossHitFeedback : MonoBehaviour{
             if (s.renderer == null) continue;
 
             if (amount <= 0f){
-                s.renderer.SetPropertyBlock(null); // vuelve al material original
+                s.renderer.SetPropertyBlock(null);
                 continue;
             }
 
             block.Clear();
             if (s.colorId >= 0) block.SetColor(s.colorId, Color.Lerp(s.baseColor, flashColor, amount));
-            if (s.hasEmission) block.SetColor(EmissionId, s.baseEmission + flashColor * (emissionIntensity * amount));
+            if (s.hasEmission) block.SetColor(EmissionId, s.baseEmission + flashColor * (2f * amount));
             s.renderer.SetPropertyBlock(block);
         }
     }
 
     private void ResetVisuals(){
-        flashing = false;
-        flashTimer = 0f;
-        punchTimer = 0f;
+        playing = false;
         if (states != null) ApplyFlash(0f);
         if (punchTarget != null) punchTarget.localScale = baseScale;
     }

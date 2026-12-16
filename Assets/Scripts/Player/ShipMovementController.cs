@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ShipMovementController : MonoBehaviour{
@@ -11,34 +12,48 @@ public class ShipMovementController : MonoBehaviour{
     [SerializeField] private ParticleSystem rollParticles;
     
     [Header("Parametros")]
-    [SerializeField] private bool move = false;
     [SerializeField] private float zSpeed = 18f;
     [SerializeField] private float xySpeed = 18f;
-    [SerializeField] private float xMovLimit = 100f;
-    [SerializeField] private float yMovLimit = 50f;
+    [SerializeField] private float xMovLimitLow= -100f;
+    [SerializeField] private float xMovLimitHigh = 100f;
+    [SerializeField] private float yMovLimitLow = -50f;
+    [SerializeField] private float yMovLimitHigh = 50f;
 
-    [Space]
-    [SerializeField] private Vector2 innerMargin = new Vector2(0.25f, 0.25f);
-    [SerializeField] private Vector2 outerMargin = new Vector2(0.06f, 0.08f);
-    [SerializeField] private float cameraFollowLerp = 8f;
+    [Header("Boss")]
+    [SerializeField] private float bossYawSpeed = 90f;
+    [SerializeField] private float uTurnTime = 1.8f;
+    [SerializeField] private float uTurnLoopHeight = 22f;
+    [SerializeField] private float uTurnSpeedMultiplier = 1.5f;
 
-    [Space]
-    [SerializeField] private float aimRotationSpeed = 340f;
-    [SerializeField] private float leanLimit = 45f; // En grados
-    [SerializeField] private float leanLerpSpeed = 10f;
-
-    [Space]
-    [SerializeField] private int numberOfRolls = 1;
-
-    private Rigidbody rb;
+    public bool IsInBoss {get; private set;}
+    public bool IsFrozen {get; private set;}
 
     private Camera mainCamera;
     private Transform playerContainer;
     private Vector3 initialCameraLocalPos;
     private Vector3 initialShipLocalPos;
     private bool isRolling = false;
-    private ParticleSystemRenderer rollParticlesRenderer;
-    private bool invertParticleSpin = true;
+    private float bossYaw;
+    private Vector2 bossSmoothedInput;
+    private Vector2 bossInputVelocity;
+    private bool isUTurning;
+    private Coroutine uTurnRoutine;
+    private float arenaTurnTimer;
+    private Vector3 bossEntryPosition;
+    private Quaternion bossEntryRotation = Quaternion.identity;
+
+    // para parar la nave cuando muere el boss
+    private float moveSpeedFactor = 1f;
+    private float moveSpeedFactorVelocity;
+
+    private float uTurnProgress;
+    private Vector3 uTurnStartLocalPos;
+    private Quaternion uTurnStartLocalRot;
+    private Vector3 uTurnPivotShift;
+    private Vector3 uTurnFlatLocalPos;
+    private Vector3 uTurnCamOffset;
+    private Vector3 uTurnCamLastLocalPos;
+    private Quaternion uTurnCamLocalRot;
 
 
     private void Awake(){
@@ -52,11 +67,13 @@ public class ShipMovementController : MonoBehaviour{
         initialShipLocalPos = transform.localPosition;
 
         mainCamera = Camera.main;
-        if (mainCamera != null)  initialCameraLocalPos = mainCamera.transform.localPosition;
+        if (mainCamera != null) initialCameraLocalPos = mainCamera.transform.localPosition;
     }
     private void Start(){
         GameInput.Instance.OnRollAction += GameInput_OnRollAction;
-        rb = GetComponent<Rigidbody>();
+    }
+    private void OnDisable(){
+        isRolling = false;
     }
     private void OnDestroy(){
         if (GameInput.Instance != null){
@@ -65,17 +82,32 @@ public class ShipMovementController : MonoBehaviour{
     }
 
 
-    public Vector2 GetMovementBounds(){ return new Vector2(xMovLimit, yMovLimit);}
-    public void SnapCameraToShip(){
-        if (mainCamera == null) return;
+    public List<float> GetMovementBounds(){ return new List<float>{xMovLimitLow, xMovLimitHigh, yMovLimitLow, yMovLimitHigh};}
+    public void TeleportTo(float worldZ){
+        CancelUTurn();
 
-        Vector3 shipOffset = transform.localPosition - initialShipLocalPos;
+        if (playerContainer != null){
+            Vector3 p = playerContainer.position;
+            playerContainer.position = new Vector3(p.x, p.y, worldZ);
+        }
+        transform.localPosition = initialShipLocalPos;
+        transform.localRotation = Quaternion.identity;
+        if (mainCamera != null) mainCamera.transform.localPosition = initialCameraLocalPos;
+    }
+    private void CancelUTurn(){
+        if (!isUTurning) return;
 
-        mainCamera.transform.localPosition = new Vector3(
-            initialCameraLocalPos.x + shipOffset.x,
-            initialCameraLocalPos.y + shipOffset.y,
-            initialCameraLocalPos.z
-        );
+        if (uTurnRoutine != null) StopCoroutine(uTurnRoutine);
+        uTurnRoutine = null;
+        isUTurning = false;
+
+        if (playerContainer != null) playerContainer.rotation = Quaternion.Euler(0f, bossYaw, 0f);
+        transform.localPosition = uTurnStartLocalPos;
+        transform.localRotation = uTurnStartLocalRot;
+        if (mainCamera != null){
+            mainCamera.transform.localPosition = uTurnStartLocalPos + uTurnCamOffset;
+            mainCamera.transform.localRotation = uTurnCamLocalRot;
+        }
     }
     private Vector3 GetCameraLocalShiftForViewport(Vector2 targetViewportPos, Vector2 currentViewportPos, float distAlongCamForward){
         if (mainCamera == null || playerContainer == null || distAlongCamForward <= 0.01f) return Vector3.zero;
@@ -92,59 +124,227 @@ public class ShipMovementController : MonoBehaviour{
     private void ClampPosition(){
         // Limites mov local respecto al (0,0,0) del contenedor
         Vector3 clampedPos = transform.localPosition;
-        clampedPos.x = Mathf.Clamp(clampedPos.x, -xMovLimit, xMovLimit);
-        clampedPos.y = Mathf.Clamp(clampedPos.y, -yMovLimit, yMovLimit);
+        clampedPos.x = Mathf.Clamp(clampedPos.x, xMovLimitLow, xMovLimitHigh);
+        clampedPos.y = Mathf.Clamp(clampedPos.y, yMovLimitLow, yMovLimitHigh);
         transform.localPosition = clampedPos;
-        //rb.MovePosition(clampedPos);
+
+        if (!IsInBoss && TunnelLimits.Instance != null) transform.position = TunnelLimits.Instance.Clamp(transform.position);
     }
     private void LocalMove(float x, float y){
         transform.localPosition += new Vector3(x, y, 0f) * xySpeed * Time.deltaTime;
-        //rb.MovePosition(rb.position + new Vector3(x, y, 0f) * xySpeed * Time.deltaTime);
         ClampPosition();
+    }
+    // en el boss A/D tambien giran la camara
+    private void BossSteer(Vector2 input){
+        bool steerLocked = isUTurning && uTurnProgress < 0.8f;
+        Vector2 wanted = (steerLocked || IsFrozen) ? Vector2.zero : input;
+        bossSmoothedInput = Vector2.SmoothDamp(bossSmoothedInput, wanted, ref bossInputVelocity, 0.3f);
+        if (isUTurning) return;
+
+        bossYaw += bossSmoothedInput.x * bossYawSpeed * Time.deltaTime;
+        playerContainer.rotation = Quaternion.Euler(0f, bossYaw, 0f);
+        LocalMove(bossSmoothedInput.x, bossSmoothedInput.y);
+    }
+    public void UTurn(){
+        bool nearEdge = BossArena.Instance != null && playerContainer != null && BossArena.Instance.InwardPush(playerContainer.position).sqrMagnitude > 0f;
+        bool steering = Mathf.Abs(bossSmoothedInput.x) > 0.3f;
+        StartUTurn(steering && !nearEdge ? Mathf.Sign(bossSmoothedInput.x) : SafeUTurnDir());
+    }
+    private float SafeUTurnDir(){
+        float side = TowardCenterSide();
+        return side != 0f ? -side : 1f;
+    }
+    private void StartUTurn(float dir){
+        if (!IsInBoss || isUTurning || IsFrozen || playerContainer == null) return;
+        uTurnRoutine = StartCoroutine(UTurnRoutine(dir));
+    }
+    private float TowardCenterSide(){
+        BossArena arena = BossArena.Instance;
+        if (arena == null || playerContainer == null) return 0f;
+
+        Vector3 toCenter = arena.Center - playerContainer.position;
+        toCenter.y = 0f;
+        float side = Vector3.Dot(playerContainer.right, toCenter);
+        return Mathf.Abs(side) > 0.01f ? Mathf.Sign(side) : 1f;
+    }
+    private static float EaseInOutSine(float x){
+        return 0.5f - 0.5f * Mathf.Cos(Mathf.PI * Mathf.Clamp01(x));
+    }
+    private float UTurnTotalTime(){
+        return Mathf.Max(0.01f, uTurnTime + 0.6f);
+    }
+    private float UTurnManeuver(float t){
+        return t * UTurnTotalTime() / Mathf.Max(0.01f, uTurnTime);
+    }
+    private float UTurnHeight(float t){
+        const float descendStart = 0.8f;
+        float maneuver = UTurnManeuver(t);
+        float climb = 0.5f - 0.5f * Mathf.Cos(Mathf.PI * EaseInOutSine(maneuver / 0.6f));
+        float descend = Mathf.SmoothStep(0f, 1f, (maneuver - descendStart) / (UTurnManeuver(1f) - descendStart));
+        return uTurnLoopHeight * climb * (1f - descend);
+    }
+    private float UTurnPitch(float t, float forwardSpeed){
+        const float step = 0.001f;
+        float before = Mathf.Max(0f, t - step);
+        float after = Mathf.Min(1f, t + step);
+        float climbSpeed = (UTurnHeight(after) - UTurnHeight(before)) / ((after - before) * UTurnTotalTime());
+        float pitch = Mathf.Atan2(climbSpeed, forwardSpeed) * Mathf.Rad2Deg;
+        return pitch < -90f ? pitch + 360f : pitch;
+    }
+    private IEnumerator UTurnRoutine(float dir){
+        isUTurning = true;
+        uTurnProgress = 0f;
+        uTurnStartLocalPos = transform.localPosition;
+        uTurnStartLocalRot = transform.localRotation;
+        uTurnFlatLocalPos = uTurnStartLocalPos;
+        uTurnPivotShift = Vector3.zero;
+        if (mainCamera != null){
+            uTurnCamLastLocalPos = mainCamera.transform.localPosition;
+            uTurnCamOffset = uTurnCamLastLocalPos - uTurnStartLocalPos;
+            uTurnCamLocalRot = mainCamera.transform.localRotation;
+        }
+
+        while (uTurnProgress < 1f){
+            uTurnProgress = Mathf.Clamp01(uTurnProgress + Time.deltaTime / UTurnTotalTime());
+            StepUTurn(uTurnProgress, dir);
+            if (uTurnProgress < 1f) yield return null;
+        }
+
+        ApplyUTurnCamera();
+        bossYaw = Mathf.Repeat(bossYaw + 180f, 360f);
+        playerContainer.rotation = Quaternion.Euler(0f, bossYaw, 0f);
+        isUTurning = false;
+        uTurnRoutine = null;
+    }
+    private void StepUTurn(float t, float dir){
+        const float speedRamp = 0.2f;
+        Quaternion start = Quaternion.Euler(0f, bossYaw, 0f);
+        float maneuver = UTurnManeuver(t);
+
+        float turnT = EaseInOutSine((maneuver - 0.1f) / 0.9f);
+        Quaternion turn = Quaternion.Euler(0f, 180f * dir * turnT, 0f);
+
+        float ramp = Mathf.SmoothStep(0f, 1f, Mathf.Min(t, 1f - t) / speedRamp);
+        float loopAngle = Mathf.PI * EaseInOutSine(maneuver / 0.6f);
+        float forwardSpeed = zSpeed * Mathf.Lerp(1f, uTurnSpeedMultiplier, ramp) * Mathf.Cos(loopAngle);
+
+        Vector3 depth = new Vector3(0f, 0f, uTurnStartLocalPos.z);
+        Vector3 pivotShift = start * (depth - turn * depth);
+        Vector3 travel = start * Vector3.forward * (forwardSpeed * moveSpeedFactor * Time.deltaTime);
+        playerContainer.rotation = start * turn;
+        playerContainer.position += pivotShift - uTurnPivotShift + travel;
+        uTurnPivotShift = pivotShift;
+
+        float startX = uTurnStartLocalPos.x;
+        float endX = Mathf.Clamp(-startX, xMovLimitLow, xMovLimitHigh);
+        uTurnFlatLocalPos = Quaternion.Inverse(turn) * new Vector3(startX, 0f, 0f);
+        uTurnFlatLocalPos += new Vector3((endX + startX) * turnT, uTurnStartLocalPos.y, uTurnStartLocalPos.z);
+        transform.localPosition = uTurnFlatLocalPos + Vector3.up * UTurnHeight(t);
+
+        float rollT = EaseInOutSine((maneuver - 0.5f) / 0.5f);
+        Quaternion rotation = start
+            * Quaternion.AngleAxis(-UTurnPitch(t, forwardSpeed), Vector3.right)
+            * Quaternion.AngleAxis(180f * dir * rollT, Vector3.forward)
+            * Quaternion.Slerp(uTurnStartLocalRot, Quaternion.identity, Mathf.SmoothStep(0f, 1f, t / 0.25f));
+
+        float aimT = Mathf.SmoothStep(0f, 1f, (t - 0.8f) / 0.2f);
+        if (aimT > 0f && aimTarget3D != null){
+            Vector3 toAim = aimTarget3D.position - transform.position;
+            if (toAim.sqrMagnitude > 0.001f) rotation = Quaternion.Slerp(rotation, Quaternion.LookRotation(toAim), aimT);
+        }
+        transform.rotation = rotation;
+    }
+    private void ApplyUTurnCamera(){
+        if (mainCamera == null) return;
+
+        Transform cam = mainCamera.transform;
+        uTurnCamOffset += cam.localPosition - uTurnCamLastLocalPos;
+
+        float bump = Mathf.Sin(Mathf.PI * uTurnProgress);
+        bump *= bump;
+
+        Vector3 localPos = uTurnFlatLocalPos + uTurnCamOffset;
+        localPos.y += UTurnHeight(uTurnProgress) * 0.45f + 8f * bump;
+        localPos.z -= 22f * bump;
+
+        Vector3 toShip = transform.localPosition - localPos;
+        Quaternion look = toShip.sqrMagnitude > 0.001f ? Quaternion.LookRotation(toShip) : uTurnCamLocalRot;
+        cam.localPosition = localPos;
+        cam.localRotation = Quaternion.Slerp(uTurnCamLocalRot, look, bump);
+        uTurnCamLastLocalPos = localPos;
+    }
+    // da la vuelta solo si se va a salir de la arena
+    private void CheckArenaTurn(){
+        arenaTurnTimer -= Time.deltaTime;
+        if (!IsInBoss || isUTurning || arenaTurnTimer > 0f || playerContainer == null || BossArena.Instance == null) return;
+
+        Vector3 push = BossArena.Instance.InwardPush(playerContainer.position);
+        push.y = 0f;
+        if (push.magnitude < 0.2f) return;
+
+        if (Vector3.Dot(playerContainer.forward, push.normalized) < -0.1f){
+            StartUTurn(SafeUTurnDir());
+            arenaTurnTimer = 2.5f;
+        }
+    }
+    private void ClampToArena(){
+        if (playerContainer == null || BossArena.Instance == null) return;
+        Vector3 p = playerContainer.position;
+        Vector3 c = BossArena.Instance.Clamp(p);
+        p.x = c.x;
+        p.z = c.z;
+        playerContainer.position = p;
     }
     private void LookAtTarget(){
         if (aimTarget3D == null) return;
 
         Vector3 aimToShip = (aimTarget3D.position - transform.position).normalized;
         Quaternion targetRotation = Quaternion.LookRotation(aimToShip);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, aimRotationSpeed * Time.deltaTime);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 340f * Time.deltaTime);
     }
     private void HorizontalLean(float horizontalInput){
         Vector3 currentEuler = playerModel.localEulerAngles; // Rotacion a nivel local
-        float targetZ = -horizontalInput * leanLimit;
-        float smoothZ = Mathf.LerpAngle(currentEuler.z, targetZ, leanLerpSpeed * Time.deltaTime); // Interpolar
+        float targetZ = -horizontalInput * 45f;
+        float smoothZ = Mathf.LerpAngle(currentEuler.z, targetZ, 10f * Time.deltaTime); // Interpolar
         playerModel.localEulerAngles = new Vector3(currentEuler.x, currentEuler.y, smoothZ);
     }
     void Update(){
         Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
-        LocalMove(moveInput.x, moveInput.y);
-        if(move && playerContainer != null){
-            playerContainer.Translate(Vector3.forward * zSpeed * Time.deltaTime, Space.World);
-            //rb.MovePosition(rb.position += Vector3.forward * zSpeed * Time.deltaTime);
+        if (IsInBoss && playerContainer != null) BossSteer(moveInput);
+        else LocalMove(moveInput.x, moveInput.y);
+
+#if ENABLE_INPUT_SYSTEM
+        if (IsInBoss && UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame && Time.deltaTime > 0f) UTurn();
+#else
+        if (IsInBoss && Input.GetKeyDown(KeyCode.Space) && Time.deltaTime > 0f) UTurn();
+#endif
+
+        CheckArenaTurn();
+
+        moveSpeedFactor = Mathf.SmoothDamp(moveSpeedFactor, IsFrozen ? 0f : 1f, ref moveSpeedFactorVelocity, 0.6f);
+
+        if(playerContainer != null && !isUTurning){
+            // en el boss avanza hacia donde mira
+            Vector3 forward = IsInBoss ? playerContainer.forward : Vector3.forward;
+            playerContainer.Translate(forward * zSpeed * moveSpeedFactor * Time.deltaTime, Space.World);
         }
-        if (!isRolling) HorizontalLean(moveInput.x);
-
-
-        //Debug.Log("Transform: " + transform.position);
-        //Debug.Log("Rigidbody: " + rb.position);
-        LookAtTarget();
+        if (!isRolling) HorizontalLean(IsInBoss ? bossSmoothedInput.x : moveInput.x);
+        if (!isUTurning) LookAtTarget();
     }
      private void LateUpdate(){
+        if (IsInBoss) ClampToArena();
         if(mainCamera != null){
+            if (isUTurning) ApplyUTurnCamera();
             if (rollParticles != null) rollParticles.transform.rotation = mainCamera.transform.rotation;
+            if (isUTurning) return;
 
             float distZ = Vector3.Dot(transform.position - mainCamera.transform.position, mainCamera.transform.forward);
             Vector3 viewportPos = mainCamera.WorldToViewportPoint(transform.position);
 
             // Margen interior(Cam sigue player)
-            float minInnerX = innerMargin.x;
-            float maxInnerX = 1f - innerMargin.x;
-            float minInnerY = innerMargin.y;
-            float maxInnerY = 1f - innerMargin.y;
-
             Vector2 clampedInnerViewport = new Vector2(
-                Mathf.Clamp(viewportPos.x, minInnerX, maxInnerX),
-                Mathf.Clamp(viewportPos.y, minInnerY, maxInnerY)
+                Mathf.Clamp(viewportPos.x, 0.3f, 0.7f),
+                Mathf.Clamp(viewportPos.y, 0.3f, 0.7f)
             );
 
             Vector3 innerShift = GetCameraLocalShiftForViewport(clampedInnerViewport, viewportPos, distZ);
@@ -153,19 +353,14 @@ public class ShipMovementController : MonoBehaviour{
             mainCamera.transform.localPosition = Vector3.Lerp(
                 mainCamera.transform.localPosition,
                 targetCamLocalPos,
-                cameraFollowLerp * Time.deltaTime
+                8f * Time.deltaTime
             );
 
             // Margen exterior(No sale de este)
-            float minOuterX = Mathf.Min(outerMargin.x, innerMargin.x);
-            float maxOuterX = 1f - minOuterX;
-            float minOuterY = Mathf.Min(outerMargin.y, innerMargin.y);
-            float maxOuterY = 1f - minOuterY;
-
             Vector3 updatedViewportPos = mainCamera.WorldToViewportPoint(transform.position);
             Vector2 clampedOuterViewport = new Vector2(
-                Mathf.Clamp(updatedViewportPos.x, minOuterX, maxOuterX),
-                Mathf.Clamp(updatedViewportPos.y, minOuterY, maxOuterY)
+                Mathf.Clamp(updatedViewportPos.x, 0.06f, 0.94f),
+                Mathf.Clamp(updatedViewportPos.y, 0.08f, 0.92f)
             );
 
             if (!Mathf.Approximately(updatedViewportPos.x, clampedOuterViewport.x) || !Mathf.Approximately(updatedViewportPos.y, clampedOuterViewport.y)){
@@ -182,7 +377,7 @@ public class ShipMovementController : MonoBehaviour{
         float elapsed = 0f;
         float duration = 0.4f;
         float startZ = playerModel.localEulerAngles.z;
-        float totalRotation = numberOfRolls * 360f * -dir; // numRolls vueltas completas en sentido -dir
+        float totalRotation = 360f * -dir; // vuelta completa en sentido -dir
 
         while (elapsed < duration){
             elapsed += Time.deltaTime;
@@ -204,11 +399,7 @@ public class ShipMovementController : MonoBehaviour{
         if (rollParticles != null){
             rollParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-            float spinSign = Mathf.Sign(invertParticleSpin ? dir : -dir);
-
-            if (rollParticlesRenderer != null){
-                rollParticlesRenderer.flip = (spinSign < 0f) ? new Vector3(1f, 0f, 0f) : Vector3.zero;
-            }
+            float spinSign = Mathf.Sign(dir);
 
             var rotationModule = rollParticles.rotationOverLifetime;
             rotationModule.zMultiplier = Mathf.Abs(rotationModule.zMultiplier) * spinSign;
@@ -218,5 +409,74 @@ public class ShipMovementController : MonoBehaviour{
 
         // Roll
         StartCoroutine(BarrelRollRoutine(dir));
+    }
+
+    public void ChangeLimits(float x_l, float x_h, float y_l, float y_h){
+        xMovLimitLow = x_l;
+        xMovLimitHigh = x_h;
+        yMovLimitLow = y_l;
+        yMovLimitHigh = y_h;
+    }
+
+    public void SetFrozen(bool value){
+        IsFrozen = value;
+    }
+
+    public void EnterBoss(){
+        if (!IsInBoss && playerContainer != null){
+            bossEntryPosition = playerContainer.position;
+            bossEntryRotation = playerContainer.rotation;
+        }
+        IsInBoss = true;
+        bossSmoothedInput = Vector2.zero;
+        bossInputVelocity = Vector2.zero;
+        if (playerContainer != null){
+            Vector3 e = playerContainer.eulerAngles;
+            bossYaw = e.y;
+        }
+    }
+    public void ExitBoss(){
+        if (!IsInBoss) return;
+        IsInBoss = false;
+        arenaTurnTimer = 0f;
+        bossSmoothedInput = Vector2.zero;
+        bossInputVelocity = Vector2.zero;
+        CancelUTurn();
+        if (playerContainer != null){
+            Vector3 p = playerContainer.position;
+            playerContainer.SetPositionAndRotation(new Vector3(bossEntryPosition.x, bossEntryPosition.y, p.z), bossEntryRotation);
+        }
+    }
+
+
+
+
+
+
+
+
+
+    // Extra
+     private void OnDrawGizmosSelected()
+    {
+        Matrix4x4 previousMatrix = Gizmos.matrix;
+        if (transform.parent != null) Gizmos.matrix = transform.parent.localToWorldMatrix;
+
+        Vector3 center = new Vector3(
+            (xMovLimitLow + xMovLimitHigh) * 0.5f,
+            (yMovLimitLow + yMovLimitHigh) * 0.5f,
+            transform.localPosition.z);
+
+        Vector3 size = new Vector3(
+            xMovLimitHigh - xMovLimitLow,
+            yMovLimitHigh - yMovLimitLow,
+            0f);
+
+        Gizmos.color = new Color(0.6f, 0f, 1f);
+        for(int i = 0; i < 300; i++){
+            Gizmos.DrawWireCube(center + new Vector3(0, 0, i*30), size);
+        }
+
+        Gizmos.matrix = previousMatrix;
     }
 }

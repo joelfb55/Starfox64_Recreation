@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3271516142522401287}
   - component: {fileID: 5147090759020942519}
   - component: {fileID: 4993058088255997044}
+  - component: {fileID: 9035890408671350811}
   m_Layer: 6
   m_Name: TurretEnemy
   m_TagString: Untagged
@@ -137,7 +138,6 @@ MonoBehaviour:
   explosionPrefab: {fileID: 2150638665108298430, guid: 5f95c30caa7955e47a5b17b2ffb6cbd9, type: 3}
   maxHealth: 10
   dropChance: 0.3
-  deathSound: {fileID: 11400000, guid: ebab1abf3d5199d4798b81d97cd97516, type: 2}
   turretRotationSpeed: 30
   projectilePrefab: {fileID: 8009209417852812757, guid: 8985a5f9aeb3acc4d8ba52f964f440cb, type: 3}
   muzzle: {fileID: 3824503638910850639}
@@ -145,6 +145,18 @@ MonoBehaviour:
   shootRange: 80
   aimTolerance: 10
   spreadAngle: 0
+--- !u!114 &9035890408671350811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6108abf1812ab3448e9f085d046fe87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionController
 --- !u!1 &7672551273951318549
 GameObject:
   m_ObjectHideFlags: 0

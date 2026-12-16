@@ -1,0 +1,11 @@
+{
+    "lengthBefore": 70.0,
+    "lengthAfter": 200.0,
+    "passHalfWidth": 27.0,
+    "curve": 38.0,
+    "mountainSize": 1.0,
+    "ranges": 3,
+    "rockCount": 7,
+    "seed": 650324,
+    "newSeedEachTime": true
+}

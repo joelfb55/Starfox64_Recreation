@@ -17,4 +17,4 @@ MonoBehaviour:
   volume: 1
   pitch: 1
   pitchVariation: 0
-  loop: 0
+  loop: 1

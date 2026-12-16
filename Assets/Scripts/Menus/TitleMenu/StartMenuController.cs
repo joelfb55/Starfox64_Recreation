@@ -16,11 +16,6 @@ public class StartMenuController : MonoBehaviour{
     [SerializeField] private SoundData titleMusic;
     [SerializeField] private SoundData selectSFX;
 
-    [Header("Parametros")]
-    [SerializeField] private Color colorA = Color.white;
-    [SerializeField] private Color colorB = new Color(1f, 0.27f, 0.27f);
-    [SerializeField] private float blinkSpeed = 3.5f;
-
     bool isChanging = false;
 
     private void Start(){
@@ -39,8 +34,8 @@ public class StartMenuController : MonoBehaviour{
     private void Update(){
         if(isChanging) return; // Evita intento de cambiar mientras ya esta cambiando
 
-        float t = (Mathf.Sin(Time.time * blinkSpeed) + 1f) * 0.5f;
-        Color currentColor = Color.Lerp(colorA, colorB, t);
+        float t = (Mathf.Sin(Time.time * 15f) + 1f) * 0.5f;
+        Color currentColor = Color.Lerp(Color.red, Color.white, t);
 
         if (pressText != null) pressText.color = currentColor;
         if (buttonIcon != null) buttonIcon.color = currentColor;

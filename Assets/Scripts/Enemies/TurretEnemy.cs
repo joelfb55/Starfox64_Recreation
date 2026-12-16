@@ -10,8 +10,6 @@ public class TurretEnemy : EnemyBase
     [SerializeField] private Transform muzzle;              
     [SerializeField] private float fireRate = 1.5f;          
     [SerializeField] private float shootRange = 80f;
-    [SerializeField] private float aimTolerance = 10f;       
-    [SerializeField] private float spreadAngle = 0f;         
 
     private ShipMovementController ship;
     private float nextFireTime;
@@ -65,35 +63,9 @@ public class TurretEnemy : EnemyBase
    
         Vector3 barrelFlat = muzzle.forward; barrelFlat.y = 0f;
         Vector3 toShipFlat = toShip;         toShipFlat.y = 0f;
-        if (Vector3.Angle(barrelFlat, toShipFlat) > aimTolerance) return;
+        if (Vector3.Angle(barrelFlat, toShipFlat) > 10f) return;
 
-        Shoot(toShip.normalized);
+        Instantiate(projectilePrefab, muzzle.position, Quaternion.LookRotation(toShip));
         nextFireTime = Time.time + 1f / fireRate;
-    }
-
-    private void Shoot(Vector3 direction)
-    {
-        Quaternion rot = Quaternion.LookRotation(direction);
-
-        if (spreadAngle > 0f)
-        {
-            rot *= Quaternion.Euler(
-                Random.Range(-spreadAngle, spreadAngle),
-                Random.Range(-spreadAngle, spreadAngle),
-                0f);
-        }
-
-        Instantiate(projectilePrefab, muzzle.position, rot);
-    }
-
-    protected override void OnDamaged()
-    {
-        Debug.Log($"{gameObject.name} golpeado. Vida restante: {currentHealth}");
-    }
-
-    protected override void Die()
-    {
-        Debug.Log($"{gameObject.name} destruido");
-        base.Die();
     }
 }

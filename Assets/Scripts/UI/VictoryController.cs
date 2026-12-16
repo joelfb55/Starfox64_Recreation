@@ -10,16 +10,9 @@ public class VictoryController : MonoBehaviour
 
     [Space]
     [SerializeField] private SoundData victoryMusic;
-    [SerializeField] private SoundData selectSFX;
-
-    [Header("Parametros")]
-    [SerializeField] private float showDelay = 5f;
-    [SerializeField] private float blinkInterval = 0.5f;
 
     private float timer;
-    private float blinkTimer;
     private bool revealed;
-    private bool loading;
 
     private void Start()
     {
@@ -29,7 +22,6 @@ public class VictoryController : MonoBehaviour
         if (mainMenuButton != null){
             mainMenuButton.onClick.AddListener(() =>{
                 SoundManager.Instance.StopMusic();
-                //SoundManager.Instance.PlaySFX(selectSFX);
                 StartCoroutine(Loader.LoadAsync(Loader.Scene.TitleMenuScene, 0.7f));
             });
             EventSystem.current.SetSelectedGameObject(mainMenuButton.gameObject);
@@ -40,26 +32,19 @@ public class VictoryController : MonoBehaviour
 
     private void Update()
     {
-        if (loading) return;
+        timer += Time.unscaledDeltaTime;
+        if (timer < 5f) return;
+        if (!revealed) Reveal();
 
-        if (!revealed)
-        {
-            timer += Time.unscaledDeltaTime;
-            if (timer < showDelay) return;
-            Reveal();
-        }
-
-        blinkTimer += Time.unscaledDeltaTime;
         if (pressEnterText != null)
         {
-            pressEnterText.enabled = Mathf.FloorToInt(blinkTimer / blinkInterval) % 2 == 0;
+            pressEnterText.enabled = Mathf.FloorToInt((timer - 5f) / 0.5f) % 2 == 0;
         }
     }
 
     private void Reveal()
     {
         revealed = true;
-        blinkTimer = 0f;
 
         if (mainMenuButton != null)
         {

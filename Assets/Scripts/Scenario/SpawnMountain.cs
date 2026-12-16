@@ -6,11 +6,32 @@ public class SpawnMountain : MonoBehaviour
     public GameObject mountain;
     //public GameObject margins;
 
-    private void OnTriggerEnter(Collider other)
+    private bool triggered;
+    private bool mountainWasActive;
+
+    private void Update()
     {
-        mountain.SetActive(true);
-        other.GetComponent<ShipMovementController>().EnterBoss();
+        if (triggered) return;
+
+        ShipMovementController ship = ShipMovementController.Instance;
+        if (ship == null || ship.transform.position.z < transform.position.z) return;
+
+        triggered = true;
+        ship.EnterBoss();
+        if (mountain != null){
+            mountainWasActive = mountain.activeSelf;
+            mountain.SetActive(true);
+        }
         
         //margins.SetActive(true);
+    }
+
+    public void ResetSpawn()
+    {
+        if (!triggered) return;
+
+        triggered = false;
+        if (ShipMovementController.Instance != null) ShipMovementController.Instance.ExitBoss();
+        if (mountain != null) mountain.SetActive(mountainWasActive);
     }
 }

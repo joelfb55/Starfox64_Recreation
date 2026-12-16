@@ -1,7 +1,6 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(AudioSource))]
 public class EnemyDeathEffect : MonoBehaviour
 {
     [Header("Size")]
@@ -10,134 +9,36 @@ public class EnemyDeathEffect : MonoBehaviour
     [Header("Lifetime")]
     [Min(0.05f)] public float lifetime = 1.5f;
 
-    public bool waitForAudioToFinish = true;
+    [Header("Sonido")]
+    [SerializeField] private SoundData explosionSound;
 
-    public bool destroyWhenFinished = true;
-
-    [Header("Playback")]
-    public bool playOnStart = true;
-
-    public ParticleSystem[] particleSystems;
-
-    [Header("Audio (optional)")]
-    public AudioClip deathClip;
-    [Range(0f, 1f)] public float volume = 0.8f;
-    [Range(0f, 0.5f)] public float pitchVariation = 0.1f;
-
-    public bool HasPlayed { get; private set; }
-
-    AudioSource audioSource;
-    float[] baseSize;
-    float[] baseSpeed;
-    float[] baseRadius;
-    bool initialized;
-
-    public static EnemyDeathEffect Spawn(EnemyDeathEffect prefab, Vector3 position, float scale = -1f)
-    {
-        if (prefab == null) return null;
-
-        EnemyDeathEffect fx = Instantiate(prefab, position, Quaternion.identity);
-        if (scale > 0f) fx.effectScale = scale;
-        fx.PlayEffect();
-        return fx;
-    }
-
-    void Awake()
-    {
-        Init();
-    }
+    static int lastSoundFrame = -1;
 
     void Start()
     {
-        if (playOnStart && !HasPlayed) PlayEffect();
-    }
+        PlaySound();
 
-    void Init()
-    {
-        if (initialized) return;
-        initialized = true;
-
-        audioSource = GetComponent<AudioSource>();
-        audioSource.playOnAwake = false;
-
-        if (particleSystems == null || particleSystems.Length == 0)
-            particleSystems = GetComponentsInChildren<ParticleSystem>(true);
-
-        int count = particleSystems.Length;
-        baseSize = new float[count];
-        baseSpeed = new float[count];
-        baseRadius = new float[count];
-
-        for (int i = 0; i < count; i++)
+        foreach (ParticleSystem ps in GetComponentsInChildren<ParticleSystem>(true))
         {
-            ParticleSystem ps = particleSystems[i];
-            if (ps == null) continue;
-
             ParticleSystem.MainModule main = ps.main;
             main.scalingMode = ParticleSystemScalingMode.Local;
-            baseSize[i] = main.startSizeMultiplier;
-            baseSpeed[i] = main.startSpeedMultiplier;
+            main.startSizeMultiplier *= effectScale;
+            main.startSpeedMultiplier *= effectScale;
 
             ParticleSystem.ShapeModule shape = ps.shape;
-            baseRadius[i] = shape.radius;
-        }
-    }
+            shape.radius *= effectScale;
 
-    public void ApplyScale()
-    {
-        Init();
-
-        for (int i = 0; i < particleSystems.Length; i++)
-        {
-            ParticleSystem ps = particleSystems[i];
-            if (ps == null) continue;
-
-            ParticleSystem.MainModule main = ps.main;
-            main.startSizeMultiplier = baseSize[i] * effectScale;
-            main.startSpeedMultiplier = baseSpeed[i] * effectScale;
-
-            ParticleSystem.ShapeModule shape = ps.shape;
-            shape.radius = baseRadius[i] * effectScale;
-        }
-    }
-
-    public void PlayEffect()
-    {
-        Init();
-        HasPlayed = true;
-        ApplyScale();
-
-        foreach (ParticleSystem ps in particleSystems)
-        {
-            if (ps == null) continue;
             ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             ps.Play(false);
         }
 
-        float audioDuration = 0f;
-        if (deathClip != null)
-        {
-            audioSource.Stop();
-            audioSource.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
-            audioSource.PlayOneShot(deathClip, volume);
-            audioDuration = deathClip.length / Mathf.Max(0.01f, Mathf.Abs(audioSource.pitch));
-        }
-
-        if (destroyWhenFinished)
-        {
-            float total = waitForAudioToFinish ? Mathf.Max(lifetime, audioDuration) : lifetime;
-            CancelInvoke(nameof(Finish));
-            Invoke(nameof(Finish), total);
-        }
+        Destroy(gameObject, lifetime);
     }
 
-    void Finish()
+    void PlaySound()
     {
-        Destroy(gameObject);
-    }
-
-    void OnValidate()
-    {
-        if (Application.isPlaying && initialized) ApplyScale();
+        if (SoundManager.Instance == null || lastSoundFrame == Time.frameCount) return;
+        lastSoundFrame = Time.frameCount;
+        SoundManager.Instance.PlaySFX(explosionSound);
     }
 }

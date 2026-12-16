@@ -29,10 +29,10 @@ public class PauseMenuUI : MonoBehaviour{
     [SerializeField] private SoundData moveSFX;
 
     [Header("Parametros")]
-    [SerializeField] private Color blinkColorA = new Color(0.95f, 0.22f, 0.18f, 1f); // Rojo SF64
-    [SerializeField] private Color blinkColorB = new Color(0.45f, 0.12f, 0.12f, 1f); // Rojo apagado
-    [SerializeField] private Color unselectedColor = new Color(0.28f, 0.28f, 0.28f, 1f); // Gris oscuro
-    [SerializeField] private float blinkSpeed = 8f;
+    [SerializeField] private Color blinkColorA = new Color(0.604f, 0.036f, 0.006f, 1f);
+    [SerializeField] private Color blinkColorB = Color.white;
+    [SerializeField] private Color unselectedColor = new Color(0.286f, 0.286f, 0.294f, 1f); // Gris oscuro
+    [SerializeField] private float blinkSpeed = 15f;
 
     private bool isOpen = false;
     private bool isChanging = false;
@@ -60,7 +60,7 @@ public class PauseMenuUI : MonoBehaviour{
                 isChanging = true;
                 SoundManager.Instance.PlaySFX(selectSFX);
                 Time.timeScale = 1f;
-                GameManager.Instance.Restart();
+                StartCoroutine(Loader.LoadAsync(Loader.Scene.GameMenuScene, 0.7f));
             });
         }
 

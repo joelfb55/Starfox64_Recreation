@@ -18,12 +18,6 @@ public class GameOverMenuUI : MonoBehaviour{
     [SerializeField] private SoundData selectSFX;
     [SerializeField] private SoundData moveSFX;
 
-    [Header("Parametros")]
-    [SerializeField] private Color blinkColorA = new Color(0.95f, 0.22f, 0.18f, 1f); // Rojo SF64
-    [SerializeField] private Color blinkColorB = new Color(0.45f, 0.12f, 0.12f, 1f); // Rojo apagado
-    [SerializeField] private Color unselectedColor = new Color(0.28f, 0.28f, 0.28f, 1f); // Gris oscuro
-    [SerializeField] private float blinkSpeed = 8f;
-
     private bool isOpen = false;
     private bool isChanging = false;
     private GameObject lastSelectedButton;
@@ -108,8 +102,9 @@ public class GameOverMenuUI : MonoBehaviour{
 
         if (selected == null) return;
 
-        float t = (Mathf.Sin(Time.unscaledTime * blinkSpeed) + 1f) * 0.5f;
-        Color activeBlinkColor = Color.Lerp(blinkColorB, blinkColorA, t);
+        float t = (Mathf.Sin(Time.unscaledTime * 8f) + 1f) * 0.5f;
+        Color activeBlinkColor = Color.Lerp(new Color(0.45f, 0.12f, 0.12f), new Color(0.95f, 0.22f, 0.18f), t);
+        Color unselectedColor = new Color(0.28f, 0.28f, 0.28f);
 
         foreach (var pair in buttonTexts){
             pair.Value.color = (pair.Key == selected) ? activeBlinkColor : unselectedColor;

@@ -3,28 +3,21 @@ using UnityEngine;
 
 public class RandomEnemyController : MonoBehaviour
 {
-    [Header("Segments")]
+    [Header("Segmentos")]
     [SerializeField] private List<Transform> segments = new List<Transform>();
     [SerializeField] private float spacing = 3f;
 
-    [Header("Snake size")]
+    [Header("Tamaño")]
     [SerializeField] private float[] shipCountWeights = { 50f, 25f, 15f, 7f, 3f };
     [SerializeField] private Transform shipPrefab;
 
     [Header("Movimiento")]
     [SerializeField] private float speed = 20f;
-    [SerializeField] private float turnSpeed = 150f;      
-    [SerializeField] private float maxDirectionStep = 45f;  
-    [SerializeField] private float changesPerSecond = 1.5f; 
 
     [Header("Area")]
     [SerializeField] private Vector2 minBounds = new Vector2(-100f, 0f);
     [SerializeField] private Vector2 maxBounds = new Vector2(100f, 100f);
-    [SerializeField] private float borderMargin = 30f;
-    [SerializeField] private float borderChangesPerSecond = 8f;
-    [SerializeField] private float borderSteerSpeed = 250f; 
 
-   
     private float[] fixedZ;
     private Quaternion[] fixedRotation;
 
@@ -33,7 +26,7 @@ public class RandomEnemyController : MonoBehaviour
     private float angle;
     private float targetAngle;
 
-   
+    // por donde ha pasado la cabeza
     private readonly List<Vector3> trail = new List<Vector3>();
 
     private void Start()
@@ -63,15 +56,15 @@ public class RandomEnemyController : MonoBehaviour
             fixedZ[i] = segments[i].position.z;
             fixedRotation[i] = segments[i].rotation;
 
-   
             foreach (Rigidbody body in segments[i].GetComponentsInChildren<Rigidbody>())
                 body.isKinematic = true;
         }
 
+        Debug.Log("RandomEnemyController (locked Z and rotation) running on " + name, this);
+
         angle = targetAngle = Random.Range(0f, 360f);
 
         headPosition = ClampToArea(Flat(segments[0].position));
-
 
         Vector3 back = -AngleToDirection(angle);
         float length = spacing * (segments.Count - 1);
@@ -81,14 +74,14 @@ public class RandomEnemyController : MonoBehaviour
         MoveShips();
     }
 
-
+    // elige cuantas naves salen segun los pesos
     private int PickShipCount()
     {
         float total = 0f;
         foreach (float w in shipCountWeights)
             total += Mathf.Max(0f, w);
 
-        if (total <= 0f) return Mathf.Max(1, segments.Count); 
+        if (total <= 0f) return Mathf.Max(1, segments.Count);
 
         float roll = Random.value * total;
         for (int i = 0; i < shipCountWeights.Length; i++)
@@ -103,14 +96,12 @@ public class RandomEnemyController : MonoBehaviour
     {
         int count = PickShipCount();
 
-  
         while (segments.Count > count)
         {
             int last = segments.Count - 1;
             Destroy(segments[last].gameObject);
             segments.RemoveAt(last);
         }
-
 
         Transform template = shipPrefab != null ? shipPrefab : segments[0];
         while (segments.Count < count)
@@ -152,7 +143,7 @@ public class RandomEnemyController : MonoBehaviour
         Vector3 pos = headPosition;
         Vector3 dir = AngleToDirection(angle);
 
-
+        // empuja hacia dentro si esta cerca del borde
         Vector2 push = new Vector2(
             Proximity(pos.x - minBounds.x) - Proximity(maxBounds.x - pos.x),
             Proximity(pos.y - minBounds.y) - Proximity(maxBounds.y - pos.y));
@@ -163,12 +154,10 @@ public class RandomEnemyController : MonoBehaviour
 
         if (!approaching) danger = 0f;
 
-
-        float rate = Mathf.Lerp(changesPerSecond, borderChangesPerSecond, danger);
+        float rate = Mathf.Lerp(1.5f, 8f, danger);
         if (Random.value < 1f - Mathf.Exp(-rate * dt))
         {
-            float step = Random.Range(0f, maxDirectionStep);
-
+            float step = Random.Range(0f, 45f);
 
             if (Random.value < danger)
                 targetAngle = Mathf.MoveTowardsAngle(targetAngle, inwardAngle, step);
@@ -176,23 +165,21 @@ public class RandomEnemyController : MonoBehaviour
                 targetAngle += Random.value < 0.5f ? -step : step;
         }
 
-
         if (danger > 0f)
-            targetAngle = Mathf.MoveTowardsAngle(targetAngle, inwardAngle, borderSteerSpeed * danger * dt);
-
+            targetAngle = Mathf.MoveTowardsAngle(targetAngle, inwardAngle, 250f * danger * dt);
 
         targetAngle = angle + Mathf.Clamp(Mathf.DeltaAngle(angle, targetAngle), -90f, 90f);
 
-        angle = Mathf.MoveTowardsAngle(angle, targetAngle, turnSpeed * dt);
+        angle = Mathf.MoveTowardsAngle(angle, targetAngle, 150f * dt);
         dir = AngleToDirection(angle);
 
-  
         headPosition = ClampToArea(pos + dir * speed * dt);
 
         if (Vector3.Distance(headPosition, trail[0]) > 0.05f)
             trail.Insert(0, headPosition);
     }
 
+    // cada nave sigue a la cabeza, si una muere queda el hueco
     private void MoveShips()
     {
         PlaceShip(0, headPosition);
@@ -216,7 +203,6 @@ public class RandomEnemyController : MonoBehaviour
             travelled += length;
             previous = point;
 
-
             if (next >= segments.Count && i + 1 < trail.Count)
                 trail.RemoveRange(i + 1, trail.Count - i - 1);
         }
@@ -226,7 +212,7 @@ public class RandomEnemyController : MonoBehaviour
     {
         if (segments[index] == null) return;
 
-        position.z = fixedZ[index]; 
+        position.z = fixedZ[index];
         segments[index].position = position;
     }
 
@@ -241,7 +227,7 @@ public class RandomEnemyController : MonoBehaviour
 
     private float Proximity(float distance)
     {
-        return 1f - Mathf.Clamp01(distance / borderMargin);
+        return 1f - Mathf.Clamp01(distance / 10f);
     }
 
     private Vector3 ClampToArea(Vector3 p)
@@ -271,6 +257,6 @@ public class RandomEnemyController : MonoBehaviour
         Gizmos.DrawWireCube(center, size);
 
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireCube(center, size - new Vector3(borderMargin, borderMargin, 0f) * 2f);
+        Gizmos.DrawWireCube(center, size - new Vector3(20f, 20f, 0f));
     }
 }

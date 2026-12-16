@@ -1,0 +1,16 @@
+{
+    "buildingCount": 50,
+    "ruinCount": 30,
+    "maxRuinTilt": 40.0,
+    "mountainCount": 20,
+    "bumpCount": 23,
+    "archChance": 0.550000011920929,
+    "startMargin": 180.0,
+    "curviness": 1.0,
+    "sideStreetCount": 0,
+    "outerRoadCount": 2,
+    "overpassChance": 0.20000000298023225,
+    "roadScale": 1.0,
+    "seed": 565561,
+    "newSeedEachTime": true
+}

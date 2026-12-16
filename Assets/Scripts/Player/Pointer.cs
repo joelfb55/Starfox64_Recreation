@@ -13,18 +13,11 @@ public class Pointer : MonoBehaviour{
     [SerializeField] private float maxAimDistance = 150f;
     [SerializeField] private float aimAssistRadius = 1.2f;
     [SerializeField] private LayerMask enemyLayer;
-    [SerializeField] private float chaseSpeed = 12f;
 
-    [Space]
-    [SerializeField] private Color normalReticleColor = Color.green;
-    [SerializeField] private Color lockedReticleColor = Color.red;
-    [SerializeField] private float lockedScaleMultiplier = 1.35f;
-    
     private RectTransform rectTransform;
     private Image secondTargetImage;
     private Vector3 initialSecondTargetScale;
     private Camera mainCamera;
-    private Vector2 clampedScreenPos;
     private Transform lookingTarget; // Enemigo visto
     private Transform lockedTarget; // Enemigo elegido
 
@@ -59,11 +52,11 @@ public class Pointer : MonoBehaviour{
 
         if (secondTarget != null){
             secondTarget.localScale = lockedTarget != null?
-                initialSecondTargetScale * lockedScaleMultiplier:
+                initialSecondTargetScale * 0.5f:
                 initialSecondTargetScale;
         }
 
-        if (secondTargetImage != null) secondTargetImage.color = lockedTarget != null ? lockedReticleColor : normalReticleColor;
+        if (secondTargetImage != null) secondTargetImage.color = lockedTarget != null ? Color.red : Color.white;
     }
     
     private void LateUpdate() { // Evitamos asi desfases raros
@@ -71,8 +64,7 @@ public class Pointer : MonoBehaviour{
         Vector2 rawMousePos = GameInput.Instance.GetMouseScreenPosition();
         
         // 2D
-        clampedScreenPos.x = Mathf.Clamp(rawMousePos.x, 0f, Screen.width);
-        clampedScreenPos.y = Mathf.Clamp(rawMousePos.y, 0f, Screen.height);
+        Vector2 clampedScreenPos = new Vector2(Mathf.Clamp(rawMousePos.x, 0f, Screen.width), Mathf.Clamp(rawMousePos.y, 0f, Screen.height));
 
         rectTransform.position = clampedScreenPos;
 
@@ -98,7 +90,7 @@ public class Pointer : MonoBehaviour{
                 if (lockedScreen.z > 0f) targetScreenPos = lockedScreen;
             }
 
-            secondTarget.position = Vector2.Lerp(secondTarget.position, targetScreenPos, Time.deltaTime * chaseSpeed);
+            secondTarget.position = Vector2.Lerp(secondTarget.position, targetScreenPos, Time.deltaTime * 12f);
         }
     }
 
