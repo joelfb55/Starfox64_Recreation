@@ -14,7 +14,8 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     [Header("Parametros")]
     [SerializeField] private int maxLives = 3;
     [SerializeField] private float maxShield = 100f;
-    [SerializeField] private int maxBombs = 3;
+    [SerializeField] private int startingBombs = 3;
+    [SerializeField] private int maxBombs = 10;
     [SerializeField] private float invulnerableDuration = 1.5f;
 
     [Header("Sonido")]
@@ -36,7 +37,7 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     private void Start(){
         currentLives = maxLives;
         currentShield = maxShield;
-        currentBombs = maxBombs;
+        currentBombs = startingBombs;
 
         OnLivesChanged?.Invoke(this, currentLives);
         OnShieldChanged?.Invoke(this, currentShield / maxShield);
@@ -85,7 +86,10 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         SoundManager.Instance.PlaySFX(explosionSound);
 
         if (GameInput.Instance != null) GameInput.Instance.DisableControls();
-        if (ShipShooterController.Instance != null) ShipShooterController.Instance.CancelShooting();
+        if (ShipShooterController.Instance != null){
+            ShipShooterController.Instance.CancelShooting();
+            ShipShooterController.Instance.ResetLaserLevel();
+        }
         gameObject.SetActive(false);
     }
     public void Respawn(){

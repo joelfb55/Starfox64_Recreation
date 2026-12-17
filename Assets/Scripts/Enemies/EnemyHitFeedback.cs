@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class BossHitFeedback : MonoBehaviour{
+public class EnemyHitFeedback : MonoBehaviour{
     [SerializeField] private Transform punchTarget;
-    [SerializeField] private Color flashColor;
+    [SerializeField] private Color flashColor = new Color(1f, 0.11f, 0.11f);
 
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");   
     private static readonly int ColorId = Shader.PropertyToID("_Color");          
@@ -20,13 +20,13 @@ public class BossHitFeedback : MonoBehaviour{
     private MaterialPropertyBlock block;
     private Vector3 baseScale;
 
-    private BossBrain boss;
+    private EnemyBase enemy;
     private float intensity;
     private float lastHitTime = -10f;
     private bool playing;
 
     private void Awake(){
-        boss = GetComponentInParent<BossBrain>();
+        enemy = GetComponentInParent<EnemyBase>();
         Renderer[] renderers = GetComponentsInChildren<Renderer>();
         if (punchTarget == null) punchTarget = transform;
         baseScale = punchTarget.localScale;
@@ -50,10 +50,10 @@ public class BossHitFeedback : MonoBehaviour{
     }
 
     private void OnEnable(){
-        if (boss != null) boss.OnHit += HandleDamaged;
+        if (enemy != null) enemy.OnHit += HandleDamaged;
     }
     private void OnDisable(){
-        if (boss != null) boss.OnHit -= HandleDamaged;
+        if (enemy != null) enemy.OnHit -= HandleDamaged;
         ResetVisuals();
     }
 

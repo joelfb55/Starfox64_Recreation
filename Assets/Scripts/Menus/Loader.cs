@@ -89,7 +89,7 @@ public class Loader : MonoBehaviour{
         runtimeTransitionMat.SetFloat(ProgressProperty, to);
     }
     public static IEnumerator LoadAsync(Scene targetScene, float minWaitTime = 0f, float transitionDuration = 0.3f){
-        if (Instance.isTransitioning) yield break;
+        while (Instance.isTransitioning) yield return null;
 
         yield return Instance.StartCoroutine(Instance.LoadAsyncRoutine(targetScene, minWaitTime, transitionDuration));
     }

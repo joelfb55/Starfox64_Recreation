@@ -7,6 +7,7 @@ public class SmartBomb : Projectile{
 
     [Header("Parametros Bomba")]
     [SerializeField] private float explosionRadius = 12f;
+    [SerializeField] private LayerMask scenarioMask = 1;
 
     [Header("Sonido")]
     [SerializeField] private SoundData bombShoot;
@@ -42,7 +43,7 @@ public class SmartBomb : Projectile{
             return;
         }
 
-        if (timer >= lifeTime){
+        if (timer >= lifeTime || HasHitScenario()){
             Detonate();
             return;
         }
@@ -63,6 +64,16 @@ public class SmartBomb : Projectile{
     }
 
 
+    private bool HasHitScenario(){
+        if (transform.position.y <= hitRadius) return true;
+        if (!ShipMovementController.Instance.IsInBoss && TunnelLimits.Instance != null && !TunnelLimits.Instance.Contains(transform.position)) return true;
+
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position, hitRadius, transform.forward, speed * Time.deltaTime, scenarioMask);
+        foreach (RaycastHit hit in hits){
+            if (hit.collider.TryGetComponent(out CollisionController _)) return true;
+        }
+        return false;
+    }
     private void Detonate(){
         if (hasDetonated) return;
         hasDetonated = true;

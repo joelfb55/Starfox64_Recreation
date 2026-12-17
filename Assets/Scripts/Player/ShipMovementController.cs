@@ -20,13 +20,17 @@ public class ShipMovementController : MonoBehaviour{
     [SerializeField] private float yMovLimitHigh = 50f;
 
     [Header("Boss")]
-    [SerializeField] private float bossYawSpeed = 90f;
+    [SerializeField] private float bossYawSpeed = 60f;
+    [SerializeField] private float bossSideOffset = 15f;
+    [SerializeField] private float bossSideSpeed = 25f;
+    [SerializeField] private float bossInputSmoothTime = 0.15f;
     [SerializeField] private float uTurnTime = 1.8f;
     [SerializeField] private float uTurnLoopHeight = 22f;
     [SerializeField] private float uTurnSpeedMultiplier = 1.5f;
 
     public bool IsInBoss {get; private set;}
     public bool IsFrozen {get; private set;}
+    public bool IsRolling => isRolling;
 
     private Camera mainCamera;
     private Transform playerContainer;
@@ -34,6 +38,8 @@ public class ShipMovementController : MonoBehaviour{
     private Vector3 initialShipLocalPos;
     private bool isRolling = false;
     private float bossYaw;
+    private float bossYawVelocity;
+    private Transform frozenLookTarget;
     private Vector2 bossSmoothedInput;
     private Vector2 bossInputVelocity;
     private bool isUTurning;
@@ -138,17 +144,20 @@ public class ShipMovementController : MonoBehaviour{
     private void BossSteer(Vector2 input){
         bool steerLocked = isUTurning && uTurnProgress < 0.8f;
         Vector2 wanted = (steerLocked || IsFrozen) ? Vector2.zero : input;
-        bossSmoothedInput = Vector2.SmoothDamp(bossSmoothedInput, wanted, ref bossInputVelocity, 0.3f);
+        bossSmoothedInput = Vector2.SmoothDamp(bossSmoothedInput, wanted, ref bossInputVelocity, bossInputSmoothTime);
         if (isUTurning) return;
 
-        bossYaw += bossSmoothedInput.x * bossYawSpeed * Time.deltaTime;
+        if (IsFrozen && frozenLookTarget != null){
+            Vector3 toTarget = frozenLookTarget.position - transform.position;
+            float targetYaw = Mathf.Atan2(toTarget.x, toTarget.z) * Mathf.Rad2Deg;
+            bossYaw = Mathf.SmoothDampAngle(bossYaw, targetYaw, ref bossYawVelocity, 0.6f);
+        }else bossYaw += bossSmoothedInput.x * bossYawSpeed * Time.deltaTime;
         playerContainer.rotation = Quaternion.Euler(0f, bossYaw, 0f);
-        LocalMove(bossSmoothedInput.x, bossSmoothedInput.y);
-    }
-    public void UTurn(){
-        bool nearEdge = BossArena.Instance != null && playerContainer != null && BossArena.Instance.InwardPush(playerContainer.position).sqrMagnitude > 0f;
-        bool steering = Mathf.Abs(bossSmoothedInput.x) > 0.3f;
-        StartUTurn(steering && !nearEdge ? Mathf.Sign(bossSmoothedInput.x) : SafeUTurnDir());
+
+        Vector3 localPos = transform.localPosition;
+        localPos.x = Mathf.MoveTowards(localPos.x, bossSmoothedInput.x * bossSideOffset, bossSideSpeed * Time.deltaTime);
+        transform.localPosition = localPos;
+        LocalMove(0f, bossSmoothedInput.y);
     }
     private float SafeUTurnDir(){
         float side = TowardCenterSide();
@@ -298,7 +307,8 @@ public class ShipMovementController : MonoBehaviour{
     private void LookAtTarget(){
         if (aimTarget3D == null) return;
 
-        Vector3 aimToShip = (aimTarget3D.position - transform.position).normalized;
+        Vector3 lookPoint = IsFrozen && frozenLookTarget != null ? frozenLookTarget.position : aimTarget3D.position;
+        Vector3 aimToShip = (lookPoint - transform.position).normalized;
         Quaternion targetRotation = Quaternion.LookRotation(aimToShip);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 340f * Time.deltaTime);
     }
@@ -312,12 +322,6 @@ public class ShipMovementController : MonoBehaviour{
         Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
         if (IsInBoss && playerContainer != null) BossSteer(moveInput);
         else LocalMove(moveInput.x, moveInput.y);
-
-#if ENABLE_INPUT_SYSTEM
-        if (IsInBoss && UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame && Time.deltaTime > 0f) UTurn();
-#else
-        if (IsInBoss && Input.GetKeyDown(KeyCode.Space) && Time.deltaTime > 0f) UTurn();
-#endif
 
         CheckArenaTurn();
 
@@ -418,8 +422,9 @@ public class ShipMovementController : MonoBehaviour{
         yMovLimitHigh = y_h;
     }
 
-    public void SetFrozen(bool value){
+    public void SetFrozen(bool value, Transform lookTarget = null){
         IsFrozen = value;
+        frozenLookTarget = lookTarget;
     }
 
     public void EnterBoss(){

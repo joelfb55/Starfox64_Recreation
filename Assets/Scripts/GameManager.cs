@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour{
     [SerializeField] private GameObject playerShip;
     [SerializeField] private PauseMenuUI pauseMenuUI;
     [SerializeField] private GameOverMenuUI gameOverMenuUI;
+    [SerializeField] private GameObject hud;
     [SerializeField] private Checkpoint[] checkPoints = new Checkpoint[3];
     [SerializeField] private BossBrain boss;
 
@@ -49,7 +50,6 @@ public class GameManager : MonoBehaviour{
     private void Start(){
         if (GameInput.Instance != null){
             GameInput.Instance.OnPauseAction += GameInput_OnPauseAction;
-            GameInput.Instance.OnMenuCancelAction += GameInput_OnMenuCancelAction;
             GameInput.Instance.OnSelectCheckpoint += GameInput_OnSelectCheckpointAction;
         }
         for (int i = 0; i < checkPoints.Length; i++){
@@ -83,7 +83,6 @@ public class GameManager : MonoBehaviour{
         Time.timeScale = 1f;
         if (GameInput.Instance != null){
             GameInput.Instance.OnPauseAction -= GameInput_OnPauseAction;
-            GameInput.Instance.OnMenuCancelAction -= GameInput_OnMenuCancelAction;
             GameInput.Instance.OnSelectCheckpoint -= GameInput_OnSelectCheckpointAction;
         }
         for (int i = 0; i < checkPoints.Length; i++){
@@ -160,7 +159,6 @@ public class GameManager : MonoBehaviour{
 
 
     private void GameInput_OnPauseAction(object sender, EventArgs e) { PauseGame();}
-    private void GameInput_OnMenuCancelAction(object sender, EventArgs e){ if(isPaused) ResumeGame();}
     public void PauseGame(){
         if (isPaused) return;
         isPaused = true;
@@ -168,6 +166,7 @@ public class GameManager : MonoBehaviour{
         Time.timeScale = 0f;
         if (GameInput.Instance != null) GameInput.Instance.SwitchToMenuControls();
         if (pauseMenuUI != null) pauseMenuUI.Open();
+        if (hud != null) hud.SetActive(false);
     }
     public void ResumeGame(){
         if (!isPaused) return;
@@ -175,6 +174,7 @@ public class GameManager : MonoBehaviour{
 
         Time.timeScale = 1f;
         if (pauseMenuUI != null) pauseMenuUI.Close();
+        if (hud != null) hud.SetActive(true);
         if (GameInput.Instance != null) GameInput.Instance.SwitchToGameplayControls();
     }
     
@@ -210,13 +210,19 @@ public class GameManager : MonoBehaviour{
         yield return new WaitForSeconds(1.2f);
         LoadCheckpoint(actualPickedCheckPoint, RespawnPlayer);
     }
+    private void ResetLevelObjects(){
+        foreach (EnemyBase enemy in FindObjectsByType<EnemyBase>(FindObjectsInactive.Include)) enemy.ResetEnemy();
+        foreach (PickupBase pickup in FindObjectsByType<PickupBase>(FindObjectsInactive.Include)) pickup.ResetPickup();
+    }
     private void RespawnPlayer(){
+        ResetLevelObjects();
         ShipStatusController.Instance.Respawn();
         GameInput.Instance.SwitchToGameplayControls();
     }
     private IEnumerator GameOverRoutine(){
         yield return new WaitForSeconds(1.2f);
         GameInput.Instance.SwitchToMenuControls();
+        if (hud != null) hud.SetActive(false);
         if (gameOverMenuUI != null) gameOverMenuUI.Open();
         else Debug.LogWarning("Falta asignar GameOverMenuUI en el GameManager.");
     }

@@ -31,7 +31,6 @@ public class BossBrain : EnemyBase{
     [SerializeField] private float orbitSpeed = 14f;
 
     [Header("Ataque")]
-    [SerializeField] private float projectileSpeed = 100f;
     [SerializeField, Range(0f, 1f)] private float leadAmount = 0.5f;
 
     [Header("Muerte")]
@@ -40,7 +39,6 @@ public class BossBrain : EnemyBase{
 
     public event Action OnDying;
     public event Action OnDied;
-    public event Action<int> OnHit; 
 
     public float HealthPercent => maxHealth > 0f ? currentHealth / maxHealth : 0f;
 
@@ -114,7 +112,6 @@ public class BossBrain : EnemyBase{
     public override void TakeDamage(int damage){
         if (dead || damage <= 0) return;
         if (target != null && !target.gameObject.activeInHierarchy) return;
-        OnHit?.Invoke(damage);
         base.TakeDamage(damage);
     }
 
@@ -129,7 +126,7 @@ public class BossBrain : EnemyBase{
         foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
 
         if (ShipMovementController.Instance != null){
-            ShipMovementController.Instance.SetFrozen(true);
+            ShipMovementController.Instance.SetFrozen(true, transform);
         }
 
         OnDying?.Invoke();
@@ -137,7 +134,7 @@ public class BossBrain : EnemyBase{
     }
 
     private IEnumerator DeathSequence(){
-        BossHitFeedback feedback = GetComponentInChildren<BossHitFeedback>();
+        EnemyHitFeedback feedback = GetComponentInChildren<EnemyHitFeedback>();
 
         // explosiones por todo el cuerpo
         const float buildUpTime = 3f;
@@ -331,6 +328,7 @@ public class BossBrain : EnemyBase{
 
         Transform origin = eye != null ? eye : transform;
         float dist = Vector3.Distance(origin.position, target.position);
+        float projectileSpeed = projectilePrefab.TryGetComponent(out Projectile projectile) ? projectile.Speed : 0f;
         float travelTime = projectileSpeed > 0.01f ? dist / projectileSpeed : 0f;
 
         Vector3 aimPoint = target.position + targetVelocity * travelTime * leadAmount;

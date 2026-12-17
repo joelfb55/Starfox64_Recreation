@@ -32,6 +32,13 @@ public class TunnelLimits : MonoBehaviour{
     }
 
 
+    public bool Contains(Vector3 position){
+        if (!TryGetSection(position.z, out Vector2 center, out Vector2 radius) || position.z < rings[0].z) return true;
+
+        Vector2 offset = (Vector2)position - center;
+        Vector2 wall = radius + Vector2.one * margin;
+        return new Vector2(offset.x / wall.x, offset.y / wall.y).sqrMagnitude <= 1f;
+    }
     public Vector3 Clamp(Vector3 position){
         if (!TryGetSection(position.z, out Vector2 center, out Vector2 radius)) return position;
 

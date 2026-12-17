@@ -10,11 +10,19 @@ public class Pointer : MonoBehaviour{
 
     [Header("Parametros")]
     [SerializeField] private float distanceFromCamera = 35f;
-    [SerializeField] private float maxAimDistance = 150f;
+    [SerializeField] private float levelMaxAimDistance = 200f;
+    [SerializeField] private float bossMaxAimDistance = 600f;
     [SerializeField] private float aimAssistRadius = 1.2f;
     [SerializeField] private LayerMask enemyLayer;
 
+    [Header("Colores")]
+    [SerializeField] private Color normalColor = new Color(0.255f, 1f, 0.322f);
+    [SerializeField] private Color searchingInteriorColor = Color.red;
+    [SerializeField] private Color searchingExteriorColor = Color.yellow;
+    [SerializeField] private Color lockedExteriorColor = Color.red;
+
     private RectTransform rectTransform;
+    private Image pointerImage;
     private Image secondTargetImage;
     private Vector3 initialSecondTargetScale;
     private Camera mainCamera;
@@ -29,12 +37,14 @@ public class Pointer : MonoBehaviour{
         Instance = this;
 
         rectTransform = GetComponent<RectTransform>(); // Transform en un canvas
+        pointerImage = GetComponent<Image>();
         mainCamera = Camera.main;
 
         if (secondTarget != null){
             secondTargetImage = secondTarget.GetComponent<Image>(); // Necesario para cambio color
             initialSecondTargetScale = secondTarget.localScale;
         }
+        SetLockOnTarget(null);
     }
     private void OnEnable() {
         Cursor.lockState = CursorLockMode.Confined; // Limita cursor a la ventana
@@ -49,18 +59,20 @@ public class Pointer : MonoBehaviour{
     public Transform GetHoveredTarget(){ return lookingTarget;}
     public void SetLockOnTarget(Transform target){
         lockedTarget = target;
+        bool isSearching = lockedTarget == null && ShipShooterController.Instance != null && ShipShooterController.Instance.IsLaserCharged();
 
         if (secondTarget != null){
-            secondTarget.localScale = lockedTarget != null?
+            secondTarget.localScale = lockedTarget != null || isSearching?
                 initialSecondTargetScale * 0.5f:
                 initialSecondTargetScale;
         }
 
-        if (secondTargetImage != null) secondTargetImage.color = lockedTarget != null ? Color.red : Color.white;
+        if (pointerImage != null) pointerImage.color = isSearching ? searchingInteriorColor : normalColor;
+        if (secondTargetImage != null) secondTargetImage.color = isSearching ? searchingExteriorColor : (lockedTarget != null ? lockedExteriorColor : normalColor);
     }
     
     private void LateUpdate() { // Evitamos asi desfases raros
-        if (GameInput.Instance == null) return;
+        if (GameInput.Instance == null || Time.timeScale == 0f) return;
         Vector2 rawMousePos = GameInput.Instance.GetMouseScreenPosition();
         
         // 2D
@@ -69,6 +81,8 @@ public class Pointer : MonoBehaviour{
         rectTransform.position = clampedScreenPos;
 
         // 3D
+        bool isInBoss = ShipMovementController.Instance != null && ShipMovementController.Instance.IsInBoss;
+        float maxAimDistance = isInBoss ? bossMaxAimDistance : levelMaxAimDistance;
         Ray ray = mainCamera.ScreenPointToRay(clampedScreenPos);
         if (Physics.SphereCast(ray, aimAssistRadius, out RaycastHit hit, maxAimDistance, enemyLayer)){
             lookingTarget = hit.transform;

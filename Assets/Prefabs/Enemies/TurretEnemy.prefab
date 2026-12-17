@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5147090759020942519}
   - component: {fileID: 4993058088255997044}
   - component: {fileID: 9035890408671350811}
+  - component: {fileID: 754034824189485231}
   m_Layer: 6
   m_Name: TurretEnemy
   m_TagString: Untagged
@@ -143,8 +144,6 @@ MonoBehaviour:
   muzzle: {fileID: 3824503638910850639}
   fireRate: 0.5
   shootRange: 80
-  aimTolerance: 10
-  spreadAngle: 0
 --- !u!114 &9035890408671350811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,6 +156,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6108abf1812ab3448e9f085d046fe87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionController
+--- !u!114 &754034824189485231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5293267597846874034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eec34504e7aa1ce48bb6d869d191185c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  punchTarget: {fileID: 4598352990735801803}
+  flashColor: {r: 1, g: 0.11, b: 0.11, a: 1}
 --- !u!1 &7672551273951318549
 GameObject:
   m_ObjectHideFlags: 0

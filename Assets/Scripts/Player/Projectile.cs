@@ -10,6 +10,8 @@ public abstract class Projectile : MonoBehaviour{
 
     protected Transform target;
 
+    public float Speed => speed;
+
 
     protected virtual void Start(){
         Destroy(gameObject, lifeTime);

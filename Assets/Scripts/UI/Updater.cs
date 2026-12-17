@@ -12,8 +12,6 @@ public class Updater : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log(ShipStatusController.Instance != null);
-        
         if (ShipStatusController.Instance != null)
         {
             
@@ -38,7 +36,7 @@ public class Updater : MonoBehaviour
 
     public void UpdateShieldText(object sender, float newVal)
     {
-        ShieldDisplay.text = (100*newVal).ToString() + "%";
+        ShieldDisplay.text = Mathf.RoundToInt(100*newVal) + "%";
         Shield.fillAmount = newVal;
     }
 

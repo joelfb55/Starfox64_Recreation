@@ -148,13 +148,13 @@ public class ShipShooterController : MonoBehaviour{
 
         if (IsLaserCharged()){
             // Lock-On
-            if (lockedTarget != null && !lockedTarget.gameObject.activeInHierarchy){
+            if (lockedTarget == null || !lockedTarget.gameObject.activeInHierarchy || IsBehindShip(lockedTarget)){
                 ClearLockOn();
             }
 
             if (lockedTarget == null && Pointer.Instance != null){
                 Transform hovered = Pointer.Instance.GetHoveredTarget();
-                if (hovered != null){
+                if (hovered != null && !IsBehindShip(hovered)){
                     lockedTarget = hovered;
                     Pointer.Instance.SetLockOnTarget(lockedTarget);
                 }
@@ -190,6 +190,9 @@ public class ShipShooterController : MonoBehaviour{
         Quaternion laserRotation = Quaternion.LookRotation(aimToShooter);
         SoundManager.Instance.PlaySFX(laserSound);
         Instantiate(prefab, shooterPoint.position, laserRotation);
+    }
+    private bool IsBehindShip(Transform enemy){
+        return transform.parent.InverseTransformPoint(enemy.position).z < transform.localPosition.z;
     }
     private void ClearLockOn(){
         lockedTarget = null;

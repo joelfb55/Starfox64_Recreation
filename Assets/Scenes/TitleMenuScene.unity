@@ -332,10 +332,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -406,9 +406,6 @@ MonoBehaviour:
   startText: {fileID: 533870753}
   titleMusic: {fileID: 11400000, guid: 894a9615e4216ba44b5993676d709397, type: 2}
   selectSFX: {fileID: 11400000, guid: a65dbaaade7659144bcf6c9c8ca54181, type: 2}
-  colorA: {r: 1, g: 0, b: 0, a: 1}
-  colorB: {r: 1, g: 1, b: 1, a: 1}
-  blinkSpeed: 15
 --- !u!1 &354183660
 GameObject:
   m_ObjectHideFlags: 0
@@ -1865,8 +1862,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipRotator
   rotationSpeed: {x: 0, y: 0, z: 23}
-  bobAmplitude: 0.15
-  bobFrequency: 0.6
 --- !u!1001 &2012001554
 PrefabInstance:
   m_ObjectHideFlags: 0

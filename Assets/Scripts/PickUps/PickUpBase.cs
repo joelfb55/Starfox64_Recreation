@@ -27,11 +27,18 @@ public abstract class PickupBase : MonoBehaviour{
           return;  
         } 
 
-        isCollected = true;
+        SetCollected(true);
         SoundManager.Instance.PlaySFX(pickUpSound);
         ApplyEffect(playerShip.gameObject);
 
-        Destroy(gameObject);
+        if (!eterno) Destroy(gameObject);
+    }
+    private void SetCollected(bool value){
+        isCollected = value;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = value;
+    }
+    public void ResetPickup(){
+        if (isCollected) SetCollected(false);
     }
 
     protected abstract void ApplyEffect(GameObject player);

@@ -21,6 +21,8 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable{
     protected float currentHealth;
     private bool isDead = false;
 
+    public event Action<int> OnHit;
+
 
     protected virtual void Start(){
         currentHealth = maxHealth;
@@ -57,6 +59,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable{
     public virtual void TakeDamage(int damage){
         if (isDead) return;
 
+        OnHit?.Invoke(damage);
         currentHealth -= damage;
         OnDamaged();
 
@@ -72,6 +75,12 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable{
         }
 
         TryDropPickup();
-        Destroy(gameObject);
+        gameObject.SetActive(false);
+    }
+    public void ResetEnemy(){
+        currentHealth = maxHealth;
+        if (!isDead) return;
+        isDead = false;
+        gameObject.SetActive(true);
     }
 }

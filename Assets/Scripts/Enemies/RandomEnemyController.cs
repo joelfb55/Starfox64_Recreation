@@ -60,8 +60,6 @@ public class RandomEnemyController : MonoBehaviour
                 body.isKinematic = true;
         }
 
-        Debug.Log("RandomEnemyController (locked Z and rotation) running on " + name, this);
-
         angle = targetAngle = Random.Range(0f, 360f);
 
         headPosition = ClampToArea(Flat(segments[0].position));
@@ -115,13 +113,6 @@ public class RandomEnemyController : MonoBehaviour
 
     private void Update()
     {
-        if (!AnyShipAlive())
-        {
-            Destroy(gameObject);
-            enabled = false;
-            return;
-        }
-
         MoveHead(Time.deltaTime);
         MoveShips();
     }
@@ -214,15 +205,6 @@ public class RandomEnemyController : MonoBehaviour
 
         position.z = fixedZ[index];
         segments[index].position = position;
-    }
-
-    private bool AnyShipAlive()
-    {
-        foreach (Transform ship in segments)
-        {
-            if (ship != null) return true;
-        }
-        return false;
     }
 
     private float Proximity(float distance)

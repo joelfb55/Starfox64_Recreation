@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d2d70ec4ef7c35428c61cd84dd62961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserProjectile
-  speed: 100
+  speed: 150
   hitRadius: 0.4
   lifeTime: 10
   damage: 5
