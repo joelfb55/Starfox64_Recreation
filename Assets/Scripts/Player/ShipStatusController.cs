@@ -3,14 +3,19 @@ using UnityEngine;
 
 public class ShipStatusController : MonoBehaviour, IDamageable{
     public static ShipStatusController Instance {get; private set;}
+    public static int FinalScore {get; private set;}
 
     // Eventos para UI
     public event EventHandler<float> OnShieldChanged; // %
     public event EventHandler<int> OnLivesChanged;
     public event EventHandler<int> OnBombsChanged;
+    public event EventHandler<int> OnScoreChanged;
     public event EventHandler OnLifeLost;
     public event EventHandler OnPlayerDied;
-    
+
+    [Header("Referencias")]
+    [SerializeField] private GameObject explosionPrefab;
+
     [Header("Parametros")]
     [SerializeField] private int maxLives = 3;
     [SerializeField] private float maxShield = 100f;
@@ -22,9 +27,13 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     [SerializeField] private SoundData damageSound;
     [SerializeField] private SoundData explosionSound;
 
+    private const int DamageScorePenalty = 8;
+
     private int currentLives;
     private float currentShield;
     private int currentBombs;
+    private int currentScore;
+    private int checkpointScore;
     private float invulnerableTimer;
     
     private void Awake(){
@@ -38,10 +47,14 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         currentLives = maxLives;
         currentShield = maxShield;
         currentBombs = startingBombs;
+        currentScore = 0;
+        checkpointScore = 0;
+        FinalScore = 0;
 
         OnLivesChanged?.Invoke(this, currentLives);
         OnShieldChanged?.Invoke(this, currentShield / maxShield);
         OnBombsChanged?.Invoke(this, currentBombs);
+        OnScoreChanged?.Invoke(this, currentScore);
     }
     private void Update(){
         if (invulnerableTimer > 0f) invulnerableTimer -= Time.deltaTime;
@@ -51,6 +64,7 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         OnLivesChanged?.Invoke(this, currentLives);
         OnShieldChanged?.Invoke(this, currentShield / maxShield);
         OnBombsChanged?.Invoke(this, currentBombs);
+        OnScoreChanged?.Invoke(this, currentScore);
     }
 
     public void HealShield(float amount){
@@ -59,11 +73,12 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     }
     public void TakeDamage(int damage){
         if (invulnerableTimer > 0f || currentLives <= 0 || currentShield <= 0f) return;
-        if (ShipMovementController.Instance != null && ShipMovementController.Instance.IsFrozen) return;
+        if (ShipMovementController.Instance != null && (ShipMovementController.Instance.IsFrozen || ShipMovementController.Instance.IsRolling)) return;
 
         currentShield = Mathf.Max(0f, currentShield - damage);
         invulnerableTimer = invulnerableDuration;
         OnShieldChanged?.Invoke(this, currentShield / maxShield);
+        SetScore(Mathf.Max(0, currentScore - DamageScorePenalty));
 
         if (currentShield <= 0f){
             LoseLife();
@@ -82,7 +97,7 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         else OnLifeLost?.Invoke(this, EventArgs.Empty);
     }
     private void Explode(){
-        if (TryGetComponent(out SimpleExplosion explosion)) explosion.SpawnAt(transform.position);
+        if (explosionPrefab != null) Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         SoundManager.Instance.PlaySFX(explosionSound);
 
         if (GameInput.Instance != null) GameInput.Instance.DisableControls();
@@ -97,20 +112,8 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
         invulnerableTimer = invulnerableDuration;
         gameObject.SetActive(true);
         OnShieldChanged?.Invoke(this, 1f);
+        SetScore(checkpointScore);
     }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        Debug.Log("COLLISION ENTER");
-    }
-
-    /*
-    private void OnTriggerEnter(Collider other)
-    {
-        Debug.Log("TRIGGER ENTER");
-        TakeDamage(10);
-    }
-    */
 
     public bool TryUseBomb(){
         if (currentBombs <= 0) return false;
@@ -126,5 +129,18 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     public void AddLife(int amount){
         currentLives += amount;
         OnLivesChanged?.Invoke(this, currentLives);
+    }
+
+    public void AddScore(int amount){
+        if (amount <= 0) return;
+        SetScore(currentScore + amount);
+    }
+    public void SaveCheckpointScore(){
+        checkpointScore = currentScore;
+    }
+    private void SetScore(int value){
+        currentScore = value;
+        FinalScore = currentScore;
+        OnScoreChanged?.Invoke(this, currentScore);
     }
 }

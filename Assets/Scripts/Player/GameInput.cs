@@ -88,6 +88,10 @@ public class GameInput : MonoBehaviour{
         Vector2 inputVector = playerInputActions.Player.Look.ReadValue<Vector2>();
         return inputVector;
     }
+    public Vector2 GetAimStickVector(){
+        Vector2 inputVector = playerInputActions.Player.AimStick.ReadValue<Vector2>();
+        return inputVector;
+    }
     public void Roll_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj){
         OnRollAction?.Invoke(this, obj.ReadValue<float>());
     }

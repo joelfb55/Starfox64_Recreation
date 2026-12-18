@@ -129,7 +129,7 @@ MonoBehaviour:
   speed: 130
   hitRadius: 0.4
   lifeTime: 5
-  damage: 2
+  damage: 3
   hitMask:
     serializedVersion: 2
     m_Bits: 64

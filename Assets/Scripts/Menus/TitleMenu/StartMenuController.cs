@@ -48,7 +48,6 @@ public class StartMenuController : MonoBehaviour{
         SoundManager.Instance.PlaySFX(selectSFX);
         isChanging = true;
 
-        Debug.Log("Cambio escena");
         StartCoroutine(Loader.LoadAsync(Loader.Scene.MainMenuScene, 0.7f));
     }
 }

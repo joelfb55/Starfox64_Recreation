@@ -179,7 +179,10 @@ public class GameManager : MonoBehaviour{
     }
     
     
-    private void Checkpoint_OnCheckPointEnter(object sender, Transform checkpoint){ actualPickedCheckPoint = checkpoint;}
+    private void Checkpoint_OnCheckPointEnter(object sender, Transform checkpoint){
+        actualPickedCheckPoint = checkpoint;
+        if (ShipStatusController.Instance != null) ShipStatusController.Instance.SaveCheckpointScore();
+    }
     private void GameInput_OnSelectCheckpointAction(object sender, int index){
         if (isBossDefeated) return;
         if (checkPoints == null || index < 0 || index >= checkPoints.Length) return;

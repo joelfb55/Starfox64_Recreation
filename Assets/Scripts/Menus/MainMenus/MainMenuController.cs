@@ -116,6 +116,13 @@ public class MainMenuController : MonoBehaviour{
         return mainCamera.ScreenToWorldPoint(new Vector3(screenPoint.x, screenPoint.y, distanceToShipPlane));
     }
     private void Update(){
+
+        // Sonido primero
+        Vector2 v = GameInput.Instance.GetNavigationVector();
+        bool isNavigatingVertical = Mathf.Abs(v.y) > 0.5f && Mathf.Abs(v.x) < 0.5f;
+        if (isNavigatingVertical && !wasNavigatingVertical) SoundManager.Instance.PlaySFX(moveSFX);
+        wasNavigatingVertical = isNavigatingVertical;
+
         // Esto es para que las naves roten si se hace clcik fuera de los botones
         GameObject selected = EventSystem.current.currentSelectedGameObject;
         if(selected != null) lastSelectedButton = selected;
@@ -146,11 +153,6 @@ public class MainMenuController : MonoBehaviour{
             rightShip.position = Vector3.Lerp(rightShip.position, targetPos, Time.unscaledDeltaTime * followSpeed);
             rightShip.Rotate(Vector3.up, -spinSpeed * Time.unscaledDeltaTime, Space.Self);
         }
-
-        Vector2 v = GameInput.Instance.GetNavigationVector();
-        bool isNavigatingVertical = Mathf.Abs(v.y) > 0.5f && Mathf.Abs(v.x) < 0.5f;
-        if (isNavigatingVertical && !wasNavigatingVertical) SoundManager.Instance.PlaySFX(moveSFX);
-        wasNavigatingVertical = isNavigatingVertical;
     }
 
 

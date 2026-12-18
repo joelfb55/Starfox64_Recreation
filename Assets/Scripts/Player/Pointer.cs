@@ -13,6 +13,7 @@ public class Pointer : MonoBehaviour{
     [SerializeField] private float levelMaxAimDistance = 200f;
     [SerializeField] private float bossMaxAimDistance = 600f;
     [SerializeField] private float aimAssistRadius = 1.2f;
+    [SerializeField] private float stickAimSpeed = 1.2f;
     [SerializeField] private LayerMask enemyLayer;
 
     [Header("Colores")]
@@ -28,6 +29,8 @@ public class Pointer : MonoBehaviour{
     private Camera mainCamera;
     private Transform lookingTarget; // Enemigo visto
     private Transform lockedTarget; // Enemigo elegido
+    private Vector2 pointerScreenPos;
+    private Vector2 lastMousePos = new Vector2(float.NaN, float.NaN);
 
     private void Awake() {
         if (Instance != null && Instance != this){
@@ -74,9 +77,15 @@ public class Pointer : MonoBehaviour{
     private void LateUpdate() { // Evitamos asi desfases raros
         if (GameInput.Instance == null || Time.timeScale == 0f) return;
         Vector2 rawMousePos = GameInput.Instance.GetMouseScreenPosition();
-        
+        Vector2 aimStick = GameInput.Instance.GetAimStickVector();
+
+        if (aimStick != Vector2.zero) pointerScreenPos += aimStick * stickAimSpeed * Screen.height * Time.deltaTime;
+        else if (rawMousePos != lastMousePos) pointerScreenPos = rawMousePos;
+        lastMousePos = rawMousePos;
+
         // 2D
-        Vector2 clampedScreenPos = new Vector2(Mathf.Clamp(rawMousePos.x, 0f, Screen.width), Mathf.Clamp(rawMousePos.y, 0f, Screen.height));
+        Vector2 clampedScreenPos = new Vector2(Mathf.Clamp(pointerScreenPos.x, 0f, Screen.width), Mathf.Clamp(pointerScreenPos.y, 0f, Screen.height));
+        pointerScreenPos = clampedScreenPos;
 
         rectTransform.position = clampedScreenPos;
 

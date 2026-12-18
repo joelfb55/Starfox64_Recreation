@@ -23,6 +23,8 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable{
 
     public event Action<int> OnHit;
 
+    protected virtual int ScorePoints => 10;
+
 
     protected virtual void Start(){
         currentHealth = maxHealth;
@@ -74,6 +76,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable{
             Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         }
 
+        if (ShipStatusController.Instance != null) ShipStatusController.Instance.AddScore(ScorePoints);
         TryDropPickup();
         gameObject.SetActive(false);
     }

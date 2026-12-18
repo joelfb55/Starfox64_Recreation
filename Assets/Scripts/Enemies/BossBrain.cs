@@ -41,6 +41,7 @@ public class BossBrain : EnemyBase{
     public event Action OnDied;
 
     public float HealthPercent => maxHealth > 0f ? currentHealth / maxHealth : 0f;
+    protected override int ScorePoints => 100;
 
     private bool dead;
     private readonly List<GameObject> deathFx = new List<GameObject>();

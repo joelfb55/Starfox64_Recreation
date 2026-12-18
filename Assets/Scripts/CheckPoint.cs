@@ -20,6 +20,9 @@ public class Checkpoint : MonoBehaviour{
     [SerializeField] private float collectDuration = 1f;
     [SerializeField] private Vector2 viewportMargin = new Vector2(0.08f, 0.1f);
 
+    [Header("Sonido")]
+    [SerializeField] private SoundData checkpointSound;
+
     private Transform[] pyramids;
     private float blinkTimer;
     private bool isCollected = false;
@@ -111,6 +114,7 @@ public class Checkpoint : MonoBehaviour{
         if (!other.CompareTag("Player")) return;
 
         isCollected = true;
+        SoundManager.Instance.PlaySFX(checkpointSound);
         OnCheckPointEnter?.Invoke(this, this.transform);
         StartCoroutine(CompressIntoShipCoroutine(other.transform));
     }
