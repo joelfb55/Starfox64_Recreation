@@ -62,6 +62,7 @@ public class ShipShooterController : MonoBehaviour{
 
 
     private void GameInput_OnShootLaserStarted(object sender, EventArgs e){
+        if (isShootingLaser) return;
         isShootingLaser = true;
         pendingChargedShot = false;
         holdTimer = 0f;
