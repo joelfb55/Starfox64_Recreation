@@ -73,7 +73,7 @@ public class ShipStatusController : MonoBehaviour, IDamageable{
     }
     public void TakeDamage(int damage){
         if (invulnerableTimer > 0f || currentLives <= 0 || currentShield <= 0f) return;
-        if (ShipMovementController.Instance != null && (ShipMovementController.Instance.IsFrozen || ShipMovementController.Instance.IsRolling)) return;
+        if (ShipMovementController.Instance != null && (ShipMovementController.Instance.IsFrozen)) return;
 
         currentShield = Mathf.Max(0f, currentShield - damage);
         invulnerableTimer = invulnerableDuration;

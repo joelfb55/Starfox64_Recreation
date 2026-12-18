@@ -2736,6 +2736,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ControlsUI
       objectReference: {fileID: 0}
+    - target: {fileID: 1035468695445709682, guid: 5b2964359785c5d47b0312aa6804688e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4323985608961318323, guid: 5b2964359785c5d47b0312aa6804688e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3032,6 +3036,10 @@ PrefabInstance:
     - target: {fileID: 8734699566693894446, guid: a9c96ac866e90e64d9092ec11487ae85, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9099036446304788037, guid: a9c96ac866e90e64d9092ec11487ae85, type: 3}
+      propertyPath: m_text
+      value: Special Effects
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

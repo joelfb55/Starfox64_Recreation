@@ -291,6 +291,17 @@
                 },
                 {
                     "name": "",
+                    "id": "9ae687a8-4b84-47d1-9eca-b5ab82d222a2",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "154716e7-602c-422c-b4bb-d50a72811feb",
                     "path": "<Keyboard>/1",
                     "interactions": "",
@@ -408,6 +419,17 @@
                 },
                 {
                     "name": "",
+                    "id": "96c58ddf-f42f-46b9-ba76-283766e94fca",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "6d5a8373-f37c-49c8-bac1-0b87357092f2",
                     "path": "<Keyboard>/space",
                     "interactions": "",
@@ -430,8 +452,8 @@
                 },
                 {
                     "name": "",
-                    "id": "2d5a6d2d-4fef-497d-92d5-77d1fedb9164",
-                    "path": "<SwitchProControllerHID>/buttonEast",
+                    "id": "1c3f9a12-082b-4204-b439-36bac93cfe3a",
+                    "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -441,8 +463,8 @@
                 },
                 {
                     "name": "",
-                    "id": "1c3f9a12-082b-4204-b439-36bac93cfe3a",
-                    "path": "<Gamepad>/start",
+                    "id": "14db7781-002d-4974-8e9b-c4c2b14157df",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -474,8 +496,19 @@
                 },
                 {
                     "name": "",
-                    "id": "58cdf17a-20f4-4def-9c11-3e67d346b841",
-                    "path": "<SwitchProControllerHID>/buttonSouth",
+                    "id": "7c291484-4b11-4cab-b6c3-01be84aad7e0",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "95912579-953e-49b8-8c2f-5ee7321ed51e",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -606,19 +639,8 @@
                 },
                 {
                     "name": "",
-                    "id": "6d7c2c07-f9da-449c-b455-7a04faab3cfa",
-                    "path": "<DualShockGamepad>/rightShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "SoundTest",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "5f3e7f4a-c94c-47c8-8623-7e043175ae18",
-                    "path": "<SwitchProControllerHID>/rightShoulder",
+                    "id": "2da5fa14-ecaa-42f1-b43b-bc75dd085716",
+                    "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
