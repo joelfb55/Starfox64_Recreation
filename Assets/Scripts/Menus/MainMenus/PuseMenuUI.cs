@@ -99,7 +99,14 @@ public class PauseMenuUI : MonoBehaviour{
 
     private void CacheButtonText(Selectable btn){
         if (btn == null) return;
+
         TextMeshProUGUI txt = btn.GetComponentInChildren<TextMeshProUGUI>(true);
+
+        // Si es un Slider sin texto propio, busca el texto de cabecera en su fila padre
+        if (txt == null && btn is Slider && btn.transform.parent != null){
+            txt = btn.transform.parent.GetComponentInChildren<TextMeshProUGUI>(true);
+        }
+
         if (txt != null) buttonTexts[btn.gameObject] = txt;
     }
 
