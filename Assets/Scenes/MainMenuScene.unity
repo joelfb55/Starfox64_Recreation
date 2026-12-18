@@ -606,6 +606,16 @@ MonoBehaviour:
       person: Joel
     - role: Apuntado con mouse
       person: Joel
+    - role: Sistema de disparo
+      person: Joel
+    - role: Sistema de colisiones
+      person: Oriol
+    - role: Sistema de Puntuacion
+      person: Oriol
+    - role: HUD
+      person: Oriol
+    - role: Sistema de vidas y escudo
+      person: Joel
   - groupTitle: Menus
     entries:
     - role: Title Menu
@@ -615,16 +625,46 @@ MonoBehaviour:
     - role: Menu creditos
       person: Joel
     - role: Menu Controles
+      person: Joel y Oriol
+    - role: Menu Sonido
       person: Joel
+    - role: Menu Pausa
+      person: Joel
+    - role: Menu GameOver
+      person: Oriol
+    - role: Menu Victoria
+      person: Oriol
   - groupTitle: Enemys
     entries:
-    - role: Enemigo basico 1
-      person: Joel
-    - role: Enemigo basico 2
-      person: Joel
-    - role: Enemigo basico 3
-      person: Joel
+    - role: Random Enemy
+      person: Oriol
+    - role: Tank Enemy
+      person: Oriol
+    - role: Turret Enemy
+      person: Oriol
     - role: Boss
+      person: Oriol
+  - groupTitle: PickUps
+    entries:
+    - role: Smart Bomb
+      person: Oriol
+    - role: Ring
+      person: Oriol
+    - role: Laser Upgrade
+      person: Joel
+  - groupTitle: Map
+    entries:
+    - role: Zone 1
+      person: Oriol
+    - role: Zone 2
+      person: Oriol
+    - role: Zone 3
+      person: Oriol
+    - role: Zone Boss
+      person: Oriol
+    - role: Tester 1
+      person: Oriol
+    - role: Tester 2
       person: Joel
   - groupTitle: Sound
     entries:
@@ -634,6 +674,10 @@ MonoBehaviour:
       person: Joel
     - role: Codigo de gestion de sonidos
       person: Joel
+    - role: Sonidos juego principal
+      person: Oriol
+    - role: Musica juego principal
+      person: Oriol
   creditsScrollRect: {fileID: 836456475}
   groupHeaderPrefab: {fileID: 2811313257721491878, guid: 431f54eb7c5e7c54cb3dda5871be4379, type: 3}
   creditRowPrefab: {fileID: 8749657926498083274, guid: c5909ea3f9e2da54ca8ffd1f7b6071a3, type: 3}
